@@ -1,0 +1,18 @@
+{
+  "name": "xauusd-ict-bias",
+  "version": "1.0.0",
+  "description": "Free Automated XAUUSD ICT + Quantitative Macro Session Bias Dashboard & Discord Webhook Bot",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "update": "node src/run.mjs --force",
+    "update:notify": "node src/run.mjs --force --notify",
+    "update:cron": "node src/run.mjs --notify",
+    "test:discord": "node src/run.mjs --force --notify --dry-run",
+    "serve": "node server.mjs"
+  },
+  "keywords": ["xauusd", "gold", "ict", "trading", "bias", "discord", "macro", "smt"],
+  "license": "MIT"
+}

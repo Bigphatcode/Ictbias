@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-12-11T16:22:53.119Z",
+  "accuracyStats": {
+    "totalLogged": 1,
+    "gradedCount": 0,
+    "wins": 0,
+    "losses": 0,
+    "winRatePct": null,
+    "bySession": {}
+  },
+  "records": [
+    {
+      "key": "2026-12-11_NY_POST_NEWS",
+      "generatedAt": "2026-12-11T16:22:53.119Z",
+      "timeTH": "2026-12-11 23:22",
+      "timeNY": "2026-12-11 11:22",
+      "checkpointId": "NY_POST_NEWS",
+      "checkpointLabel": "Post-US Data & Silver Bullet Window",
+      "spotPrice": 3714.66,
+      "totalScore": 3.6,
+      "htfScore": 3.3,
+      "sessionScore": -17.9,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London High",
+        "price": 3751.16
+      },
+      "invalidation": {
+        "label": "4H Bullish FVG (CE)",
+        "price": 3700.56
+      },
+      "dxy": 105.45,
+      "us10y": 4.863,
+      "realYield10y": 2.81,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "BEARISH_SMT",
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "gradedAt": null
+    }
+  ]
+}
