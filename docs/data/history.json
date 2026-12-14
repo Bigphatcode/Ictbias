@@ -1,20 +1,68 @@
 {
-  "updatedAt": "2026-12-14T13:58:10.610Z",
+  "updatedAt": "2026-12-14T15:58:14.017Z",
   "sentCheckpointKeys": [
-    "2026-12-14_NY_PRE_OPEN"
+    "2026-12-14_NY_PRE_OPEN",
+    "2026-12-14_NY_POST_NEWS"
   ],
   "accuracyStats": {
-    "totalLogged": 3,
-    "gradedCount": 0,
-    "wins": 0,
+    "totalLogged": 4,
+    "gradedCount": 1,
+    "wins": 1,
     "losses": 0,
-    "winRatePct": null,
+    "winRatePct": 100,
     "nqGradedCount": 0,
     "nqWins": 0,
     "nqWinRatePct": null,
-    "bySession": {}
+    "bySession": {
+      "LONDON_OPEN": {
+        "wins": 1,
+        "total": 1,
+        "winRatePct": 100
+      }
+    }
   },
   "records": [
+    {
+      "key": "2026-12-14_NY_POST_NEWS",
+      "generatedAt": "2026-12-14T15:58:14.017Z",
+      "timeTH": "2026-12-14 22:58",
+      "timeNY": "2026-12-14 10:58",
+      "checkpointId": "NY_POST_NEWS",
+      "checkpointLabel": "Post-US Data & Silver Bullet Window",
+      "spotPrice": 3668.28,
+      "totalScore": -5.1,
+      "htfScore": -14,
+      "sessionScore": -26,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "nqPrice": 26557.25,
+      "nqScore": 1.5,
+      "nqBias": "NEUTRAL",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "PDL (Prev Day Low)",
+        "price": 3636.27
+      },
+      "invalidation": {
+        "label": "London High",
+        "price": 3711.47
+      },
+      "dxy": 105.893,
+      "us10y": 4.891,
+      "realYield10y": 2.8,
+      "smtSilver": "BULLISH_SMT",
+      "smtDxy": "BULLISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-14_NY_PRE_OPEN",
       "generatedAt": "2026-12-14T13:43:07.082Z",
@@ -89,13 +137,13 @@
       "smtDxy": "ALIGNED",
       "smtNqEs": "ALIGNED",
       "notifiedDiscord": false,
-      "outcome": "PENDING",
-      "exitSpotPrice": null,
-      "deltaPts": null,
-      "nqOutcome": "PENDING",
-      "exitNqPrice": null,
-      "nqDeltaPts": null,
-      "gradedAt": null
+      "outcome": "WIN",
+      "exitSpotPrice": 3668.28,
+      "deltaPts": -23.83,
+      "nqOutcome": "SKIP_NEUTRAL",
+      "exitNqPrice": 26557.25,
+      "nqDeltaPts": 196.5,
+      "gradedAt": "2026-12-14T15:58:14.017Z"
     },
     {
       "key": "2026-12-11_NY_POST_NEWS",
