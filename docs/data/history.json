@@ -1,13 +1,14 @@
 {
-  "updatedAt": "2026-12-14T22:12:12.374Z",
+  "updatedAt": "2026-12-14T23:49:50.420Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
     "2026-12-14_LONDON_CLOSE",
-    "2026-12-14_NY_CLOSE"
+    "2026-12-14_NY_CLOSE",
+    "2026-12-15_ASIAN_OPEN"
   ],
   "accuracyStats": {
-    "totalLogged": 6,
+    "totalLogged": 7,
     "gradedCount": 3,
     "wins": 3,
     "losses": 0,
@@ -34,6 +35,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-15_ASIAN_OPEN",
+      "generatedAt": "2026-12-14T23:49:50.420Z",
+      "timeTH": "2026-12-15 06:49",
+      "timeNY": "2026-12-14 18:49",
+      "checkpointId": "ASIAN_OPEN",
+      "checkpointLabel": "Asian Open & Daily Prep",
+      "spotPrice": 3663.13,
+      "totalScore": 6.2,
+      "htfScore": -11.3,
+      "sessionScore": -7.8,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "nqPrice": 26358.75,
+      "nqScore": 9.2,
+      "nqBias": "NEUTRAL",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "1D Bearish FVG (CE)",
+        "price": 3679.03
+      },
+      "invalidation": {
+        "label": "PDL (Prev Day Low)",
+        "price": 3646.03
+      },
+      "dxy": 105.929,
+      "us10y": 4.859,
+      "realYield10y": 2.79,
+      "smtSilver": "BULLISH_SMT",
+      "smtDxy": "BULLISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-14_NY_CLOSE",
       "generatedAt": "2026-12-14T22:12:12.374Z",
