@@ -1,18 +1,19 @@
 {
-  "updatedAt": "2026-12-14T15:58:14.017Z",
+  "updatedAt": "2026-12-14T17:43:08.695Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
-    "2026-12-14_NY_POST_NEWS"
+    "2026-12-14_NY_POST_NEWS",
+    "2026-12-14_LONDON_CLOSE"
   ],
   "accuracyStats": {
-    "totalLogged": 4,
+    "totalLogged": 5,
     "gradedCount": 1,
     "wins": 1,
     "losses": 0,
     "winRatePct": 100,
-    "nqGradedCount": 0,
-    "nqWins": 0,
-    "nqWinRatePct": null,
+    "nqGradedCount": 1,
+    "nqWins": 1,
+    "nqWinRatePct": 100,
     "bySession": {
       "LONDON_OPEN": {
         "wins": 1,
@@ -22,6 +23,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-14_LONDON_CLOSE",
+      "generatedAt": "2026-12-14T17:43:08.695Z",
+      "timeTH": "2026-12-15 00:43",
+      "timeNY": "2026-12-14 12:43",
+      "checkpointId": "LONDON_CLOSE",
+      "checkpointLabel": "London Close Killzone",
+      "spotPrice": 3663.59,
+      "totalScore": -1.1,
+      "htfScore": -8.7,
+      "sessionScore": -21.4,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "nqPrice": 26413.75,
+      "nqScore": 8.3,
+      "nqBias": "NEUTRAL",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "PDL (Prev Day Low)",
+        "price": 3642.59
+      },
+      "invalidation": {
+        "label": "London High",
+        "price": 3717.79
+      },
+      "dxy": 105.921,
+      "us10y": 4.851,
+      "realYield10y": 2.8,
+      "smtSilver": "BULLISH_SMT",
+      "smtDxy": "BULLISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-14_NY_POST_NEWS",
       "generatedAt": "2026-12-14T15:58:14.017Z",
@@ -96,13 +138,13 @@
       "smtDxy": "BULLISH_SMT",
       "smtNqEs": "ALIGNED",
       "notifiedDiscord": true,
-      "outcome": "PENDING",
-      "exitSpotPrice": null,
-      "deltaPts": null,
-      "nqOutcome": "PENDING",
-      "exitNqPrice": null,
-      "nqDeltaPts": null,
-      "gradedAt": null
+      "outcome": "SKIP_NEUTRAL",
+      "exitSpotPrice": 3663.59,
+      "deltaPts": -45.52,
+      "nqOutcome": "WIN",
+      "exitNqPrice": 26413.75,
+      "nqDeltaPts": 74.5,
+      "gradedAt": "2026-12-14T17:43:08.695Z"
     },
     {
       "key": "2026-12-14_LONDON_OPEN",
