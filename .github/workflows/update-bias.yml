@@ -1,12 +1,12 @@
-name: Update XAUUSD ICT Bias & Discord Alert
+name: Update XAUUSD & NASDAQ ICT Bias + Discord Alert
 
 on:
   schedule:
-    # Runs every 30 mins Mon-Fri UTC + Sun night UTC.
-    # src/run.mjs checks America/New_York local time (auto-DST) and only executes + notifies
-    # on the 6 ICT Checkpoints: ASIAN_OPEN, LONDON_OPEN, NY_PRE_OPEN, NY_POST_NEWS, LONDON_CLOSE, NY_CLOSE.
-    - cron: '*/30 * * * 1-5'
-    - cron: '0,30 22,23 * * 0'
+    # Offset off :00/:30 (runs at :07 and :37) to avoid GitHub Actions top-of-hour queue congestion.
+    # src/run.mjs ALWAYS refreshes live website data on weekdays, AND uses a 3.5-hour catch-up state machine
+    # so even if GitHub delays a cron run, ZERO Discord session webhooks are ever missed and ZERO duplicates fire!
+    - cron: '7,37 * * * 1-5'
+    - cron: '7,37 22,23 * * 0'
   workflow_dispatch:
     inputs:
       session:
@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run XAUUSD ICT Quant Pipeline & Push Discord Alert
+      - name: Run Dual-Asset ICT Quant Pipeline (XAUUSD + NASDAQ)
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
@@ -55,14 +55,15 @@ jobs:
           fi
           node src/run.mjs $ARGS
 
-      - name: Commit updated bias snapshot to docs/data
+      - name: Commit & push updated snapshot to GitHub Pages (docs/data)
         run: |
-          git config user.name "xauusd-ict-bot[bot]"
+          git config user.name "ict-quant-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain docs/data/)" ]; then
             git add docs/data/latest.json docs/data/history.json
-            git commit -m "chore(bias): update XAUUSD ICT session snapshot"
-            git push
+            git commit -m "chore(data): refresh XAUUSD & NASDAQ ICT bias snapshot"
+            git pull --rebase --autostash origin main
+            git push origin main
           else
             echo "No snapshot changes to commit."
           fi

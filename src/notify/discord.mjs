@@ -1,18 +1,10 @@
 function fmtNum(v, dp = 2, prefix = '') {
-  if (v == null || Number.isNaN(v)) return '-';
-  const sign = prefix === '+' && v > 0 ? '+' : '';
+  if (v == null || Number.isNaN(Number(v))) return '-';
+  const sign = prefix === '+' && Number(v) > 0 ? '+' : '';
   return `${sign}${Number(v).toFixed(dp)}`;
 }
 
-function makeScoreBar(score, maxScore) {
-  const ratio = Math.max(-1, Math.min(1, score / maxScore));
-  const filled = Math.round(Math.abs(ratio) * 5);
-  const block = ratio >= 0 ? '🟩' : '🟥';
-  const empty = '⬜';
-  return `${block.repeat(filled)}${empty.repeat(5 - filled)}`;
-}
-
-function biasEmoji(bias, seekAndDestroy) {
+function biasTag(bias, seekAndDestroy) {
   if (seekAndDestroy) return '⚠️';
   if (bias === 'STRONG_BULLISH') return '🟢';
   if (bias === 'BULLISH') return '🟩';
@@ -21,83 +13,84 @@ function biasEmoji(bias, seekAndDestroy) {
   return '🟡';
 }
 
+function impactIcon(impact) {
+  if (impact === 'POSITIVE') return '🟢 ผลดี';
+  if (impact === 'NEGATIVE') return '🔴 ผลเสีย';
+  return '⚪ กลาง';
+}
+
 export function buildDiscordPayload(snapshot, dashboardUrl = '') {
-  const { checkpoint, schedule, ict, bias, market, fred, cot, calendar, narrative, accuracyStats } = snapshot;
-  const emoji = biasEmoji(bias.bias, bias.seekAndDestroyActive);
-  const p = bias.pillarTotals;
+  const { checkpoint, schedule, ict, nqIct, bias, nqBias, crossAsset, market, fred, calendar, narrative, accuracyStats } = snapshot;
 
-  const smtText = [
-    `• **XAU/XAG:** \`${ict.smt.goldSilver.signal}\``,
-    `• **XAU/DXY:** \`${ict.smt.goldDxy.signal}\``,
-    `• **GSR:** \`${market.goldSilverRatio ?? '-'}\` | **GDX-GLD 5D:** \`${fmtNum(market.gdxGldSpread5d, 2, '+')}%\``
+  const baseUrl = (dashboardUrl || '').replace(/\/+$/, '');
+  const summaryUrl = baseUrl ? `${baseUrl}/#summary` : '';
+  const newsUrl = baseUrl ? `${baseUrl}/#news` : '';
+  const ictUrl = baseUrl ? `${baseUrl}/#ict` : '';
+
+  const xauText = [
+    `• **Spot:** \`${fmtNum(ict.spotPrice, 2)}\` (GC: \`${fmtNum(market.goldFutures, 2)}\` | EFP: \`${fmtNum(market.efpSpread, 2, '+')}\`)`,
+    `• **Bias:** ${biasTag(bias.bias, bias.seekAndDestroyActive)} **\`${bias.bias}\`** (\`${fmtNum(bias.totalScore, 1, '+')}/100\`)`,
+    `• **HTF / Session:** \`${fmtNum(bias.htfScore, 1, '+')}\` / \`${fmtNum(bias.sessionScore, 1, '+')}\``,
+    `• **Midnight / PDH–PDL:** \`${fmtNum(ict.keyLevels.midnightOpen, 2)}\` | \`${fmtNum(ict.keyLevels.pdh, 2)}\` / \`${fmtNum(ict.keyLevels.pdl, 2)}\``,
+    `• **Asian H–L:** \`${fmtNum(ict.sessions.asian?.high, 2)}\` – \`${fmtNum(ict.sessions.asian?.low, 2)}\``,
+    `• **DOL:** \`${fmtNum(bias.primaryDOL?.price, 2)}\` (${bias.primaryDOL?.label})`,
+    `• **Invalidation:** \`${fmtNum(bias.invalidationLevel?.price, 2)}\``,
+    `• **SMT:** XAU/XAG \`${ict.smt.goldSilver.signal}\` | XAU/DXY \`${ict.smt.goldDxy.signal}\``
   ].join('\n');
 
-  const macroText = [
-    `• **DXY:** \`${fmtNum(market.dxy?.price, 2)}\` (${fmtNum(market.dxy?.change1dPct, 2, '+')}%)`,
-    `• **US10Y:** \`${fmtNum(market.us10y?.price, 2)}%\` (${fmtNum(market.us10y?.intradayChangeBps, 1, '+')} bps)`,
-    `• **10Y Real Yield (TIPS):** \`${fmtNum(fred.realYield10y?.value, 2)}%\` (5D: ${fmtNum(fred.realYield10y?.change5dBps, 1, '+')} bps)`,
-    `• **VIX:** \`${fmtNum(market.vix?.price, 2)}\` | **COT MM 52W:** \`${cot?.managedMoney?.cotIndex52w ?? '-'}%\``
+  const nqText = [
+    `• **NQ Futures:** \`${fmtNum(nqIct.spotPrice, 2)}\` (NDX: \`${fmtNum(market.ndxCash, 2)}\`)`,
+    `• **Bias:** ${biasTag(nqBias.bias, nqBias.seekAndDestroyActive)} **\`${nqBias.bias}\`** (\`${fmtNum(nqBias.totalScore, 1, '+')}/100\`)`,
+    `• **HTF / Session:** \`${fmtNum(nqBias.htfScore, 1, '+')}\` / \`${fmtNum(nqBias.sessionScore, 1, '+')}\``,
+    `• **Midnight / 9:30:** \`${fmtNum(nqIct.keyLevels.midnightOpen, 2)}\` | \`${fmtNum(nqIct.keyLevels.ny930Open, 2)}\``,
+    `• **PDH / PDL:** \`${fmtNum(nqIct.keyLevels.pdh, 2)}\` / \`${fmtNum(nqIct.keyLevels.pdl, 2)}\``,
+    `• **DOL:** \`${fmtNum(nqBias.primaryDOL?.price, 2)}\` (${nqBias.primaryDOL?.label})`,
+    `• **Invalidation:** \`${fmtNum(nqBias.invalidationLevel?.price, 2)}\``,
+    `• **SMT:** NQ/ES \`${nqIct.smt.nqEs.signal}\` | NQ/YM \`${nqIct.smt.nqYm.signal}\``
   ].join('\n');
 
-  const keyLevelsText = [
-    `• **Spot XAUUSD:** \`${fmtNum(ict.spotPrice, 2)}\` (GC=F: \`${fmtNum(market.goldFutures, 2)}\` | EFP: \`${fmtNum(market.efpSpread, 2, '+')}\`)`,
-    `• **NY Midnight Open:** \`${fmtNum(ict.keyLevels.midnightOpen, 2)}\` | **8:30 Open:** \`${fmtNum(ict.keyLevels.ny830Open, 2)}\``,
-    `• **PDH / PDL:** \`${fmtNum(ict.keyLevels.pdh, 2)}\` / \`${fmtNum(ict.keyLevels.pdl, 2)}\` (EQ: \`${fmtNum(ict.keyLevels.pdeq, 2)}\`)`,
-    `• **Asian Range:** \`${fmtNum(ict.sessions.asian?.low, 2)}\` – \`${fmtNum(ict.sessions.asian?.high, 2)}\`${ict.sessions.asian ? ` (${ict.sessions.asian.range} pts)` : ''}`,
-    `• **London Range:** \`${fmtNum(ict.sessions.london?.low, 2)}\` – \`${fmtNum(ict.sessions.london?.high, 2)}\``,
-    `• **IPDA 20D:** \`${ict.ipda?.d20?.positionPct ?? '-'}%\` (${ict.ipda?.d20?.zone ?? '-'})`
-  ].join('\n');
+  const impactLines = (crossAsset?.rows || [])
+    .slice(0, 5)
+    .map((r) => `• **${r.factor}** (\`${r.value}\`)\n  ↳ XAU: ${impactIcon(r.xauImpact)} | NQ: ${impactIcon(r.nqImpact)}`)
+    .join('\n');
 
-  const fvgTopBull = ict.fvgs.h4.bullish[0] || ict.fvgs.daily.bullish[0];
-  const fvgTopBear = ict.fvgs.h4.bearish[0] || ict.fvgs.daily.bearish[0];
+  const upcomingNewsLines = (calendar.upcomingUsdRed24h || [])
+    .slice(0, 4)
+    .map((e) => `🔴 \`${e.timeTH.slice(11)} น.\` **${e.title}** (Fcst: ${e.forecast} / Prev: ${e.previous})`);
 
-  const dolText = [
-    `• **Primary DOL:** \`${bias.primaryDOL?.price}\` (${bias.primaryDOL?.label})`,
-    bias.secondaryDOL ? `• **Secondary DOL:** \`${bias.secondaryDOL.price}\` (${bias.secondaryDOL.label})` : null,
-    `• **Invalidation:** \`${bias.invalidationLevel?.price}\` (${bias.invalidationLevel?.label})`,
-    fvgTopBull ? `• **Nearest Bull FVG (${fvgTopBull.tf}):** \`${fvgTopBull.bottom} – ${fvgTopBull.top}\`` : null,
-    fvgTopBear ? `• **Nearest Bear FVG (${fvgTopBear.tf}):** \`${fvgTopBear.bottom} – ${fvgTopBear.top}\`` : null
-  ].filter(Boolean).join('\n');
-
-  const pillarLines = [
-    `${makeScoreBar(p.macro, 30)} **Macro/Yields:** \`${fmtNum(p.macro, 1, '+')}/30\``,
-    `${makeScoreBar(p.ict, 30)} **ICT Structure:** \`${fmtNum(p.ict, 1, '+')}/30\``,
-    `${makeScoreBar(p.intermarket, 15)} **SMT/Intermkt:** \`${fmtNum(p.intermarket, 1, '+')}/15\``,
-    `${makeScoreBar(p.positioning, 15)} **COT/ETF Flow:** \`${fmtNum(p.positioning, 1, '+')}/15\``,
-    `${makeScoreBar(p.riskRegime, 10)} **Risk/Season:** \`${fmtNum(p.riskRegime, 1, '+')}/10\``
-  ].join('\n');
-
-  const upcomingNewsLines = (calendar.upcomingUsdRed24h || []).slice(0, 4).map(
-    (e) => `🔴 \`${e.timeTH.slice(11)} น.\` **${e.title}** (Fcst: ${e.forecast} / Prev: ${e.previous})`
-  );
   const calendarField = [
-    `**Status:** \`${calendar.eventRiskLevel}\``,
-    calendar.eventRiskReasonTh,
+    `**Event Risk:** \`${calendar.eventRiskLevel}\` — ${calendar.eventRiskReasonTh}`,
     ...upcomingNewsLines
   ].join('\n').slice(0, 1020);
 
-  const playbookField = (narrative.aiBriefTh || [
-    narrative.headlineTh,
-    narrative.executionPlanTh,
-    narrative.invalidationTh
+  const planField = (narrative.aiBriefTh || [
+    `🟡 **XAUUSD:** ${narrative.executionPlanTh}`,
+    `🔵 **NASDAQ:** ${narrative.nqExecutionPlanTh}`
   ].join('\n\n')).slice(0, 1020);
 
+  const embedColor = (bias.seekAndDestroyActive || nqBias.seekAndDestroyActive)
+    ? 0xf59e0b
+    : bias.totalScore >= 10 && nqBias.totalScore >= 10
+      ? 0x10b981
+      : bias.totalScore <= -10 && nqBias.totalScore <= -10
+        ? 0xef4444
+        : 0xe6b84c;
+
   const accuracyText = accuracyStats?.gradedCount > 0
-    ? ` | Accuracy: ${accuracyStats.winRatePct}% (${accuracyStats.wins}/${accuracyStats.gradedCount})`
+    ? ` | XAU WinRate: ${accuracyStats.winRatePct}%`
     : '';
 
   const embed = {
-    title: `${emoji} XAUUSD ICT BIAS — ${checkpoint.label}`,
-    url: dashboardUrl || undefined,
-    description: `**${bias.biasTh}**\nComposite Score: **\`${fmtNum(bias.totalScore, 1, '+')}/100\`** | HTF: \`${fmtNum(bias.htfScore, 1, '+')}\` | Session: \`${fmtNum(bias.sessionScore, 1, '+')}\` | Conviction: **\`${bias.conviction}\`**`,
-    color: bias.seekAndDestroyActive ? 0xf59e0b : bias.discordColor,
+    title: `⚡ ICT QUANT BRIEF — ${checkpoint.label}`,
+    url: summaryUrl || undefined,
+    description: `**${crossAsset.regimeTitleTh}**\n${crossAsset.regimeDescTh}\n\n📊 **Macro Core:** DXY \`${fmtNum(market.dxy?.price, 2)}\` | US10Y \`${fmtNum(market.us10y?.price, 2)}%\` | 10Y Real \`${fmtNum(fred.realYield10y?.value, 2)}%\` | VIX \`${fmtNum(market.vix?.price, 2)}\``,
+    color: embedColor,
     fields: [
-      { name: '📊 5-Pillar Quant + ICT Breakdown', value: pillarLines, inline: false },
-      { name: '🎯 ICT Key Levels (Spot Calibrated)', value: keyLevelsText, inline: false },
-      { name: '🧲 Draw on Liquidity & FVGs', value: dolText, inline: true },
-      { name: '⚡ Macro & SMT Pulse', value: `${macroText}\n${smtText}`, inline: true },
-      { name: '🚨 Economic Calendar & Seek-and-Destroy Gate', value: calendarField, inline: false },
-      { name: '🧭 แผนเทรด ICT ประจำ Session', value: playbookField, inline: false }
+      { name: '🟡 XAUUSD (Gold Spot)', value: xauText, inline: true },
+      { name: '🔵 NASDAQ (NQ / US100)', value: nqText, inline: true },
+      { name: '⚖️ ผลดี–ผลเสียเทียบกัน (XAUUSD vs NASDAQ)', value: impactLines.slice(0, 1020), inline: false },
+      { name: '🚨 ปฏิทินข่าวแดง & Seek-and-Destroy', value: calendarField, inline: false },
+      { name: '🧭 แผนเทรด ICT ประจำ Session', value: planField, inline: false }
     ],
     footer: {
       text: `TH: ${schedule.nowTH} | NY: ${schedule.nowNY} (${schedule.nyOffsetLabel})${accuracyText}`
@@ -105,16 +98,16 @@ export function buildDiscordPayload(snapshot, dashboardUrl = '') {
     timestamp: snapshot.generatedAt
   };
 
-  if (dashboardUrl) {
+  if (baseUrl) {
     embed.fields.push({
-      name: '🌐 Full Interactive Dashboard',
-      value: `[เปิดดูกราฟ ตัวเลขครบทุกมิติ และประวัติย้อนหลัง](${dashboardUrl})`,
+      name: '🌐 เปิดดูเว็บ Dashboard (แยกหน้าชัดเจน)',
+      value: `[📊 หน้าสรุปตัวเลข & Bias](${summaryUrl})  •  [📰 หน้าข่าวละเอียด & ปฏิทิน](${newsUrl})  •  [🎯 แผนที่ ICT & SMT](${ictUrl})`,
       inline: false
     });
   }
 
   return {
-    username: 'XAUUSD ICT Quant Desk',
+    username: 'ICT Quant Desk (XAU × NQ)',
     embeds: [embed]
   };
 }
@@ -138,7 +131,7 @@ export async function sendDiscordNotification(snapshot, { webhookUrl, dashboardU
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(12000)
+    signal: AbortSignal.timeout(15000)
   });
 
   if (!res.ok) {
@@ -146,6 +139,6 @@ export async function sendDiscordNotification(snapshot, { webhookUrl, dashboardU
     throw new Error(`Discord Webhook failed (${res.status}): ${errText}`);
   }
 
-  console.log('[discord] Notification sent successfully.');
+  console.log('[discord] Dual-Asset Notification sent successfully.');
   return { sent: true };
 }

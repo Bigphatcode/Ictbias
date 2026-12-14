@@ -4,17 +4,22 @@ import { fileURLToPath } from 'node:url';
 
 import {
   buildTodayScheduleTH,
+  findDueUnsentCheckpoint,
   getActiveKillzone,
   inferCurrentCheckpoint,
-  matchScheduledCheckpoint
+  isMarketOpen
 } from './timezone.mjs';
 import { fetchAllMarketData, round } from './fetchers/market.mjs';
 import { fetchAllFredData } from './fetchers/fred.mjs';
 import { fetchGoldCot } from './fetchers/cot.mjs';
 import { fetchEconomicCalendar } from './fetchers/calendar.mjs';
 import { fetchGoldNews } from './fetchers/news.mjs';
-import { analyzeIctStructure } from './engine/ict.mjs';
-import { computeBiasModel } from './engine/biasModel.mjs';
+import { analyzeIctStructure, analyzeNasdaqIctStructure } from './engine/ict.mjs';
+import {
+  buildCrossAssetImpactMatrix,
+  computeBiasModel,
+  computeNasdaqBiasModel
+} from './engine/biasModel.mjs';
 import { buildDeterministicNarrative, enhanceNarrativeWithGemini } from './engine/narrative.mjs';
 import { sendDiscordNotification } from './notify/discord.mjs';
 
@@ -66,82 +71,105 @@ function parseArgs(argv) {
   return opts;
 }
 
-/**
- * Grade past ungraded directional bias entries once >= 3.5 hours have passed.
- * Tracks real rolling accuracy overall and per ICT session!
- */
-function updateAndGradeHistory(history, currentSnapshot) {
+function gradeOutcome(bias, score, entryPrice, exitPrice, flatThreshold) {
+  if (entryPrice == null || exitPrice == null) return { outcome: 'PENDING', delta: null };
+  const delta = round(exitPrice - entryPrice, 2);
+  if (bias === 'NEUTRAL') {
+    const movePct = Math.abs(delta / entryPrice) * 100;
+    return { outcome: movePct <= 0.45 ? 'WIN' : 'SKIP_NEUTRAL', delta };
+  }
+  const predictedUp = score > 0;
+  if (Math.abs(delta) < flatThreshold) return { outcome: 'FLAT', delta };
+  if ((predictedUp && delta > 0) || (!predictedUp && delta < 0)) return { outcome: 'WIN', delta };
+  return { outcome: 'LOSS', delta };
+}
+
+function updateAndGradeHistory(history, currentSnapshot, shouldRecordCheckpoint, markSentKey) {
   const nowMs = Date.parse(currentSnapshot.generatedAt);
   const currentSpot = currentSnapshot.ict.spotPrice;
+  const currentNq = currentSnapshot.nqIct.spotPrice;
   const records = Array.isArray(history?.records) ? [...history.records] : [];
+  const sentSet = new Set(Array.isArray(history?.sentCheckpointKeys) ? history.sentCheckpointKeys : []);
+  if (markSentKey) sentSet.add(markSentKey);
 
+  // Grade past ungraded session calls once >= 3.5 hours have elapsed
   for (const rec of records) {
     if (rec.outcome !== 'PENDING') continue;
     const ageHours = (nowMs - Date.parse(rec.generatedAt)) / 3600000;
-    if (ageHours < 3.5 || rec.spotPrice == null || currentSpot == null) continue;
+    if (ageHours < 3.5) continue;
 
-    const delta = round(currentSpot - rec.spotPrice, 2);
+    const xauGrade = gradeOutcome(rec.bias, rec.totalScore, rec.spotPrice, currentSpot, 1.5);
     rec.exitSpotPrice = currentSpot;
-    rec.deltaPts = delta;
+    rec.deltaPts = xauGrade.delta;
+    rec.outcome = xauGrade.outcome;
     rec.gradedAt = currentSnapshot.generatedAt;
 
-    if (rec.bias === 'NEUTRAL') {
-      // Neutral is considered accurate if price stayed within ±0.45% chop band
-      const movePct = Math.abs(delta / rec.spotPrice) * 100;
-      rec.outcome = movePct <= 0.45 ? 'WIN' : 'SKIP_NEUTRAL';
-    } else {
-      const predictedUp = rec.totalScore > 0;
-      if (Math.abs(delta) < 1.5) {
-        rec.outcome = 'FLAT';
-      } else if ((predictedUp && delta > 0) || (!predictedUp && delta < 0)) {
-        rec.outcome = 'WIN';
-      } else {
-        rec.outcome = 'LOSS';
-      }
+    if (rec.nqPrice != null && currentNq != null && rec.nqBias) {
+      const nqGrade = gradeOutcome(rec.nqBias, rec.nqScore, rec.nqPrice, currentNq, 15);
+      rec.exitNqPrice = currentNq;
+      rec.nqDeltaPts = nqGrade.delta;
+      rec.nqOutcome = nqGrade.outcome;
     }
   }
 
-  // Upsert current checkpoint entry (keyed by NY date + checkpoint ID)
-  const entryKey = `${currentSnapshot.schedule.dateKeyNY}_${currentSnapshot.checkpoint.id}`;
-  const newEntry = {
-    key: entryKey,
-    generatedAt: currentSnapshot.generatedAt,
-    timeTH: currentSnapshot.schedule.nowTH,
-    timeNY: currentSnapshot.schedule.nowNY,
-    checkpointId: currentSnapshot.checkpoint.id,
-    checkpointLabel: currentSnapshot.checkpoint.label,
-    spotPrice: currentSpot,
-    totalScore: currentSnapshot.bias.totalScore,
-    htfScore: currentSnapshot.bias.htfScore,
-    sessionScore: currentSnapshot.bias.sessionScore,
-    bias: currentSnapshot.bias.bias,
-    conviction: currentSnapshot.bias.conviction,
-    seekAndDestroy: currentSnapshot.bias.seekAndDestroyActive,
-    primaryDOL: currentSnapshot.bias.primaryDOL,
-    invalidation: currentSnapshot.bias.invalidationLevel,
-    dxy: currentSnapshot.market.dxy?.price ?? null,
-    us10y: currentSnapshot.market.us10y?.price ?? null,
-    realYield10y: currentSnapshot.fred.realYield10y?.value ?? null,
-    smtSilver: currentSnapshot.ict.smt.goldSilver.signal,
-    smtDxy: currentSnapshot.ict.smt.goldDxy.signal,
-    outcome: 'PENDING',
-    exitSpotPrice: null,
-    deltaPts: null,
-    gradedAt: null
-  };
+  if (shouldRecordCheckpoint) {
+    const entryKey = currentSnapshot.checkpointKey;
+    const newEntry = {
+      key: entryKey,
+      generatedAt: currentSnapshot.generatedAt,
+      timeTH: currentSnapshot.schedule.nowTH,
+      timeNY: currentSnapshot.schedule.nowNY,
+      checkpointId: currentSnapshot.checkpoint.id,
+      checkpointLabel: currentSnapshot.checkpoint.label,
+      spotPrice: currentSpot,
+      totalScore: currentSnapshot.bias.totalScore,
+      htfScore: currentSnapshot.bias.htfScore,
+      sessionScore: currentSnapshot.bias.sessionScore,
+      bias: currentSnapshot.bias.bias,
+      conviction: currentSnapshot.bias.conviction,
+      nqPrice: currentNq,
+      nqScore: currentSnapshot.nqBias.totalScore,
+      nqBias: currentSnapshot.nqBias.bias,
+      regime: currentSnapshot.crossAsset.regimeId,
+      seekAndDestroy: currentSnapshot.bias.seekAndDestroyActive,
+      primaryDOL: currentSnapshot.bias.primaryDOL,
+      invalidation: currentSnapshot.bias.invalidationLevel,
+      dxy: currentSnapshot.market.dxy?.price ?? null,
+      us10y: currentSnapshot.market.us10y?.price ?? null,
+      realYield10y: currentSnapshot.fred.realYield10y?.value ?? null,
+      smtSilver: currentSnapshot.ict.smt.goldSilver.signal,
+      smtDxy: currentSnapshot.ict.smt.goldDxy.signal,
+      smtNqEs: currentSnapshot.nqIct.smt.nqEs.signal,
+      notifiedDiscord: currentSnapshot.notifiedDiscord,
+      outcome: 'PENDING',
+      exitSpotPrice: null,
+      deltaPts: null,
+      nqOutcome: 'PENDING',
+      exitNqPrice: null,
+      nqDeltaPts: null,
+      gradedAt: null
+    };
 
-  const existingIdx = records.findIndex((r) => r.key === entryKey);
-  if (existingIdx >= 0) {
-    records[existingIdx] = { ...records[existingIdx], ...newEntry, outcome: records[existingIdx].outcome };
-  } else {
-    records.unshift(newEntry);
+    const existingIdx = records.findIndex((r) => r.key === entryKey);
+    if (existingIdx >= 0) {
+      records[existingIdx] = {
+        ...records[existingIdx],
+        ...newEntry,
+        outcome: records[existingIdx].outcome,
+        nqOutcome: records[existingIdx].nqOutcome || 'PENDING'
+      };
+    } else {
+      records.unshift(newEntry);
+    }
   }
 
-  const trimmed = records.slice(0, 120);
-
-  // Compute accuracy summary across graded directional calls (WIN/LOSS)
+  const trimmed = records.slice(0, 140);
   const graded = trimmed.filter((r) => r.outcome === 'WIN' || r.outcome === 'LOSS');
   const wins = graded.filter((r) => r.outcome === 'WIN').length;
+
+  const nqGraded = trimmed.filter((r) => r.nqOutcome === 'WIN' || r.nqOutcome === 'LOSS');
+  const nqWins = nqGraded.filter((r) => r.nqOutcome === 'WIN').length;
+
   const bySession = {};
   for (const r of graded) {
     if (!bySession[r.checkpointId]) bySession[r.checkpointId] = { wins: 0, total: 0 };
@@ -158,11 +186,18 @@ function updateAndGradeHistory(history, currentSnapshot) {
     wins,
     losses: graded.length - wins,
     winRatePct: graded.length > 0 ? round((wins / graded.length) * 100, 1) : null,
+    nqGradedCount: nqGraded.length,
+    nqWins,
+    nqWinRatePct: nqGraded.length > 0 ? round((nqWins / nqGraded.length) * 100, 1) : null,
     bySession
   };
 
+  // Keep last 90 sent keys so file stays compact
+  const sentCheckpointKeys = Array.from(sentSet).slice(-90);
+
   return {
     updatedAt: currentSnapshot.generatedAt,
+    sentCheckpointKeys,
     accuracyStats,
     records: trimmed
   };
@@ -172,34 +207,43 @@ async function main() {
   loadLocalEnv();
   const opts = parseArgs(process.argv.slice(2));
   const now = new Date();
-  const schedule = buildTodayScheduleTH(now);
-
-  // Check if scheduled run matches an ICT checkpoint (auto-DST safe!)
-  const scheduledMatch = matchScheduledCheckpoint(now, 25);
-  if (!opts.force && !opts.session && !scheduledMatch) {
-    console.log(
-      `[run] No ICT checkpoint active right now (NY: ${schedule.nowNY}, TH: ${schedule.nowTH}). Use --force to run immediately.`
-    );
-    return;
-  }
-
-  const checkpoint = inferCurrentCheckpoint(now, opts.session || scheduledMatch?.id);
   const existingLatest = readJsonSafe(LATEST_PATH, null);
-  const existingHistory = readJsonSafe(HISTORY_PATH, { records: [] });
+  const existingHistory = readJsonSafe(HISTORY_PATH, { records: [], sentCheckpointKeys: [] });
 
-  // Prevent duplicate cron notification within same NY trading day + checkpoint
-  const currentKey = `${schedule.dateKeyNY}_${checkpoint.id}`;
-  const alreadySentThisCheckpoint =
-    !opts.force &&
-    existingLatest?.checkpointKey === currentKey &&
-    existingLatest?.notifiedDiscord === true;
+  // Migrate legacy notified checkpoint key if sentCheckpointKeys wasn't populated yet
+  const sentKeys = new Set(existingHistory.sentCheckpointKeys || []);
+  if (existingLatest?.notifiedDiscord && existingLatest?.checkpointKey) {
+    sentKeys.add(existingLatest.checkpointKey);
+  }
 
-  if (alreadySentThisCheckpoint) {
-    console.log(`[run] Checkpoint ${currentKey} already updated & notified. Skipping duplicate cron tick.`);
+  const marketOpen = isMarketOpen(now);
+  const dueCheckpoint = findDueUnsentCheckpoint(now, Array.from(sentKeys));
+
+  // Only skip completely on weekend market-closed scheduled ticks (never skip weekdays!)
+  if (!opts.force && !opts.session && !marketOpen && !dueCheckpoint) {
+    console.log(`[run] Market closed (weekend) and no due checkpoint. Skipping cleanly.`);
     return;
   }
 
-  console.log(`[run] Starting XAUUSD ICT Bias Pipeline for ${checkpoint.id} (${schedule.nowTH} TH | ${schedule.nowNY} NY)...`);
+  // Decide which checkpoint label & whether Discord webhook should fire this run
+  const checkpoint = opts.session
+    ? inferCurrentCheckpoint(now, opts.session)
+    : dueCheckpoint
+      ? dueCheckpoint.cp
+      : inferCurrentCheckpoint(now);
+
+  const schedule = buildTodayScheduleTH(now, Array.from(sentKeys));
+  const checkpointKey = dueCheckpoint
+    ? dueCheckpoint.key
+    : `${schedule.tradingDayKey}_${checkpoint.id}`;
+
+  const shouldSendDiscord = Boolean(
+    opts.notify && (opts.force || Boolean(opts.session) || Boolean(dueCheckpoint))
+  );
+
+  console.log(
+    `[run] Updating XAUUSD + NASDAQ ICT Desk | Mode: ${opts.force ? 'FORCED' : dueCheckpoint ? `CHECKPOINT_DUE (${dueCheckpoint.key}, lag ${Math.round(dueCheckpoint.elapsedMins)}m)` : 'LIVE_WEB_REFRESH'} | Discord: ${shouldSendDiscord}`
+  );
 
   const [market, fred, cot, calendar, news] = await Promise.all([
     fetchAllMarketData(),
@@ -210,32 +254,54 @@ async function main() {
   ]);
 
   const ict = analyzeIctStructure(market);
+  const nqIct = analyzeNasdaqIctStructure(market);
   const bias = computeBiasModel({ market, fred, cot, calendar, news, ict, now });
+  const nqBias = computeNasdaqBiasModel({ market, fred, calendar, news, nqIct, now });
+  const crossAsset = buildCrossAssetImpactMatrix({
+    market,
+    fred,
+    cot,
+    calendar,
+    news,
+    ict,
+    nqIct,
+    xauBias: bias,
+    nqBias
+  });
   const activeKillzone = getActiveKillzone(now);
 
   const deterministicNarrative = buildDeterministicNarrative({
     checkpoint,
     biasModel: bias,
+    nqBiasModel: nqBias,
     ict,
-    calendar,
-    market,
-    fred
+    nqIct,
+    crossAsset,
+    calendar
   });
 
-  // Compact intraday chart series for web dashboard mini-sparkline (last 64 15m candles, spot-calibrated)
-  const offset = market.quotes.efpSpread ?? 0;
+  const xauOffset = market.quotes.efpSpread ?? 0;
   const sparkline15m = (market.series.gold15m || []).slice(-64).map((c) => ({
     t: c.time,
-    o: round(c.open - offset, 2),
-    h: round(c.high - offset, 2),
-    l: round(c.low - offset, 2),
-    c: round(c.close - offset, 2)
+    o: round(c.open - xauOffset, 2),
+    h: round(c.high - xauOffset, 2),
+    l: round(c.low - xauOffset, 2),
+    c: round(c.close - xauOffset, 2)
+  }));
+
+  const nqSparkline15m = (market.series.nq15m || []).slice(-64).map((c) => ({
+    t: c.time,
+    o: round(c.open, 2),
+    h: round(c.high, 2),
+    l: round(c.low, 2),
+    c: round(c.close, 2)
   }));
 
   const snapshot = {
-    version: '1.0.0',
+    version: '2.0.0',
     generatedAt: now.toISOString(),
-    checkpointKey: currentKey,
+    updateType: shouldSendDiscord ? 'SESSION_CHECKPOINT' : 'LIVE_REFRESH',
+    checkpointKey,
     checkpoint,
     activeKillzone,
     schedule,
@@ -245,37 +311,51 @@ async function main() {
     calendar,
     news,
     ict,
+    nqIct,
     bias,
+    nqBias,
+    crossAsset,
     narrative: deterministicNarrative,
     sparkline15m,
+    nqSparkline15m,
     accuracyStats: null,
     notifiedDiscord: false
   };
 
   snapshot.narrative = await enhanceNarrativeWithGemini(deterministicNarrative, snapshot);
 
-  const updatedHistory = updateAndGradeHistory(existingHistory, snapshot);
-  snapshot.accuracyStats = updatedHistory.accuracyStats;
-
-  if (opts.notify) {
+  let sentSuccessfully = false;
+  if (shouldSendDiscord) {
     try {
       const notifRes = await sendDiscordNotification(snapshot, {
         webhookUrl: process.env.DISCORD_WEBHOOK_URL,
         dashboardUrl: process.env.DASHBOARD_URL || '',
         dryRun: opts.dryRun
       });
-      snapshot.notifiedDiscord = Boolean(notifRes.sent);
+      sentSuccessfully = Boolean(notifRes.sent);
+      snapshot.notifiedDiscord = sentSuccessfully;
     } catch (err) {
       console.error(`[discord] Error sending webhook: ${err.message}`);
     }
   }
+
+  const shouldRecordCheckpoint = Boolean(opts.force || Boolean(opts.session) || Boolean(dueCheckpoint) || existingHistory.records.length === 0);
+  const updatedHistory = updateAndGradeHistory(
+    existingHistory,
+    snapshot,
+    shouldRecordCheckpoint,
+    sentSuccessfully ? checkpointKey : null
+  );
+  snapshot.accuracyStats = updatedHistory.accuracyStats;
+  // Refresh schedule sentToday badges with newly sent key
+  snapshot.schedule = buildTodayScheduleTH(now, updatedHistory.sentCheckpointKeys);
 
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(LATEST_PATH, JSON.stringify(snapshot, null, 2), 'utf8');
   fs.writeFileSync(HISTORY_PATH, JSON.stringify(updatedHistory, null, 2), 'utf8');
 
   console.log(
-    `[run] DONE! XAUUSD Spot: ${ict.spotPrice} | Bias: ${bias.bias} (${bias.totalScore}/100) | HTF: ${bias.htfScore} | Session: ${bias.sessionScore} | EventRisk: ${calendar.eventRiskLevel}`
+    `[run] DONE! XAUUSD: ${ict.spotPrice} (${bias.bias} ${bias.totalScore}) | NASDAQ NQ: ${nqIct.spotPrice} (${nqBias.bias} ${nqBias.totalScore}) | Regime: ${crossAsset.regimeId} | DiscordSent: ${sentSuccessfully}`
   );
 }
 

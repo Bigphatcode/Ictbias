@@ -3,364 +3,462 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XAUUSD ICT Quant Desk — Daily & Session Bias Terminal</title>
+  <title>ICT Quant Desk — XAUUSD × NASDAQ Daily &amp; Session Bias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Institutional Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon">AU</div>
+  <!-- Sticky Top App Navigation -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark">IQ</div>
         <div>
-          <h1>XAUUSD <span>ICT QUANT DESK</span></h1>
-          <p class="subtitle">5-Pillar Empirical Macro + ICT Time &amp; Liquidity Bias Engine</p>
+          <div class="brand-title">ICT QUANT DESK <span class="brand-pair">XAU × NQ</span></div>
+          <div class="brand-sub" id="data-freshness">กำลังตรวจสอบเวลาอัปเดต...</div>
         </div>
       </div>
 
-      <div class="clocks">
-        <div class="clock-chip">
-          <span class="clock-label">THAILAND (ICT)</span>
-          <strong id="clock-th" class="mono">--:--:--</strong>
-        </div>
-        <div class="clock-chip">
-          <span class="clock-label">NEW YORK <em id="dst-tag"></em></span>
-          <strong id="clock-ny" class="mono">--:--:--</strong>
-        </div>
-        <div class="clock-chip">
-          <span class="clock-label">LONDON</span>
-          <strong id="clock-ldn" class="mono">--:--:--</strong>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <div class="killzone-pill" id="live-killzone-pill">
-          <span class="dot"></span>
-          <span id="live-killzone-text">Loading Killzone...</span>
-        </div>
-        <button id="refresh-spot-btn" class="btn-ghost" title="ดึงราคา Spot XAUUSD ล่าสุด">
-          ↻ Live Spot
+      <!-- Primary Multi-Page Navigation -->
+      <nav class="nav-tabs" aria-label="หน้าหลัก">
+        <button class="nav-tab active" data-page="summary">
+          <span class="tab-ico">📊</span> สรุปตัวเลข &amp; Bias
         </button>
-      </div>
-    </header>
+        <button class="nav-tab" data-page="news">
+          <span class="tab-ico">📰</span> ข่าวละเอียด &amp; ปฏิทิน
+          <span class="nav-badge hidden" id="nav-news-badge">0</span>
+        </button>
+        <button class="nav-tab" data-page="ict">
+          <span class="tab-ico">🎯</span> แผนที่ ICT &amp; SMT
+        </button>
+        <button class="nav-tab" data-page="history">
+          <span class="tab-ico">📈</span> สถิติ &amp; รอบเวลา
+        </button>
+      </nav>
 
-    <!-- Live TradingView Ticker Tape -->
-    <section class="ticker-bar" aria-label="Live Market Tape">
-      <div class="tradingview-widget-container">
-        <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-        {
-          "symbols": [
-            { "proName": "OANDA:XAUUSD", "title": "XAUUSD Spot" },
-            { "proName": "OANDA:XAGUSD", "title": "XAGUSD Silver" },
-            { "proName": "TVC:DXY", "title": "DXY Dollar" },
-            { "proName": "TVC:US10Y", "title": "US10Y Yield" },
-            { "proName": "CBOE:VIX", "title": "VIX" },
-            { "proName": "FX:USDJPY", "title": "USDJPY" },
-            { "proName": "TVC:USOIL", "title": "WTI Oil" }
-          ],
-          "showSymbolLogo": true,
-          "isTransparent": true,
-          "displayMode": "adaptive",
-          "colorTheme": "dark",
-          "locale": "en"
-        }
-        </script>
+      <!-- Live Clocks & Killzone Status -->
+      <div class="header-status">
+        <div class="kz-status" id="live-kz-pill">
+          <span class="kz-dot"></span>
+          <span id="live-kz-text">--</span>
+        </div>
+        <div class="clock-compact mono">
+          <span>TH <strong id="clock-th">--:--</strong></span>
+          <span class="sep">|</span>
+          <span>NY <strong id="clock-ny">--:--</strong> <em id="dst-chip">EST</em></span>
+        </div>
       </div>
+    </div>
+
+    <!-- Fast Native Telemetry Strip (Zero iframe lag) -->
+    <div class="telemetry-strip">
+      <div class="telemetry-inner" id="telemetry-strip">
+        <span class="muted">กำลังโหลดราคาตลาด...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Persistent Seek & Destroy / Event Warning Banner (Only when active) -->
+    <div id="global-warning" class="warning-banner hidden"></div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 1: SUMMARY & BIAS (หน้าสรุปตัวเลข & เปรียบเทียบ XAU vs NQ)  -->
+    <!-- ================================================================ -->
+    <section id="page-summary" class="page-view active">
+      <!-- Market Regime Executive Banner -->
+      <div class="regime-banner" id="regime-banner">
+        <div class="regime-left">
+          <div class="eyebrow">MARKET REGIME TODAY • XAUUSD vs NASDAQ</div>
+          <h1 id="regime-title">กำลังโหลดบทสรุปตลาด...</h1>
+          <p id="regime-desc" class="lead-text"></p>
+        </div>
+        <div class="regime-right">
+          <div class="next-session-box">
+            <span class="label-sm">NEXT ICT SESSION</span>
+            <strong id="next-cp-name">--</strong>
+            <div class="countdown-big mono" id="next-cp-countdown">--:--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Hero Asset Bias Cards: XAUUSD vs NASDAQ Side-by-Side -->
+      <div class="dual-hero-grid">
+        <!-- XAUUSD Card -->
+        <article class="asset-card gold-card">
+          <div class="asset-head">
+            <div class="asset-title-wrap">
+              <span class="asset-icon gold-ico">Au</span>
+              <div>
+                <div class="asset-name">XAUUSD <span>Gold Spot</span></div>
+                <div class="asset-sub mono" id="xau-sub-meta">COMEX GC=F • EFP --</div>
+              </div>
+            </div>
+            <div class="asset-price-wrap">
+              <div class="price-big mono" id="xau-price">----.--</div>
+              <div class="price-sub mono" id="xau-chg">--</div>
+            </div>
+          </div>
+
+          <div class="bias-meter-box">
+            <div class="bias-meter-top">
+              <div>
+                <span class="label-sm">COMPOSITE BIAS</span>
+                <div class="verdict-text" id="xau-verdict">--</div>
+              </div>
+              <div class="score-pill mono" id="xau-score">--</div>
+            </div>
+            <div class="meter-track">
+              <div class="meter-mid"></div>
+              <div class="meter-fill" id="xau-meter-fill"></div>
+            </div>
+            <div class="meter-sub-row">
+              <span>HTF: <strong class="mono" id="xau-htf">--</strong></span>
+              <span>Session: <strong class="mono" id="xau-sess">--</strong></span>
+              <span class="pill-mini" id="xau-conv">--</span>
+            </div>
+          </div>
+
+          <div class="key-three-grid">
+            <div class="k3-box">
+              <span class="label-sm">PRIMARY DOL (เป้า)</span>
+              <strong class="mono text-green" id="xau-dol">--</strong>
+              <small id="xau-dol-lbl">--</small>
+            </div>
+            <div class="k3-box">
+              <span class="label-sm">INVALIDATION (เสียทรง)</span>
+              <strong class="mono text-red" id="xau-inval">--</strong>
+              <small id="xau-inval-lbl">--</small>
+            </div>
+            <div class="k3-box">
+              <span class="label-sm">NY MIDNIGHT / PDH–L</span>
+              <strong class="mono text-gold" id="xau-mid">--</strong>
+              <small class="mono" id="xau-pdhl">--</small>
+            </div>
+          </div>
+
+          <div class="plan-box">
+            <span class="label-sm">แผนเข้าเทรด ICT (XAUUSD)</span>
+            <p id="xau-plan">--</p>
+          </div>
+        </article>
+
+        <!-- NASDAQ Card -->
+        <article class="asset-card nq-card">
+          <div class="asset-head">
+            <div class="asset-title-wrap">
+              <span class="asset-icon nq-ico">NQ</span>
+              <div>
+                <div class="asset-name">NASDAQ <span>US100 / NQ Futures</span></div>
+                <div class="asset-sub mono" id="nq-sub-meta">NDX Cash • Basis --</div>
+              </div>
+            </div>
+            <div class="asset-price-wrap">
+              <div class="price-big mono" id="nq-price">-----.--</div>
+              <div class="price-sub mono" id="nq-chg">--</div>
+            </div>
+          </div>
+
+          <div class="bias-meter-box">
+            <div class="bias-meter-top">
+              <div>
+                <span class="label-sm">COMPOSITE BIAS</span>
+                <div class="verdict-text" id="nq-verdict">--</div>
+              </div>
+              <div class="score-pill mono" id="nq-score">--</div>
+            </div>
+            <div class="meter-track">
+              <div class="meter-mid"></div>
+              <div class="meter-fill" id="nq-meter-fill"></div>
+            </div>
+            <div class="meter-sub-row">
+              <span>HTF: <strong class="mono" id="nq-htf">--</strong></span>
+              <span>Session: <strong class="mono" id="nq-sess">--</strong></span>
+              <span class="pill-mini" id="nq-conv">--</span>
+            </div>
+          </div>
+
+          <div class="key-three-grid">
+            <div class="k3-box">
+              <span class="label-sm">PRIMARY DOL (เป้า)</span>
+              <strong class="mono text-green" id="nq-dol">--</strong>
+              <small id="nq-dol-lbl">--</small>
+            </div>
+            <div class="k3-box">
+              <span class="label-sm">INVALIDATION (เสียทรง)</span>
+              <strong class="mono text-red" id="nq-inval">--</strong>
+              <small id="nq-inval-lbl">--</small>
+            </div>
+            <div class="k3-box">
+              <span class="label-sm">MIDNIGHT / 9:30 OPEN</span>
+              <strong class="mono text-cyan" id="nq-mid">--</strong>
+              <small class="mono" id="nq-pdhl">--</small>
+            </div>
+          </div>
+
+          <div class="plan-box">
+            <span class="label-sm">แผนเข้าเทรด ICT (NASDAQ)</span>
+            <p id="nq-plan">--</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Cross-Asset Impact Comparison Matrix (ผลดี–ผลเสียเทียบกันระหว่าง XAUUSD vs NASDAQ) -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">CROSS-ASSET IMPACT COMPARISON</div>
+            <h2>ตารางเปรียบเทียบผลดี–ผลเสีย: XAUUSD vs NASDAQ</h2>
+          </div>
+          <button class="btn-soft" data-goto="news">ดูข่าวละเอียด &amp; ปฏิทิน →</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="clean-table impact-table">
+            <thead>
+              <tr>
+                <th style="width:18%">ปัจจัย &amp; ตัวเลขล่าสุด</th>
+                <th style="width:28%">🟡 ผลต่อ XAUUSD (ทองคำ)</th>
+                <th style="width:28%">🔵 ผลต่อ NASDAQ (US100)</th>
+                <th style="width:26%">ความสัมพันธ์ระหว่าง 2 ตัว</th>
+              </tr>
+            </thead>
+            <tbody id="impact-matrix-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Clean 5-Pillar Quantitative Breakdown (Toggle XAU / NQ) -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">TRANSPARENT QUANT MODEL (±100 PTS)</div>
+            <h2>รายละเอียดที่มาคะแนน Bias 5 เสาหลัก</h2>
+          </div>
+          <div class="seg-control" id="summary-pillar-toggle">
+            <button class="seg-btn active" data-asset="xau">🟡 XAUUSD</button>
+            <button class="seg-btn" data-asset="nq">🔵 NASDAQ</button>
+          </div>
+        </div>
+
+        <div class="pillars-split">
+          <div id="summary-pillar-bars" class="pillar-bars"></div>
+          <div id="summary-factor-list" class="factor-cards"></div>
+        </div>
+      </article>
     </section>
 
-    <!-- Seek & Destroy / Event Risk Alert Banner -->
-    <div id="alert-banner" class="alert-banner hidden"></div>
-
-    <!-- Main Dashboard Grid -->
-    <main class="main-content" id="dashboard-root">
-      <!-- Hero Row: Bias Gauge + ICT Playbook + Price Level Map -->
-      <section class="hero-grid">
-        <!-- Bias Score Gauge Card -->
-        <article class="card bias-hero-card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow" id="checkpoint-badge">SESSION BRIEF</span>
-              <h2 id="checkpoint-title">Loading snapshot...</h2>
-            </div>
-            <span class="timestamp-pill mono" id="snapshot-time">--</span>
-          </div>
-
-          <div class="spot-row">
-            <div class="spot-main">
-              <span class="muted">XAUUSD SPOT (CALIBRATED)</span>
-              <div class="spot-price mono" id="spot-price">----.--</div>
-            </div>
-            <div class="spot-meta">
-              <div><span class="muted">COMEX GC=F</span><strong class="mono" id="fut-price">--</strong></div>
-              <div><span class="muted">EFP SPREAD</span><strong class="mono" id="efp-spread">--</strong></div>
-              <div><span class="muted">14D ATR</span><strong class="mono" id="atr-val">--</strong></div>
-            </div>
-          </div>
-
-          <!-- Semicircle SVG Bias Gauge -->
-          <div class="gauge-wrap">
-            <svg viewBox="0 0 260 148" class="bias-gauge" aria-label="Composite Bias Gauge">
-              <defs>
-                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#ef4444" />
-                  <stop offset="35%" stop-color="#f59e0b" />
-                  <stop offset="65%" stop-color="#f59e0b" />
-                  <stop offset="100%" stop-color="#10b981" />
-                </linearGradient>
-              </defs>
-              <path d="M 24 128 A 106 106 0 0 1 236 128" fill="none" stroke="#1e2736" stroke-width="18" stroke-linecap="round" />
-              <path d="M 24 128 A 106 106 0 0 1 236 128" fill="none" stroke="url(#gaugeGrad)" stroke-width="18" stroke-linecap="round" opacity="0.88" />
-              <g id="gauge-needle" transform="rotate(0 130 128)">
-                <line x1="130" y1="128" x2="130" y2="34" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" />
-                <circle cx="130" cy="128" r="7" fill="#e6b84c" stroke="#0a0d12" stroke-width="2" />
-              </g>
-              <text x="20" y="145" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">-100</text>
-              <text x="126" y="18" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">0</text>
-              <text x="215" y="145" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">+100</text>
-            </svg>
-            <div class="gauge-readout">
-              <div class="score-big mono" id="total-score">--</div>
-              <div class="bias-label" id="bias-label">--</div>
-              <div class="conviction-tag" id="conviction-tag">--</div>
-            </div>
-          </div>
-
-          <!-- HTF vs Session Split -->
-          <div class="subscore-grid">
-            <div class="subscore-box">
-              <span class="muted">HTF MACRO BIAS (1D/1W)</span>
-              <strong class="mono" id="htf-score">--</strong>
-            </div>
-            <div class="subscore-box">
-              <span class="muted">SESSION BIAS (KILLZONE)</span>
-              <strong class="mono" id="session-score">--</strong>
-            </div>
-            <div class="subscore-box">
-              <span class="muted">HTF ↔ SESSION ALIGN</span>
-              <strong id="align-status">--</strong>
-            </div>
-          </div>
-        </article>
-
-        <!-- ICT Thai Playbook + Key Targets -->
-        <article class="card playbook-card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">ICT EXECUTION PLAYBOOK</span>
-              <h2>แผนเทรดประจำ Session</h2>
-            </div>
-            <span class="tag-gold" id="narrative-source">Quant Engine</span>
-          </div>
-
-          <div class="playbook-body" id="playbook-body">
-            <p class="muted">กำลังโหลดบทวิเคราะห์...</p>
-          </div>
-
-          <!-- DOL & Invalidation Strip -->
-          <div class="dol-strip">
-            <div class="dol-box bull-accent">
-              <span class="muted">PRIMARY DRAW ON LIQUIDITY (DOL)</span>
-              <strong class="mono" id="primary-dol">--</strong>
-              <small id="primary-dol-label">--</small>
-            </div>
-            <div class="dol-box gold-accent">
-              <span class="muted">SECONDARY TARGET</span>
-              <strong class="mono" id="secondary-dol">--</strong>
-              <small id="secondary-dol-label">--</small>
-            </div>
-            <div class="dol-box bear-accent">
-              <span class="muted">BIAS INVALIDATION</span>
-              <strong class="mono" id="invalidation-val">--</strong>
-              <small id="invalidation-label">--</small>
-            </div>
-          </div>
-
-          <!-- Next Killzone Countdown -->
-          <div class="next-kz-bar">
-            <div>
-              <span class="muted">NEXT ICT CHECKPOINT</span>
-              <strong id="next-checkpoint-name">--</strong>
-            </div>
-            <div class="countdown mono" id="next-checkpoint-countdown">--:--:--</div>
-          </div>
-        </article>
-      </section>
-
-      <!-- Row 2: Intraday ICT Price Map SVG + 5-Pillar Quant Scoreboard -->
-      <section class="two-col-grid">
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">15M SPOT-CALIBRATED CHART + ICT LEVELS</span>
-              <h2>แผนที่สภาพคล่อง (Liquidity &amp; Session Map)</h2>
-            </div>
-            <div class="legend-inline">
-              <span class="leg gold">Midnight</span>
-              <span class="leg cyan">Asian</span>
-              <span class="leg green">PDH/BSL</span>
-              <span class="leg red">PDL/SSL</span>
-            </div>
-          </div>
-          <div id="ict-chart-container" class="chart-container"></div>
-          <div class="sweeps-strip" id="sweeps-strip"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">STATISTICAL MODEL BREAKDOWN</span>
-              <h2>5-Pillar Quantitative Scoreboard</h2>
-            </div>
-            <span class="muted mono">Total: ±100 pts</span>
-          </div>
-          <div id="pillar-bars" class="pillar-bars"></div>
-          <div class="factor-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Factor</th>
-                  <th>Value</th>
-                  <th class="right">Score</th>
-                </tr>
-              </thead>
-              <tbody id="factors-tbody"></tbody>
-            </table>
-          </div>
-        </article>
-      </section>
-
-      <!-- Row 3: ICT PD Array Matrix (Levels + IPDA + FVGs) & Intermarket SMT + Macro Grid -->
-      <section class="two-col-grid">
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">ICT PD ARRAY &amp; IPDA MATRIX</span>
-              <h2>Liquidity Ladder, IPDA 20/40/60 &amp; FVGs</h2>
-            </div>
-          </div>
-
-          <!-- Key Reference Levels -->
-          <div class="mini-kv-grid" id="ict-levels-grid"></div>
-
-          <!-- IPDA 20/40/60 Meters -->
-          <h3 class="section-subhead">IPDA Dealing Range (Discount &lt; 50% &lt; Premium)</h3>
-          <div id="ipda-meters" class="ipda-meters"></div>
-
-          <!-- BSL vs SSL Liquidity Ladder -->
-          <div class="ladder-grid">
-            <div>
-              <h3 class="section-subhead text-green">Buy-Side Liquidity (BSL ▲)</h3>
-              <ul id="bsl-list" class="level-list"></ul>
-            </div>
-            <div>
-              <h3 class="section-subhead text-red">Sell-Side Liquidity (SSL ▼)</h3>
-              <ul id="ssl-list" class="level-list"></ul>
-            </div>
-          </div>
-
-          <!-- Active Unmitigated FVGs -->
-          <h3 class="section-subhead">Active Unmitigated FVGs (1D / 4H)</h3>
-          <div id="fvg-list" class="fvg-grid"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">INTERMARKET &amp; MACRO DRIVERS</span>
-              <h2>ICT SMT Divergence &amp; Macro Pulse</h2>
-            </div>
-          </div>
-
-          <!-- SMT Highlight Cards -->
-          <div class="smt-grid" id="smt-cards"></div>
-
-          <!-- Macro Metrics Grid -->
-          <h3 class="section-subhead">Core Macro &amp; Cross-Asset Telemetry</h3>
-          <div class="macro-grid" id="macro-grid"></div>
-
-          <!-- CFTC COT Institutional Positioning -->
-          <h3 class="section-subhead">CFTC Gold COT Positioning (Smart Money vs Funds)</h3>
-          <div id="cot-box" class="cot-box"></div>
-        </article>
-      </section>
-
-      <!-- Row 4: Red Folder Calendar + Gold/Fed News + ICT Session Schedule -->
-      <section class="three-col-grid">
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">FOREXFACTORY ECONOMIC CALENDAR</span>
-              <h2>ปฏิทินข่าวแดง (เวลาไทย)</h2>
-            </div>
-            <span class="badge" id="event-risk-badge">--</span>
-          </div>
-          <div class="scroll-list" id="calendar-list"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">NEWS &amp; FED CATALYSTS</span>
-              <h2>พาดหัวข่าวที่กระทบ XAUUSD</h2>
-            </div>
-            <span class="badge" id="news-tone-badge">--</span>
-          </div>
-          <div class="scroll-list" id="news-list"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <span class="eyebrow">AUTO-DST ICT SCHEDULE</span>
-              <h2>ตารางอัปเดต Session วันนี้</h2>
-            </div>
-            <span class="muted mono" id="dst-summary">--</span>
-          </div>
-          <div id="schedule-list" class="schedule-list"></div>
-        </article>
-      </section>
-
-      <!-- Row 5: Bias History Journal & Rolling Statistical Accuracy -->
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <span class="eyebrow">BIAS JOURNAL &amp; ACCURACY TRACKER</span>
-            <h2>บันทึกย้อนหลังและสถิติความแม่นยำราย Session</h2>
-          </div>
-          <div class="accuracy-pills" id="accuracy-pills"></div>
+    <!-- ================================================================ -->
+    <!-- PAGE 2: DETAILED NEWS & ECONOMIC CALENDAR (หน้าข่าวละเอียดแยกต่างหาก) -->
+    <!-- ================================================================ -->
+    <section id="page-news" class="page-view">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">MACRO CATALYSTS • ECONOMIC CALENDAR &amp; NEWS</div>
+          <h1>ข่าวละเอียด &amp; ผลกระทบต่อ XAUUSD vs NASDAQ</h1>
+          <p class="lead-text">แยกดูปฏิทินตัวเลขเศรษฐกิจสหรัฐฯ พร้อมคู่มืออ่านผลดี–ผลเสียทั้งกรณีออกสูง/ต่ำกว่าคาด และข่าวการเงินละเอียด</p>
         </div>
-        <div class="table-scroll">
-          <table class="data-table">
+        <div class="event-status-card" id="news-event-risk-box">
+          <span class="label-sm">EVENT RISK / SEEK &amp; DESTROY</span>
+          <strong id="news-risk-level">--</strong>
+          <small id="news-risk-desc">--</small>
+        </div>
+      </div>
+
+      <!-- Detailed Economic Calendar Cards -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">FOREXFACTORY WEEKLY CALENDAR (THAILAND TIME)</div>
+            <h2>ปฏิทินตัวเลขเศรษฐกิจ &amp; คู่มือผลดี–ผลเสีย (XAU vs NQ)</h2>
+          </div>
+          <div class="filter-pills" id="cal-filters">
+            <button class="pill-btn active" data-filter="all">ทั้งหมด</button>
+            <button class="pill-btn" data-filter="high">🔴 เฉพาะข่าวแดง (High)</button>
+            <button class="pill-btn" data-filter="today">📅 เฉพาะวันนี้</button>
+            <button class="pill-btn" data-filter="upcoming">⏳ ที่ยังไม่ประกาศ</button>
+          </div>
+        </div>
+
+        <div id="detailed-calendar-grid" class="cal-cards-grid"></div>
+      </article>
+
+      <!-- Detailed News Feed with Dual-Asset Impact Tags -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">FXSTREET • FEDERAL RESERVE • CNBC MARKETS</div>
+            <h2>ข่าวการเงินและภูมิรัฐศาสตร์ละเอียด (แยกผลกระทบ XAU / NQ)</h2>
+          </div>
+          <div class="filter-pills" id="news-filters">
+            <button class="pill-btn active" data-filter="all">ทั้งหมด</button>
+            <button class="pill-btn" data-filter="xau">🟡 กระทบ XAUUSD</button>
+            <button class="pill-btn" data-filter="nq">🔵 กระทบ NASDAQ</button>
+            <button class="pill-btn" data-filter="geo">🌍 ภูมิรัฐศาสตร์ / เฟด</button>
+          </div>
+        </div>
+
+        <div id="detailed-news-list" class="news-detail-grid"></div>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 3: ICT LIQUIDITY MAP, KEY LEVELS & SMT HUB                  -->
+    <!-- ================================================================ -->
+    <section id="page-ict" class="page-view">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">ICT TIME, PRICE, LIQUIDITY &amp; SMT HUB</div>
+          <h1>แผนที่สภาพคล่อง ICT &amp; SMT Divergence</h1>
+          <p class="lead-text">สลับดูกราฟ 15m พร้อมเส้น NY Midnight Open, PDH/PDL, Asian/London Range, IPDA 20/40/60 และ FVG ค้างของทั้งทองและ Nasdaq</p>
+        </div>
+        <div class="seg-control large" id="ict-asset-toggle">
+          <button class="seg-btn active" data-asset="xau">🟡 XAUUSD (Gold)</button>
+          <button class="seg-btn" data-asset="nq">🔵 NASDAQ (NQ)</button>
+        </div>
+      </div>
+
+      <!-- Full-width 15m SVG Liquidity Map -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow" id="ict-chart-eyebrow">15M INTRADAY LIQUIDITY MAP</div>
+            <h2 id="ict-chart-title">กราฟ 15m พร้อมแนวรับ–ต้าน ICT สำคัญ</h2>
+          </div>
+          <div class="chart-legend">
+            <span class="leg gold">Midnight Open</span>
+            <span class="leg cyan">Asian Range</span>
+            <span class="leg green">PDH / Bull FVG</span>
+            <span class="leg red">PDL / Bear FVG</span>
+          </div>
+        </div>
+        <div id="ict-svg-wrap" class="svg-chart-box"></div>
+        <div id="ict-sweeps-wrap" class="sweeps-row"></div>
+      </article>
+
+      <!-- 4-Pair SMT Divergence Hub -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">SMART MONEY TECHNIQUE (H1 SWING DIVERGENCE)</div>
+            <h2>ศูนย์ตรวจจับ SMT Divergence ครบ 4 คู่หลัก</h2>
+          </div>
+        </div>
+        <div id="smt-hub-grid" class="smt-four-grid"></div>
+      </article>
+
+      <!-- PD Array Matrix: Levels + IPDA + Liquidity Ladder + Active FVGs -->
+      <div class="two-col">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">KEY REFERENCE LEVELS &amp; IPDA RANGE</div>
+              <h2 id="ict-levels-title">แนวอ้างอิงสำคัญ &amp; กรอบ IPDA 20/40/60 วัน</h2>
+            </div>
+          </div>
+          <div id="ict-key-grid" class="kv-grid"></div>
+          <h3 class="subhead">IPDA Dealing Range (Discount &lt; 50% &lt; Premium)</h3>
+          <div id="ict-ipda-wrap" class="ipda-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">DRAW ON LIQUIDITY &amp; FAIR VALUE GAPS</div>
+              <h2>BSL / SSL Liquidity Ladder &amp; FVG ค้าง (1D / 4H)</h2>
+            </div>
+          </div>
+          <div class="ladder-two">
+            <div>
+              <h3 class="subhead text-green">Buy-Side Liquidity (BSL ▲)</h3>
+              <ul id="ict-bsl-list" class="liq-list"></ul>
+            </div>
+            <div>
+              <h3 class="subhead text-red">Sell-Side Liquidity (SSL ▼)</h3>
+              <ul id="ict-ssl-list" class="liq-list"></ul>
+            </div>
+          </div>
+          <h3 class="subhead">Active Unmitigated FVGs (BISI / SIBI)</h3>
+          <div id="ict-fvg-grid" class="fvg-cards"></div>
+        </article>
+      </div>
+
+      <!-- CFTC Gold COT Positioning -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">INSTITUTIONAL FUTURES POSITIONING (CFTC)</div>
+            <h2>รายงาน CFTC Gold COT — Smart Money (Commercials) vs กองทุน</h2>
+          </div>
+          <span class="pill-mini mono" id="cot-date-pill">--</span>
+        </div>
+        <div id="cot-detail-box"></div>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 4: SCHEDULE, WEBHOOK LOG & ACCURACY JOURNAL                 -->
+    <!-- ================================================================ -->
+    <section id="page-history" class="page-view">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">AUTOMATION SCHEDULE &amp; PERFORMANCE JOURNAL</div>
+          <h1>รอบเวลาอัปเดตอัตโนมัติ &amp; สถิติความแม่นยำ</h1>
+          <p class="lead-text">ตรวจสอบสถานะการยิง Discord Webhook ในแต่ละ Session ของวันนี้ (ปรับเวลา DST อัตโนมัติ) และผลตรวจคำตอบย้อนหลัง</p>
+        </div>
+        <div class="kpi-row" id="history-kpis"></div>
+      </div>
+
+      <!-- Today's 6 ICT Checkpoints Status -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">AUTO-DST ICT SESSION CHECKPOINTS</div>
+            <h2>ตารางรอบอัปเดต &amp; ยิง Discord วันนี้</h2>
+          </div>
+          <span class="pill-mini mono" id="sched-dst-pill">--</span>
+        </div>
+        <div id="schedule-cards-grid" class="sched-grid"></div>
+      </article>
+
+      <!-- Historical Accuracy Table -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">BIAS ACCURACY JOURNAL</div>
+            <h2>ประวัติ Bias ย้อนหลัง (XAUUSD &amp; NASDAQ)</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
             <thead>
               <tr>
                 <th>เวลา (TH)</th>
                 <th>Session</th>
-                <th class="right">Entry Spot</th>
-                <th class="right">Score</th>
-                <th>Bias</th>
-                <th>SMT</th>
-                <th class="right">DXY / US10Y</th>
-                <th class="right">Move (pts)</th>
-                <th>Result</th>
+                <th class="right">XAU Entry</th>
+                <th>XAU Bias</th>
+                <th class="right">XAU Move</th>
+                <th>ผล XAU</th>
+                <th class="right">NQ Entry</th>
+                <th>NQ Bias</th>
+                <th>ผล NQ</th>
               </tr>
             </thead>
-            <tbody id="history-tbody"></tbody>
+            <tbody id="history-table-body"></tbody>
           </table>
         </div>
-      </section>
-    </main>
+      </article>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <p>
-        <strong>XAUUSD ICT Quant Desk</strong> — 100% Free Open-Data Pipeline (Yahoo Finance, Swissquote Spot, FRED TIPS, CFTC COT, ForexFactory, FXStreet/Fed RSS).
-        ใช้เพื่อประกอบการวิเคราะห์กรอบ Directional Bias &amp; Liquidity เท่านั้น ไม่ใช่คำแนะนำการลงทุน
-      </p>
-    </footer>
-  </div>
+  <footer class="app-footer">
+    <p>
+      <strong>ICT Quant Desk (XAUUSD × NASDAQ)</strong> — 100% Free Automated Pipeline (Yahoo Finance, Swissquote Spot, FRED TIPS, CFTC COT, ForexFactory, FXStreet/CNBC/Fed RSS).
+      ใช้เพื่อช่วยวางกรอบ Bias และทำความเข้าใจปัจจัยตลาด ไม่ใช่คำแนะนำการลงทุน
+    </p>
+  </footer>
 
   <script type="module" src="./app.js"></script>
 </body>

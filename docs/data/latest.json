@@ -1,4 +1,5 @@
 {
+<<<<<<< Updated upstream
   "version": "1.0.0",
   "generatedAt": "2026-12-11T16:56:09.442Z",
   "checkpointKey": "2026-12-11_LONDON_CLOSE",
@@ -8,6 +9,18 @@
     "labelTh": "ช่วง London Close Killzone (PM Fix)",
     "nyHour": 11,
     "nyMinute": 30,
+=======
+  "version": "2.0.0",
+  "generatedAt": "2026-12-14T11:36:22.083Z",
+  "updateType": "LIVE_REFRESH",
+  "checkpointKey": "2026-12-14_LONDON_OPEN",
+  "checkpoint": {
+    "id": "LONDON_OPEN",
+    "label": "Asian Close → London Open Killzone",
+    "labelTh": "ปิด Asian → เปิด London Open Killzone",
+    "nyHour": 2,
+    "nyMinute": 0,
+>>>>>>> Stashed changes
     "validDaysNY": [
       1,
       2,
@@ -15,28 +28,42 @@
       4,
       5
     ],
+<<<<<<< Updated upstream
     "focusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของรอบวัน"
+=======
+    "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open"
+>>>>>>> Stashed changes
   },
   "activeKillzone": {
-    "id": "LONDON_CLOSE_KZ",
-    "name": "London Close / Silver Bullet (10:00–12:00 NY)",
-    "nameTh": "London Close + Silver Bullet",
-    "isKillzone": true
+    "id": "DEAD_ZONE",
+    "name": "Inter-Session / Dead Zone",
+    "nameTh": "ช่วงรอยต่อระหว่าง Session",
+    "isKillzone": false
   },
   "schedule": {
     "isUSDST": false,
-    "nyOffsetLabel": "EST (UTC-5 / Winter)",
+    "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
+<<<<<<< Updated upstream
     "nowNY": "2026-12-11 11:56",
     "nowLondon": "2026-12-11 16:56",
     "nowTH": "2026-12-11 23:56",
     "dateKeyTH": "2026-12-11",
     "dateKeyNY": "2026-12-11",
+=======
+    "nowNY": "2026-12-14 06:36",
+    "nowLondon": "2026-12-14 11:36",
+    "nowTH": "2026-12-14 18:36",
+    "dateKeyTH": "2026-12-14",
+    "dateKeyNY": "2026-12-14",
+    "tradingDayKey": "2026-12-14",
+    "marketOpen": true,
+>>>>>>> Stashed changes
     "checkpoints": [
       {
         "id": "ASIAN_OPEN",
         "label": "Asian Open & Daily Prep",
-        "labelTh": "เปิดตลาด Asian + เตรียมแผนรายวัน",
+        "labelTh": "เปิด Asian + เตรียมแผนรายวัน",
         "nyHour": 19,
         "nyMinute": 0,
         "validDaysNY": [
@@ -46,13 +73,15 @@
           3,
           4
         ],
-        "focusTh": "สรุปปิดแท่ง NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
+        "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
+        "checkpointKey": "2026-12-14_ASIAN_OPEN",
+        "sentToday": false,
         "nyTimeStr": "19:00 NY",
         "thTimeStr": "07:00 น."
       },
       {
         "id": "LONDON_OPEN",
-        "label": "Asian Close / London Open Killzone",
+        "label": "Asian Close → London Open Killzone",
         "labelTh": "ปิด Asian → เปิด London Open Killzone",
         "nyHour": 2,
         "nyMinute": 0,
@@ -63,14 +92,16 @@
           4,
           5
         ],
-        "focusTh": "เช็กกรอบ Asian High/Low เพื่อหา Judas Swing (การกวาดสภาพคล่องหลอกช่วง London Open)",
+        "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
+        "checkpointKey": "2026-12-14_LONDON_OPEN",
+        "sentToday": false,
         "nyTimeStr": "02:00 NY",
         "thTimeStr": "14:00 น."
       },
       {
         "id": "NY_PRE_OPEN",
-        "label": "London Recap / NY AM Killzone Open",
-        "labelTh": "สรุป London → เปิด NY AM Killzone (ก่อนข่าว 8:30)",
+        "label": "London Recap → NY AM Killzone Open",
+        "labelTh": "สรุป London → เปิด NY AM (ก่อนข่าว 8:30)",
         "nyHour": 7,
         "nyMinute": 0,
         "validDaysNY": [
@@ -80,14 +111,16 @@
           4,
           5
         ],
-        "focusTh": "เช็กว่า London กวาด Asian High/Low ไปแล้วหรือยัง + เตรียมรับข่าวแดง 8:30 NY & COMEX Open",
+        "focusTh": "เช็กว่า London กวาด Asian H/L ไปแล้วหรือยัง + เตรียมรับข่าวแดง 8:30 NY & COMEX/NQ Open",
+        "checkpointKey": "2026-12-14_NY_PRE_OPEN",
+        "sentToday": false,
         "nyTimeStr": "07:00 NY",
         "thTimeStr": "19:00 น."
       },
       {
         "id": "NY_POST_NEWS",
         "label": "Post-US Data & Silver Bullet Window",
-        "labelTh": "หลังข่าวแดงสหรัฐฯ → เตรียมเข้าช่วง Silver Bullet",
+        "labelTh": "หลังข่าวแดง 8:30 → เตรียมรับ NY 9:30 & Silver Bullet",
         "nyHour": 9,
         "nyMinute": 15,
         "validDaysNY": [
@@ -97,7 +130,9 @@
           4,
           5
         ],
-        "focusTh": "สรุปแรงกระแทกหลังข่าว 8:30 NY + ปฏิกิริยา US10Y/DXY + เช็ก SMT Gold/Silver ก่อน NY Equities & Silver Bullet (10:00–11:00 NY)",
+        "focusTh": "สรุปผลหลังข่าว 8:30 NY + ปฏิกิริยา Yield/DXY + เช็ก SMT ก่อน Equities Open 9:30 & Silver Bullet (10:00–11:00 NY)",
+        "checkpointKey": "2026-12-14_NY_POST_NEWS",
+        "sentToday": false,
         "nyTimeStr": "09:15 NY",
         "thTimeStr": "21:15 น."
       },
@@ -114,14 +149,16 @@
           4,
           5
         ],
-        "focusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของรอบวัน",
+        "focusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของวัน",
+        "checkpointKey": "2026-12-14_LONDON_CLOSE",
+        "sentToday": false,
         "nyTimeStr": "11:30 NY",
         "thTimeStr": "23:30 น."
       },
       {
         "id": "NY_CLOSE",
-        "label": "NY Close & Daily Accuracy Scorecard",
-        "labelTh": "ปิดตลาด NY + สรุปผลความแม่นยำ Bias รายวัน",
+        "label": "NY Close & Daily Scorecard",
+        "labelTh": "ปิดตลาด NY + สรุปความแม่นยำ Bias รายวัน",
         "nyHour": 17,
         "nyMinute": 5,
         "validDaysNY": [
@@ -131,13 +168,16 @@
           4,
           5
         ],
-        "focusTh": "สรุปปิดแท่ง Daily, คำนวณ PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ประจำวัน",
+        "focusTh": "ปิดแท่ง Daily, อัปเดต PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ทั้ง XAUUSD & NASDAQ",
+        "checkpointKey": "2026-12-14_NY_CLOSE",
+        "sentToday": false,
         "nyTimeStr": "17:05 NY",
         "thTimeStr": "05:05 น."
       }
     ]
   },
   "market": {
+<<<<<<< Updated upstream
     "xauSpot": 3714.04,
     "goldFutures": 3732.8,
     "efpSpread": 18.77,
@@ -154,10 +194,33 @@
       "change20dPct": -3.93,
       "ema20": 3769.8636,
       "ema50": 3910.7962,
+=======
+    "xauSpot": 3692.11,
+    "goldFutures": 3709.2,
+    "efpSpread": 17.09,
+    "nqFutures": 26360.75,
+    "ndxCash": 26312.85,
+    "nqBasis": 47.9,
+    "nqEsSpread5d": 0.55,
+    "xagSpot": 42.914,
+    "goldSilverRatio": 86.03,
+    "copperGoldRatio": 1.459,
+    "gdxGldSpread5d": -3.07,
+    "gold": {
+      "price": 3709.2,
+      "prevClose": 3743.7,
+      "change1d": -34.5,
+      "change1dPct": -0.92,
+      "change5dPct": -2,
+      "change20dPct": -4.56,
+      "ema20": 3765.026,
+      "ema50": 3904.7476,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     },
     "silver": {
+<<<<<<< Updated upstream
       "price": 43.37,
       "prevClose": 43.903,
       "change1d": -0.533,
@@ -166,10 +229,75 @@
       "change20dPct": -13.21,
       "ema20": 45.3799,
       "ema50": 49.9545,
+=======
+      "price": 42.89,
+      "prevClose": 43.292,
+      "change1d": -0.402,
+      "change1dPct": -0.93,
+      "change5dPct": -3.91,
+      "change20dPct": -12.52,
+      "ema20": 45.1345,
+      "ema50": 49.5972,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     },
+    "nq": {
+      "price": 26360.75,
+      "prevClose": 26322.5,
+      "change1d": 38.25,
+      "change1dPct": 0.15,
+      "change5dPct": -0.49,
+      "change20dPct": -5.97,
+      "ema20": 26947.7886,
+      "ema50": 27871.1072,
+      "aboveEma20": false,
+      "aboveEma50": false
+    },
+    "es": {
+      "price": 7155.75,
+      "prevClose": 7068.75,
+      "change1d": 87,
+      "change1dPct": 1.23,
+      "change5dPct": -1.04,
+      "change20dPct": -5.63,
+      "ema20": 7287.6872,
+      "ema50": 7438.5283,
+      "aboveEma20": false,
+      "aboveEma50": false
+    },
+    "ndx": {
+      "price": 26312.846,
+      "prevClose": 25980.1191,
+      "change1d": 332.7269,
+      "change1dPct": 1.28,
+      "change5dPct": -2.17,
+      "change20dPct": -6.99,
+      "ema20": 26954.2949,
+      "ema50": 27816.0356,
+      "aboveEma20": false,
+      "aboveEma50": false
+    },
+    "qqq": {
+      "price": 640.57,
+      "prevClose": 632.6,
+      "change1d": 7.97,
+      "change1dPct": 1.26,
+      "change5dPct": -2.11,
+      "change20dPct": -6.92,
+      "ema20": 656.0231,
+      "ema50": 676.8922,
+      "aboveEma20": false,
+      "aboveEma50": false,
+      "flowProxy": {
+        "volRatio5v20": 0.84,
+        "netFlowBias": "INFLOW",
+        "change5dPct": -2.11,
+        "change20dPct": -6.92
+      }
+    },
     "dxy": {
+<<<<<<< Updated upstream
       "price": 105.447,
       "prevClose": 105.67,
       "change1d": -0.223,
@@ -178,10 +306,21 @@
       "change20dPct": 2.21,
       "ema20": 104.3155,
       "ema50": 103.1489,
+=======
+      "price": 105.776,
+      "prevClose": 105.51,
+      "change1d": 0.266,
+      "change1dPct": 0.25,
+      "change5dPct": 1.09,
+      "change20dPct": 2.29,
+      "ema20": 104.46,
+      "ema50": 103.2529,
+>>>>>>> Stashed changes
       "aboveEma20": true,
       "aboveEma50": true
     },
     "us10y": {
+<<<<<<< Updated upstream
       "price": 4.873,
       "prevClose": 4.929,
       "change1d": -0.056,
@@ -190,11 +329,22 @@
       "change20dPct": -4.51,
       "ema20": 4.9794,
       "ema50": 5.0074,
+=======
+      "price": 4.883,
+      "prevClose": 4.929,
+      "change1d": -0.046,
+      "change1dPct": -0.93,
+      "change5dPct": -2.77,
+      "change20dPct": -4.31,
+      "ema20": 4.9803,
+      "ema50": 5.0078,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false,
       "intradayChangeBps": -4.6
     },
     "us30y": {
+<<<<<<< Updated upstream
       "price": 5.257,
       "prevClose": 5.303,
       "change1d": -0.046,
@@ -203,10 +353,21 @@
       "change20dPct": -3.24,
       "ema20": 5.3458,
       "ema50": 5.3692,
+=======
+      "price": 5.267,
+      "prevClose": 5.303,
+      "change1d": -0.036,
+      "change1dPct": -0.68,
+      "change5dPct": -2.06,
+      "change20dPct": -3.06,
+      "ema20": 5.3468,
+      "ema50": 5.3696,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     },
     "us5y": {
+<<<<<<< Updated upstream
       "price": 4.717,
       "prevClose": 4.775,
       "change1d": -0.058,
@@ -215,10 +376,21 @@
       "change20dPct": -4.61,
       "ema20": 4.8086,
       "ema50": 4.8273,
+=======
+      "price": 4.734,
+      "prevClose": 4.775,
+      "change1d": -0.041,
+      "change1dPct": -0.86,
+      "change5dPct": -2.57,
+      "change20dPct": -4.27,
+      "ema20": 4.8103,
+      "ema50": 4.8279,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     },
     "vix": {
+<<<<<<< Updated upstream
       "price": 23.35,
       "prevClose": 26.23,
       "change1d": -2.88,
@@ -227,10 +399,21 @@
       "change20dPct": 20.98,
       "ema20": 22.748,
       "ema50": 21.1582,
+=======
+      "price": 23.52,
+      "prevClose": 23.25,
+      "change1d": 0.27,
+      "change1dPct": 1.16,
+      "change5dPct": 1.12,
+      "change20dPct": 2.66,
+      "ema20": 22.8146,
+      "ema50": 21.337,
+>>>>>>> Stashed changes
       "aboveEma20": true,
       "aboveEma50": true
     },
     "spx": {
+<<<<<<< Updated upstream
       "price": 7106.51,
       "prevClose": 7046.5698,
       "change1d": 59.9402,
@@ -239,10 +422,21 @@
       "change20dPct": -6.4,
       "ema20": 7292.6787,
       "ema50": 7433.7799,
+=======
+      "price": 7066.17,
+      "prevClose": 7046.5698,
+      "change1d": 19.6002,
+      "change1dPct": 0.28,
+      "change5dPct": -3.16,
+      "change20dPct": -6.93,
+      "ema20": 7288.7757,
+      "ema50": 7429.3386,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     },
     "usdjpy": {
+<<<<<<< Updated upstream
       "price": 161.301,
       "prevClose": 161.094,
       "change1d": 0.207,
@@ -251,22 +445,40 @@
       "change20dPct": 0.89,
       "ema20": 160.0369,
       "ema50": 158.89,
+=======
+      "price": 161.952,
+      "prevClose": 161.56,
+      "change1d": 0.392,
+      "change1dPct": 0.24,
+      "change5dPct": 0.75,
+      "change20dPct": 1.36,
+      "ema20": 160.2402,
+      "ema50": 158.9444,
+>>>>>>> Stashed changes
       "aboveEma20": true,
       "aboveEma50": true
     },
     "usdcny": {
+<<<<<<< Updated upstream
       "price": 6.6708,
       "prevClose": 6.6739,
       "change1d": -0.0031,
       "change1dPct": -0.05,
+=======
+      "price": 6.6811,
+      "prevClose": 6.6781,
+      "change1d": 0.003,
+      "change1dPct": 0.04,
+>>>>>>> Stashed changes
       "change5dPct": 0.16,
-      "change20dPct": 0.01,
-      "ema20": 6.6685,
-      "ema50": 6.6756,
+      "change20dPct": 0.15,
+      "ema20": 6.6703,
+      "ema50": 6.6762,
       "aboveEma20": true,
-      "aboveEma50": false
+      "aboveEma50": true
     },
     "wti": {
+<<<<<<< Updated upstream
       "price": 77.28,
       "prevClose": 81.91,
       "change1d": -4.63,
@@ -275,10 +487,21 @@
       "change20dPct": -12.91,
       "ema20": 84.062,
       "ema50": 88.7197,
+=======
+      "price": 78.24,
+      "prevClose": 77.2,
+      "change1d": 1.04,
+      "change1dPct": 1.35,
+      "change5dPct": -4.11,
+      "change20dPct": -11.65,
+      "ema20": 83.5026,
+      "ema50": 88.4052,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     },
     "copper": {
+<<<<<<< Updated upstream
       "price": 5.463,
       "prevClose": 5.475,
       "change1d": -0.012,
@@ -287,10 +510,21 @@
       "change20dPct": -11.64,
       "ema20": 5.6572,
       "ema50": 5.9726,
+=======
+      "price": 5.386,
+      "prevClose": 5.389,
+      "change1d": -0.003,
+      "change1dPct": -0.06,
+      "change5dPct": -1.52,
+      "change20dPct": -11.41,
+      "ema20": 5.6249,
+      "ema50": 5.9365,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     },
     "gld": {
+<<<<<<< Updated upstream
       "price": 340.18,
       "prevClose": 338.14,
       "change1d": 2.04,
@@ -317,6 +551,34 @@
       "change20dPct": -2.6,
       "ema20": 79.9068,
       "ema50": 82.5647,
+=======
+      "price": 340.79,
+      "prevClose": 338.14,
+      "change1d": 2.65,
+      "change1dPct": 0.78,
+      "change5dPct": -1.76,
+      "change20dPct": -3.97,
+      "ema20": 344.3435,
+      "ema50": 356.7788,
+      "aboveEma20": false,
+      "aboveEma50": false,
+      "flowProxy": {
+        "volRatio5v20": 0.81,
+        "netFlowBias": "OUTFLOW",
+        "change5dPct": -1.76,
+        "change20dPct": -3.97
+      }
+    },
+    "gdx": {
+      "price": 78.86,
+      "prevClose": 78.49,
+      "change1d": 0.37,
+      "change1dPct": 0.47,
+      "change5dPct": -4.83,
+      "change20dPct": -3.64,
+      "ema20": 79.821,
+      "ema50": 82.3026,
+>>>>>>> Stashed changes
       "aboveEma20": false,
       "aboveEma50": false
     }
@@ -324,16 +586,12 @@
   "fred": {
     "realYield10y": {
       "seriesId": "DFII10",
-      "date": "2026-12-09",
-      "value": 2.81,
-      "change1dBps": -7,
-      "change5dBps": -10,
-      "change20dBps": 15,
+      "date": "2026-12-10",
+      "value": 2.8,
+      "change1dBps": -1,
+      "change5dBps": -15,
+      "change20dBps": 2,
       "history30": [
-        {
-          "date": "2026-10-27",
-          "value": 2.64
-        },
         {
           "date": "2026-10-28",
           "value": 2.67
@@ -449,21 +707,21 @@
         {
           "date": "2026-12-09",
           "value": 2.81
+        },
+        {
+          "date": "2026-12-10",
+          "value": 2.8
         }
       ]
     },
     "breakeven10y": {
       "seriesId": "T10YIE",
-      "date": "2026-12-10",
-      "value": 2.13,
-      "change1dBps": 2,
-      "change5dBps": 0,
-      "change20dBps": -7,
+      "date": "2026-12-11",
+      "value": 2.09,
+      "change1dBps": -4,
+      "change5dBps": -2,
+      "change20dBps": -15,
       "history30": [
-        {
-          "date": "2026-10-28",
-          "value": 2.38
-        },
         {
           "date": "2026-10-29",
           "value": 2.35
@@ -579,21 +837,21 @@
         {
           "date": "2026-12-10",
           "value": 2.13
+        },
+        {
+          "date": "2026-12-11",
+          "value": 2.09
         }
       ]
     },
     "nominal10y": {
       "seriesId": "DGS10",
-      "date": "2026-12-09",
-      "value": 4.92,
-      "change1dBps": -9,
+      "date": "2026-12-10",
+      "value": 4.93,
+      "change1dBps": 1,
       "change5dBps": -15,
-      "change20dBps": 4,
+      "change20dBps": -5,
       "history30": [
-        {
-          "date": "2026-10-27",
-          "value": 4.99
-        },
         {
           "date": "2026-10-28",
           "value": 5.05
@@ -709,21 +967,21 @@
         {
           "date": "2026-12-09",
           "value": 4.92
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.93
         }
       ]
     },
     "nominal2y": {
       "seriesId": "DGS2",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "value": 4.78,
-      "change1dBps": -5,
+      "change1dBps": 0,
       "change5dBps": -8,
-      "change20dBps": 22,
+      "change20dBps": 5,
       "history30": [
-        {
-          "date": "2026-10-27",
-          "value": 4.7
-        },
         {
           "date": "2026-10-28",
           "value": 4.67
@@ -839,21 +1097,21 @@
         {
           "date": "2026-12-09",
           "value": 4.78
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.78
         }
       ]
     },
     "yieldCurve10y2y": {
       "seriesId": "T10Y2Y",
-      "date": "2026-12-10",
-      "value": 0.15,
-      "change1dBps": 1,
-      "change5dBps": -7,
+      "date": "2026-12-11",
+      "value": 0.14,
+      "change1dBps": -1,
+      "change5dBps": -8,
       "change20dBps": -10,
       "history30": [
-        {
-          "date": "2026-10-28",
-          "value": 0.38
-        },
         {
           "date": "2026-10-29",
           "value": 0.37
@@ -969,45 +1227,37 @@
         {
           "date": "2026-12-10",
           "value": 0.15
+        },
+        {
+          "date": "2026-12-11",
+          "value": 0.14
         }
       ]
     }
   },
   "cot": {
-    "reportDate": "2026-12-01",
-    "openInterest": 349733,
-    "oiChange": -23830,
+    "reportDate": "2026-12-08",
+    "openInterest": 352525,
+    "oiChange": 2792,
     "managedMoney": {
-      "long": 120824,
-      "short": 28530,
-      "net": 92294,
-      "wowChange": -9117,
-      "cotIndex26w": 0,
-      "cotIndex52w": 4.6
+      "long": 124338,
+      "short": 25487,
+      "net": 98851,
+      "wowChange": 6557,
+      "cotIndex26w": 12.5,
+      "cotIndex52w": 16.5
     },
     "commercials": {
-      "long": 37842,
-      "short": 209432,
-      "net": -171590,
-      "wowChange": 9210,
-      "cotIndex26w": 100,
-      "cotIndex52w": 100
+      "long": 36833,
+      "short": 218096,
+      "net": -181263,
+      "wowChange": -9673,
+      "cotIndex26w": 91,
+      "cotIndex52w": 92.3
     },
-    "regime": "WASHED_OUT_BULLISH",
-    "regimeTh": "กองทุนลดสถานะ Long ต่ำมาก + Commercials สะสม (โอกาสดีดกลับสูง)",
+    "regime": "BALANCED",
+    "regimeTh": "สถานะกองทุนสมดุล ไม่มีภาวะ Crowded สุดโต่ง",
     "history12w": [
-      {
-        "date": "2026-09-15",
-        "openInterest": 409899,
-        "mmLong": 142394,
-        "mmShort": 9278,
-        "mmNet": 133116,
-        "commLong": 31086,
-        "commShort": 292807,
-        "commNet": -261721,
-        "prodMercNet": -28061,
-        "swapNet": -233660
-      },
       {
         "date": "2026-09-22",
         "openInterest": 412800,
@@ -1139,21 +1389,66 @@
         "commNet": -171590,
         "prodMercNet": -545,
         "swapNet": -171045
+      },
+      {
+        "date": "2026-12-08",
+        "openInterest": 352525,
+        "mmLong": 124338,
+        "mmShort": 25487,
+        "mmNet": 98851,
+        "commLong": 36833,
+        "commShort": 218096,
+        "commNet": -181263,
+        "prodMercNet": 521,
+        "swapNet": -181784
       }
     ]
   },
   "calendar": {
+<<<<<<< Updated upstream
     "fetchedAt": "2026-12-11T16:56:09.442Z",
+=======
+    "fetchedAt": "2026-12-14T11:36:22.083Z",
+>>>>>>> Stashed changes
     "eventRiskLevel": "MODERATE",
     "seekAndDestroyWarning": false,
-    "eventRiskReasonTh": "มีข่าวสหรัฐฯ ระดับกลาง/สูงวันนี้ — ระมัดระวังช่วง 19:30–22:00 น. ตามเวลาไทย",
-    "nextMajorEvent": null,
+    "eventRiskReasonTh": "วันจันทร์ไร้ข่าวแดงสหรัฐฯ — ตามตำรา ICT มักเป็นวันสะสมสภาพคล่อง (Accumulation) เพื่อรอขยายตัววันอังคาร–พฤหัส",
+    "nextMajorEvent": {
+      "title": "Core PPI m/m",
+      "country": "USD",
+      "impact": "High",
+      "tier1": true,
+      "isoDate": "2026-12-15T08:30:00-05:00",
+      "timestamp": 1797341400000,
+      "dateKeyNY": "2026-12-15",
+      "timeNY": "2026-12-15 08:30",
+      "timeTH": "2026-12-15 20:30",
+      "forecast": "0.2%",
+      "previous": "0.3%",
+      "hoursFromNow": 25.89,
+      "isPast": false,
+      "isTodayNY": false,
+      "impactGuide": {
+        "category": "Inflation (เงินเฟ้อ)",
+        "higher": {
+          "xau": "NEGATIVE",
+          "nq": "NEGATIVE",
+          "summaryTh": "เงินเฟ้อสูงกว่าคาด → ตลาดกลัว Fed คง/ขึ้นดอกเบี้ย (Yield & DXY พุ่ง) กดดันระยะสั้นทั้ง XAUUSD และหนักมากกับ NASDAQ"
+        },
+        "lower": {
+          "xau": "POSITIVE",
+          "nq": "POSITIVE",
+          "summaryTh": "เงินเฟ้อต่ำกว่าคาด → หนุนโอกาส Fed ลดดอกเบี้ย (Real Yield & DXY ร่วง) บวกแรงทั้ง XAUUSD และ NASDAQ!"
+        }
+      }
+    },
     "usdRedToday": [],
     "upcomingUsdRed6h": [],
     "upcomingUsdRed24h": [],
     "recentlyReleasedUsdRed": [],
     "weekHighImpact": [
       {
+<<<<<<< Updated upstream
         "title": "ECB President-Designate Hernandez de Cos Speaks",
         "country": "EUR",
         "impact": "High",
@@ -1328,28 +1623,539 @@
         "hoursFromNow": -9.94,
         "isPast": true,
         "isTodayNY": true
+=======
+        "title": "Unemployment Rate",
+        "country": "GBP",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-15T02:00:00-05:00",
+        "timestamp": 1797318000000,
+        "dateKeyNY": "2026-12-15",
+        "timeNY": "2026-12-15 02:00",
+        "timeTH": "2026-12-15 14:00",
+        "forecast": "4.6%",
+        "previous": "4.6%",
+        "hoursFromNow": 19.39,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "GBP / DXY Spillover",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน GBP อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน GBP แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          }
+        }
+>>>>>>> Stashed changes
       },
       {
-        "title": "FOMC Member Waller Speaks",
+        "title": "Core PPI m/m",
         "country": "USD",
-        "impact": "Medium",
+        "impact": "High",
         "tier1": true,
-        "isoDate": "2026-12-11T14:00:00-05:00",
-        "timestamp": 1797015600000,
-        "dateKeyNY": "2026-12-11",
-        "timeNY": "2026-12-11 14:00",
-        "timeTH": "2026-12-12 02:00",
+        "isoDate": "2026-12-15T08:30:00-05:00",
+        "timestamp": 1797341400000,
+        "dateKeyNY": "2026-12-15",
+        "timeNY": "2026-12-15 08:30",
+        "timeTH": "2026-12-15 20:30",
+        "forecast": "0.2%",
+        "previous": "0.3%",
+        "hoursFromNow": 25.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "Inflation (เงินเฟ้อ)",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "เงินเฟ้อสูงกว่าคาด → ตลาดกลัว Fed คง/ขึ้นดอกเบี้ย (Yield & DXY พุ่ง) กดดันระยะสั้นทั้ง XAUUSD และหนักมากกับ NASDAQ"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "POSITIVE",
+            "summaryTh": "เงินเฟ้อต่ำกว่าคาด → หนุนโอกาส Fed ลดดอกเบี้ย (Real Yield & DXY ร่วง) บวกแรงทั้ง XAUUSD และ NASDAQ!"
+          }
+        }
+      },
+      {
+        "title": "PPI m/m",
+        "country": "USD",
+        "impact": "High",
+        "tier1": true,
+        "isoDate": "2026-12-15T08:30:00-05:00",
+        "timestamp": 1797341400000,
+        "dateKeyNY": "2026-12-15",
+        "timeNY": "2026-12-15 08:30",
+        "timeTH": "2026-12-15 20:30",
+        "forecast": "-0.2%",
+        "previous": "0.3%",
+        "hoursFromNow": 25.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "Inflation (เงินเฟ้อ)",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "เงินเฟ้อสูงกว่าคาด → ตลาดกลัว Fed คง/ขึ้นดอกเบี้ย (Yield & DXY พุ่ง) กดดันระยะสั้นทั้ง XAUUSD และหนักมากกับ NASDAQ"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "POSITIVE",
+            "summaryTh": "เงินเฟ้อต่ำกว่าคาด → หนุนโอกาส Fed ลดดอกเบี้ย (Real Yield & DXY ร่วง) บวกแรงทั้ง XAUUSD และ NASDAQ!"
+          }
+        }
+      },
+      {
+        "title": "CPI y/y",
+        "country": "GBP",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-16T02:00:00-05:00",
+        "timestamp": 1797404400000,
+        "dateKeyNY": "2026-12-16",
+        "timeNY": "2026-12-16 02:00",
+        "timeTH": "2026-12-16 14:00",
+        "forecast": "3.7%",
+        "previous": "3.6%",
+        "hoursFromNow": 43.39,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "GBP / DXY Spillover",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน GBP แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          },
+          "lower": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน GBP อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          }
+        }
+      },
+      {
+        "title": "Core Retail Sales m/m",
+        "country": "USD",
+        "impact": "High",
+        "tier1": true,
+        "isoDate": "2026-12-16T08:30:00-05:00",
+        "timestamp": 1797427800000,
+        "dateKeyNY": "2026-12-16",
+        "timeNY": "2026-12-16 08:30",
+        "timeTH": "2026-12-16 20:30",
+        "forecast": "-0.1%",
+        "previous": "0.6%",
+        "hoursFromNow": 49.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "US Growth (เศรษฐกิจ)",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "POSITIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจแกร่งกว่าคาด → หนุนโหมด Risk-On (ผลดีต่อ NASDAQ) แต่ดัน Yield/DXY แข็ง กดดัน XAUUSD"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจอ่อนแอกว่าคาด → หนุนความต้องการ Safe-Haven และลดดอกเบี้ย (ผลดีต่อ XAUUSD) แต่กดดัน NASDAQ จากความกังวลชะลอตัว"
+          }
+        }
+      },
+      {
+        "title": "Retail Sales m/m",
+        "country": "USD",
+        "impact": "High",
+        "tier1": true,
+        "isoDate": "2026-12-16T08:30:00-05:00",
+        "timestamp": 1797427800000,
+        "dateKeyNY": "2026-12-16",
+        "timeNY": "2026-12-16 08:30",
+        "timeTH": "2026-12-16 20:30",
+        "forecast": "0.0%",
+        "previous": "0.2%",
+        "hoursFromNow": 49.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "US Growth (เศรษฐกิจ)",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "POSITIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจแกร่งกว่าคาด → หนุนโหมด Risk-On (ผลดีต่อ NASDAQ) แต่ดัน Yield/DXY แข็ง กดดัน XAUUSD"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจอ่อนแอกว่าคาด → หนุนความต้องการ Safe-Haven และลดดอกเบี้ย (ผลดีต่อ XAUUSD) แต่กดดัน NASDAQ จากความกังวลชะลอตัว"
+          }
+        }
+      },
+      {
+        "title": "Monetary Policy Summary",
+        "country": "GBP",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T07:00:00-05:00",
+        "timestamp": 1797508800000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 07:00",
+        "timeTH": "2026-12-17 19:00",
         "forecast": "-",
         "previous": "-",
+<<<<<<< Updated upstream
         "hoursFromNow": 2.06,
+=======
+        "hoursFromNow": 72.39,
+>>>>>>> Stashed changes
         "isPast": false,
-        "isTodayNY": true
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "GBP / DXY Spillover",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน GBP แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          },
+          "lower": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน GBP อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          }
+        }
+      },
+      {
+        "title": "MPC Official Bank Rate Votes",
+        "country": "GBP",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T07:00:00-05:00",
+        "timestamp": 1797508800000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 07:00",
+        "timeTH": "2026-12-17 19:00",
+        "forecast": "6-0-3",
+        "previous": "9-0-0",
+        "hoursFromNow": 72.39,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "GBP / DXY Spillover",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน GBP แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          },
+          "lower": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน GBP อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          }
+        }
+      },
+      {
+        "title": "Official Bank Rate",
+        "country": "GBP",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T07:00:00-05:00",
+        "timestamp": 1797508800000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 07:00",
+        "timeTH": "2026-12-17 19:00",
+        "forecast": "4.25%",
+        "previous": "4.00%",
+        "hoursFromNow": 72.39,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "GBP / DXY Spillover",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน GBP แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          },
+          "lower": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน GBP อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          }
+        }
+      },
+      {
+        "title": "Main Refinancing Rate",
+        "country": "EUR",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T08:15:00-05:00",
+        "timestamp": 1797513300000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 08:15",
+        "timeTH": "2026-12-17 20:15",
+        "forecast": "2.90%",
+        "previous": "2.65%",
+        "hoursFromNow": 73.64,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "EUR / DXY Spillover",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน EUR แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          },
+          "lower": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน EUR อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          }
+        }
+      },
+      {
+        "title": "Monetary Policy Statement",
+        "country": "EUR",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T08:15:00-05:00",
+        "timestamp": 1797513300000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 08:15",
+        "timeTH": "2026-12-17 20:15",
+        "forecast": "-",
+        "previous": "-",
+        "hoursFromNow": 73.64,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "EUR / DXY Spillover",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน EUR แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          },
+          "lower": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน EUR อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          }
+        }
+      },
+      {
+        "title": "Philly Fed Manufacturing Index",
+        "country": "USD",
+        "impact": "Medium",
+        "tier1": false,
+        "isoDate": "2026-12-17T08:30:00-05:00",
+        "timestamp": 1797514200000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 08:30",
+        "timeTH": "2026-12-17 20:30",
+        "forecast": "11.8",
+        "previous": "6.3",
+        "hoursFromNow": 73.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "US Growth (เศรษฐกิจ)",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "POSITIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจแกร่งกว่าคาด → หนุนโหมด Risk-On (ผลดีต่อ NASDAQ) แต่ดัน Yield/DXY แข็ง กดดัน XAUUSD"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจอ่อนแอกว่าคาด → หนุนความต้องการ Safe-Haven และลดดอกเบี้ย (ผลดีต่อ XAUUSD) แต่กดดัน NASDAQ จากความกังวลชะลอตัว"
+          }
+        }
+      },
+      {
+        "title": "ECB Press Conference",
+        "country": "EUR",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T08:45:00-05:00",
+        "timestamp": 1797515100000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 08:45",
+        "timeTH": "2026-12-17 20:45",
+        "forecast": "-",
+        "previous": "-",
+        "hoursFromNow": 74.14,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "EUR / DXY Spillover",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขหนุนค่าเงิน EUR แข็ง → กด DXY อ่อนลง ช่วยหนุน XAUUSD ทางอ้อม"
+          },
+          "lower": {
+            "xau": "NEGATIVE",
+            "nq": "MIXED",
+            "summaryTh": "ตัวเลขกดดันค่าเงิน EUR อ่อน → ดัน DXY แข็งขึ้น กดดัน XAUUSD ระยะสั้น"
+          }
+        }
+      },
+      {
+        "title": "BOJ Policy Rate",
+        "country": "JPY",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T22:30:00-05:00",
+        "timestamp": 1797564600000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 22:30",
+        "timeTH": "2026-12-18 10:30",
+        "forecast": "<1.50%",
+        "previous": "<1.25%",
+        "hoursFromNow": 87.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "BOJ / Carry Trade",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "BOJ ตึงตัว/เยนแข็งแรง → เสี่ยงปิด Yen Carry Trade กดดันหุ้น Tech/NASDAQ แต่หนุน Safe-Haven ทองคำ"
+          },
+          "lower": {
+            "xau": "NEUTRAL",
+            "nq": "POSITIVE",
+            "summaryTh": "BOJ ผ่อนคลาย → หนุนสภาพคล่อง Carry Trade เป็นผลดีต่อ NASDAQ"
+          }
+        }
+      },
+      {
+        "title": "Monetary Policy Statement",
+        "country": "JPY",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-17T22:30:00-05:00",
+        "timestamp": 1797564600000,
+        "dateKeyNY": "2026-12-17",
+        "timeNY": "2026-12-17 22:30",
+        "timeTH": "2026-12-18 10:30",
+        "forecast": "-",
+        "previous": "-",
+        "hoursFromNow": 87.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "BOJ / Carry Trade",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "BOJ ตึงตัว/เยนแข็งแรง → เสี่ยงปิด Yen Carry Trade กดดันหุ้น Tech/NASDAQ แต่หนุน Safe-Haven ทองคำ"
+          },
+          "lower": {
+            "xau": "NEUTRAL",
+            "nq": "POSITIVE",
+            "summaryTh": "BOJ ผ่อนคลาย → หนุนสภาพคล่อง Carry Trade เป็นผลดีต่อ NASDAQ"
+          }
+        }
+      },
+      {
+        "title": "BOJ Press Conference",
+        "country": "JPY",
+        "impact": "High",
+        "tier1": false,
+        "isoDate": "2026-12-18T01:30:00-05:00",
+        "timestamp": 1797575400000,
+        "dateKeyNY": "2026-12-18",
+        "timeNY": "2026-12-18 01:30",
+        "timeTH": "2026-12-18 13:30",
+        "forecast": "-",
+        "previous": "-",
+        "hoursFromNow": 90.89,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "BOJ / Carry Trade",
+          "higher": {
+            "xau": "POSITIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "BOJ ตึงตัว/เยนแข็งแรง → เสี่ยงปิด Yen Carry Trade กดดันหุ้น Tech/NASDAQ แต่หนุน Safe-Haven ทองคำ"
+          },
+          "lower": {
+            "xau": "NEUTRAL",
+            "nq": "POSITIVE",
+            "summaryTh": "BOJ ผ่อนคลาย → หนุนสภาพคล่อง Carry Trade เป็นผลดีต่อ NASDAQ"
+          }
+        }
+      },
+      {
+        "title": "Revised UoM Consumer Sentiment",
+        "country": "USD",
+        "impact": "Medium",
+        "tier1": false,
+        "isoDate": "2026-12-18T10:00:00-05:00",
+        "timestamp": 1797606000000,
+        "dateKeyNY": "2026-12-18",
+        "timeNY": "2026-12-18 10:00",
+        "timeTH": "2026-12-18 22:00",
+        "forecast": "55.8",
+        "previous": "55.7",
+        "hoursFromNow": 99.39,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "US Growth (เศรษฐกิจ)",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "POSITIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจแกร่งกว่าคาด → หนุนโหมด Risk-On (ผลดีต่อ NASDAQ) แต่ดัน Yield/DXY แข็ง กดดัน XAUUSD"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "ตัวเลขเศรษฐกิจอ่อนแอกว่าคาด → หนุนความต้องการ Safe-Haven และลดดอกเบี้ย (ผลดีต่อ XAUUSD) แต่กดดัน NASDAQ จากความกังวลชะลอตัว"
+          }
+        }
+      },
+      {
+        "title": "Revised UoM Inflation Expectations",
+        "country": "USD",
+        "impact": "Medium",
+        "tier1": false,
+        "isoDate": "2026-12-18T10:00:00-05:00",
+        "timestamp": 1797606000000,
+        "dateKeyNY": "2026-12-18",
+        "timeNY": "2026-12-18 10:00",
+        "timeTH": "2026-12-18 22:00",
+        "forecast": "-",
+        "previous": "3.5%",
+        "hoursFromNow": 99.39,
+        "isPast": false,
+        "isTodayNY": false,
+        "impactGuide": {
+          "category": "Inflation (เงินเฟ้อ)",
+          "higher": {
+            "xau": "NEGATIVE",
+            "nq": "NEGATIVE",
+            "summaryTh": "เงินเฟ้อสูงกว่าคาด → ตลาดกลัว Fed คง/ขึ้นดอกเบี้ย (Yield & DXY พุ่ง) กดดันระยะสั้นทั้ง XAUUSD และหนักมากกับ NASDAQ"
+          },
+          "lower": {
+            "xau": "POSITIVE",
+            "nq": "POSITIVE",
+            "summaryTh": "เงินเฟ้อต่ำกว่าคาด → หนุนโอกาส Fed ลดดอกเบี้ย (Real Yield & DXY ร่วง) บวกแรงทั้ง XAUUSD และ NASDAQ!"
+          }
+        }
       }
     ]
   },
   "news": {
     "headlines": [
       {
+<<<<<<< Updated upstream
         "source": "Federal Reserve",
         "title": "Federal Reserve issues FOMC statement",
         "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -1407,9 +2213,355 @@
     "bullHits": 0,
     "bearHits": 0,
     "netTone": "MIXED"
+=======
+        "source": "FXStreet",
+        "title": "Gold struggles to attract buyers amid hawkish Fed outlook, strong US Dollar",
+        "link": "https://www.fxstreet.com/news/gold-struggles-to-attract-buyers-amid-hawkish-fed-outlook-strong-us-dollar-202612141109",
+        "pubDate": "Mon, 14 Dec 2026 11:09:36 GMT",
+        "timeTH": "2026-12-14 18:09",
+        "timestamp": 1797246576000,
+        "snippet": "Gold (XAU/USD) starts the week on the back foot as a hawkish Federal Reserve (Fed) monetary policy outlook and sustained US Dollar (USD) strength keep the metal under pressure. At the time of writing, XAU/USD trades around $3,685 after facing rejection near $3",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Euro approaches 20-month lows near 1.0750 with a ECB rate hike priced in",
+        "link": "https://www.fxstreet.com/news/euro-approaches-20-month-lows-near-10750-with-a-ecb-rate-hike-priced-in-202612140942",
+        "pubDate": "Mon, 14 Dec 2026 09:42:57 GMT",
+        "timeTH": "2026-12-14 16:42",
+        "timestamp": 1797241377000,
+        "snippet": "The Euro (EUR) has resumed its broader bearish trend against the US Dollar (USD) on Monday, reversing the frail recovery attempt seen on Friday, amid broad Greenback strength.",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Silver price today: Silver falls, according to FXStreet data",
+        "link": "https://www.fxstreet.com/news/silver-price-today-silver-falls-according-to-fxstreet-data-202612140936",
+        "pubDate": "Mon, 14 Dec 2026 09:36:33 GMT",
+        "timeTH": "2026-12-14 16:36",
+        "timestamp": 1797240993000,
+        "snippet": "Silver prices (XAG/USD) fell on Monday, according to FXStreet data. Silver trades at $42.93 per troy ounce, down 1.56% from the $43.61 it cost on Friday.",
+        "category": "GOLD_FLOW",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEUTRAL",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "มีแรงขายทำกำไรในกลุ่มโลหะมีค่า/ทองคำ (ผลเสียต่อ XAUUSD ระยะสั้น)"
+      },
+      {
+        "source": "FXStreet",
+        "title": "US Dollar: DXY could grind towards 106.50 – ING",
+        "link": "https://www.fxstreet.com/news/us-dollar-dxy-could-grind-towards-10650-ing-202612140930",
+        "pubDate": "Mon, 14 Dec 2026 09:30:18 GMT",
+        "timeTH": "2026-12-14 16:30",
+        "timestamp": 1797240618000,
+        "snippet": "ING’s Chris Turner highlights that very hawkish Federal Reserve communication has flattened the US yield curve to its flattest level since late 2024, reinforcing Dollar strength.",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Japanese Yen: Tankan strengthens case for further rate hikes - Societe Generale",
+        "link": "https://www.fxstreet.com/news/japanese-yen-tankan-strengthens-case-for-further-rate-hikes-societe-generale-202612140914",
+        "pubDate": "Mon, 14 Dec 2026 09:14:28 GMT",
+        "timeTH": "2026-12-14 16:14",
+        "timestamp": 1797239668000,
+        "snippet": "Societe Generale’s Reo Sakida and Jin Kenzaki see Japan’s fourth-quarter Tankan survey as supporting their December rate hike call and paving the way for further tightening.",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Dow Jones futures gain as traders eye AI earnings, US data",
+        "link": "https://www.fxstreet.com/news/dow-jones-futures-gain-as-traders-eye-ai-earnings-us-data-202612140910",
+        "pubDate": "Mon, 14 Dec 2026 09:10:35 GMT",
+        "timeTH": "2026-12-14 16:10",
+        "timestamp": 1797239435000,
+        "snippet": "Dow Jones futures gain 0.60% to trade around 49,330 during the European hours on Monday. Meanwhile, S&P 500 futures rise 0.65% to near 7,110, and Nasdaq 100 futures advance 0.55% to trade around 26,470.",
+        "category": "NASDAQ_TECH",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "POSITIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "บรรยากาศตลาดหุ้น/AI คึกคัก (Risk-On) → เงินไหลเข้าหุ้น Growth (ดีต่อ NASDAQ) ลดแรงพักเงินในทองคำระยะสั้น"
+      },
+      {
+        "source": "FXStreet",
+        "title": "British Pound: Further losses likely against US Dollar – UOB",
+        "link": "https://www.fxstreet.com/news/british-pound-further-losses-likely-against-us-dollar-uob-202612140902",
+        "pubDate": "Mon, 14 Dec 2026 09:02:08 GMT",
+        "timeTH": "2026-12-14 16:02",
+        "timestamp": 1797238928000,
+        "snippet": "The British Pound (GBP) could continue to weaken against the US Dollar (USD), although the pace of decline is likely to slow. United Overseas Bank (UOB) strategists Quek Ser Leang and Lee Sue Ann maintain their negative 1-3 week outlook, identifying 1.2870 as ",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Euro: One-month forecast cut to 1.08 against US Dollar - Rabobank",
+        "link": "https://www.fxstreet.com/news/euro-one-month-forecast-cut-to-108-against-us-dollar-rabobank-202612140850",
+        "pubDate": "Mon, 14 Dec 2026 08:50:49 GMT",
+        "timeTH": "2026-12-14 15:50",
+        "timestamp": 1797238249000,
+        "snippet": "Rabobank’s Senior FX Strategist Jane Foley has lowered the one-month forecast for the Euro (EUR) against the US Dollar (USD) to 1.08 from 1.09, maintaining a three-month forecast around 1.08 with downside risk.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Japanese Yen dives below 161.70 despite improving business sentiment data",
+        "link": "https://www.fxstreet.com/news/japanese-yen-dives-below-16170-despite-improving-business-sentiment-data-202612140839",
+        "pubDate": "Mon, 14 Dec 2026 08:39:00 GMT",
+        "timeTH": "2026-12-14 15:39",
+        "timestamp": 1797237540000,
+        "snippet": "The Japanese Yen (JPY) is giving back Friday’s moderate recovery against the US Dollar (USD) on Monday, unable to draw any significant support from the positive Tankan business sentiment survey released earlier in the day.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Silver Price Forecast: XAG/USD plummets below $43 as hawkish Fed bets remain in mainstream",
+        "link": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-plummets-below-43-as-hawkish-fed-bets-remain-in-mainstream-202612140832",
+        "pubDate": "Mon, 14 Dec 2026 08:32:27 GMT",
+        "timeTH": "2026-12-14 15:32",
+        "timestamp": 1797237147000,
+        "snippet": "Silver price (XAG/USD) trades over 2% down below $43 during the European session on Monday. The white metal faces intense selling pressure as hawkish Federal Reserve (Fed) expectations remain in play, with officials signaling two interest rate hikes in 2027.",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Asia FX: Cheaper oil offers limited relief as Fed stays hawkish - MUFG",
+        "link": "https://www.fxstreet.com/news/asia-fx-cheaper-oil-offers-limited-relief-as-fed-stays-hawkish-mufg-202612140810",
+        "pubDate": "Mon, 14 Dec 2026 08:10:15 GMT",
+        "timeTH": "2026-12-14 15:10",
+        "timestamp": 1797235815000,
+        "snippet": "MUFG’s Lloyd Chan expects lower oil prices to offer uneven relief for Asian currencies, with a hawkish Federal Reserve continuing to support the US Dollar (USD).",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Swiss Franc: Range trading likely against US Dollar – UOB",
+        "link": "https://www.fxstreet.com/news/swiss-franc-range-trading-likely-against-us-dollar-uob-202612140755",
+        "pubDate": "Mon, 14 Dec 2026 07:55:13 GMT",
+        "timeTH": "2026-12-14 14:55",
+        "timestamp": 1797234913000,
+        "snippet": "The Swiss Franc (CHF) is likely to trade in a range against the US Dollar (USD) after sharp price swings invalidated expectations of further Dollar strength.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "FXStreet",
+        "title": "US Dollar Index Price Forecast: Rally looks extending beyond 106.00",
+        "link": "https://www.fxstreet.com/news/us-dollar-index-price-forecast-rally-looks-extending-beyond-10600-202612140751",
+        "pubDate": "Mon, 14 Dec 2026 07:51:00 GMT",
+        "timeTH": "2026-12-14 14:51",
+        "timestamp": 1797234660000,
+        "snippet": "The US Dollar (USD) reflects broader strength against its peers at the start of the week, capitalizing on previous week’s strength. As of writing, the US Dollar Index (DXY), which gauges the Greenback’s value against six major currencies, trades slightly highe",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Equities: Hawkish Fed and AI fears drove broad selloff - Deutsche Bank",
+        "link": "https://www.fxstreet.com/news/equities-hawkish-fed-and-ai-fears-drove-broad-selloff-deutsche-bank-202612140742",
+        "pubDate": "Mon, 14 Dec 2026 07:42:17 GMT",
+        "timeTH": "2026-12-14 14:42",
+        "timestamp": 1797234137000,
+        "snippet": "Deutsche Bank strategists highlight how fears of tighter Federal Reserve (Fed) policy and a potential AI slowdown drove a broad equity selloff last week. US banks were among the hardest-hit sectors, while European and Japanese stocks also declined.",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Oil: Escalation risks remain underpriced - Rabobank",
+        "link": "https://www.fxstreet.com/news/oil-escalation-risks-remain-underpriced-rabobank-202612140723",
+        "pubDate": "Mon, 14 Dec 2026 07:23:47 GMT",
+        "timeTH": "2026-12-14 14:23",
+        "timestamp": 1797233027000,
+        "snippet": "Rabobank’s Benjamin Picton attributes Friday’s sharp fall in crude Oil prices to a combination of fading war premia and concerns about global growth in 2027 as central banks remain inclined to tighten monetary policy.",
+        "category": "GEOPOLITICS",
+        "xauImpact": "POSITIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BULLISH_GOLD",
+        "impactNoteTh": "ความตึงเครียดภูมิรัฐศาสตร์/สงครามการค้า → หนุนแรงซื้อสินทรัพย์ปลอดภัย (ดีต่อ XAUUSD) แต่กดดัน Risk Assets (เสียต่อ NASDAQ)"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Australian Dollar softens to near 0.6500 on Fed hawkish stance, Trump–Xi meeting in focus",
+        "link": "https://www.fxstreet.com/news/australian-dollar-softens-to-near-06500-on-fed-hawkish-stance-trump-xi-meeting-in-focus-202612140658",
+        "pubDate": "Mon, 14 Dec 2026 06:58:53 GMT",
+        "timeTH": "2026-12-14 13:58",
+        "timestamp": 1797231533000,
+        "snippet": "The AUD/USD pair edges lower to around 0.6515 during the early European trading hours on Monday. Policy divergence between the US Federal Reserve (Fed) and the Reserve Bank of Australia (RBA) underpins the US Dollar (USD) against the Australian Dollar (AUD).",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Japanese Yen: BoJ risks disappointing markets even with a hike - Commerzbank",
+        "link": "https://www.fxstreet.com/news/japanese-yen-boj-risks-disappointing-markets-even-with-a-hike-commerzbank-202612140646",
+        "pubDate": "Mon, 14 Dec 2026 06:46:20 GMT",
+        "timeTH": "2026-12-14 13:46",
+        "timestamp": 1797230780000,
+        "snippet": "Commerzbank’s Volkmar Baur warns that Friday’s Bank of Japan (BoJ) meeting could disappoint markets even if policymakers deliver the fully priced-in rate hike.",
+        "category": "FED_RATES",
+        "xauImpact": "NEGATIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BEARISH_GOLD",
+        "impactNoteTh": "แนวโน้ม Fed ตึงตัว / DXY และ Yield แข็งค่า → กดดันระยะสั้นทั้ง XAUUSD และหุ้น Tech/NASDAQ"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Indian Rupee gains in countdown to India’s CPI data",
+        "link": "https://www.fxstreet.com/news/indian-rupee-drops-slightly-against-us-dollar-ahead-of-indias-cpi-data-202612140531",
+        "pubDate": "Mon, 14 Dec 2026 05:31:24 GMT",
+        "timeTH": "2026-12-14 12:31",
+        "timestamp": 1797226284000,
+        "snippet": "The Indian Rupee (INR) starts the week on a positive note against the US Dollar (USD). The USD/INR pair declines to near 92.10, moving closer to its nine-month low of 91.88 posted at the start of the month.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "FXStreet",
+        "title": "Gold seems vulnerable below $3,700 as USD sits near 21-month top on Fed bets, Iran risks",
+        "link": "https://www.fxstreet.com/news/gold-slides-back-to-3-700-as-fed-hike-bets-and-bullish-usd-continue-to-cap-upside-202612140454",
+        "pubDate": "Mon, 14 Dec 2026 04:54:27 GMT",
+        "timeTH": "2026-12-14 11:54",
+        "timestamp": 1797224067000,
+        "snippet": "Gold (XAU/USD) weakens further below $3,700 during the first half of the European session, reversing Friday's modest recovery gains from a one-week low and seems vulnerable amid a bearish fundamental backdrop.",
+        "category": "GEOPOLITICS",
+        "xauImpact": "POSITIVE",
+        "nqImpact": "NEGATIVE",
+        "tone": "BULLISH_GOLD",
+        "impactNoteTh": "ความตึงเครียดภูมิรัฐศาสตร์/สงครามการค้า → หนุนแรงซื้อสินทรัพย์ปลอดภัย (ดีต่อ XAUUSD) แต่กดดัน Risk Assets (เสียต่อ NASDAQ)"
+      },
+      {
+        "source": "CNBC Markets",
+        "title": "Fed&apos;s Warsh may not be able to avoid the Cook case much longer",
+        "link": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html",
+        "pubDate": "Sun, 13 Dec 2026 22:47:31 GMT",
+        "timeTH": "2026-12-14 05:47",
+        "timestamp": 1797202051000,
+        "snippet": "The Lisa Cook case tested Jerome Powell. It's about to be Kevin Warsh's turn.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "&apos;Not a glass-half-empty market&apos;: Pimco sees fixed income ETFs as key tool for fighting volatility",
+        "link": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+        "pubDate": "Sat, 12 Dec 2026 16:00:01 GMT",
+        "timeTH": "2026-12-12 23:00",
+        "timestamp": 1797091201000,
+        "snippet": "High-yield fixed income exchange-traded funds are a strategic way for investors to navigate the turbulent stock market, according to Pimco's Jerome Schneider.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "Fed&apos;s Goolsbee worries that inflation is &apos;getting worse&apos;; Waller presses case for more hikes",
+        "link": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+        "pubDate": "Fri, 11 Dec 2026 19:52:02 GMT",
+        "timeTH": "2026-12-12 02:52",
+        "timestamp": 1797018722000,
+        "snippet": "Goolsbee cited services inflation and items that are tied to the artificial intelligence buildout as worrying areas.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "CNBC Markets",
+        "title": "U.S. consumer prices dip in November, but annual rate still 3.7%",
+        "link": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
+        "pubDate": "Thu, 10 Dec 2026 22:57:36 GMT",
+        "timeTH": "2026-12-11 05:57",
+        "timestamp": 1796943456000,
+        "snippet": "The CPI was expected to show an annual inflation rate in November of 3.7% on a monthly decrease of 0.1%, according to the Dow Jones consensus forecast.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      },
+      {
+        "source": "CNBC Markets",
+        "title": "Peterson: Kevin Warsh isn&apos;t riding to Wall Street&apos;s rescue — or doing Trump any favors",
+        "link": "https://www.cnbc.com/2026/12/09/kevin-warsh-isnt-riding-to-wall-streets-rescue-or-doing-trump-any-favors.html",
+        "pubDate": "Wed, 09 Dec 2026 22:59:12 GMT",
+        "timeTH": "2026-12-10 05:59",
+        "timestamp": 1796857152000,
+        "snippet": "The Federal Reserve chairman defended another interest rate increase despite stock market wobbles and President Donald Trump's demands for lower rates.",
+        "category": "MACRO",
+        "xauImpact": "NEUTRAL",
+        "nqImpact": "NEUTRAL",
+        "tone": "NEUTRAL",
+        "impactNoteTh": "ข่าวข้อมูลตลาดทั่วไป — รอการยืนยันจากปฏิกิริยา Yield และ DXY"
+      }
+    ],
+    "bullHits": 2,
+    "bearHits": 11,
+    "netTone": "BEARISH",
+    "nqBullHits": 1,
+    "nqBearHits": 11,
+    "nqNetTone": "BEARISH"
+>>>>>>> Stashed changes
   },
   "ict": {
+    "assetName": "XAUUSD",
     "spotCalibrated": true,
+<<<<<<< Updated upstream
     "efpOffsetUsed": 18.77,
     "spotPrice": 3714.04,
     "atr14": 125.43,
@@ -1477,24 +2629,80 @@
         "open": 3692.33,
         "close": 3714.03,
         "barsCount": 9
+=======
+    "efpOffsetUsed": 17.09,
+    "spotPrice": 3692.11,
+    "atr14": 118.17,
+    "htfOrderFlow": "BEARISH",
+    "htfOrderFlowTh": "XAUUSD Daily Order Flow ขาลงชัด (อยู่ใต้ EMA20 < EMA50)",
+    "ema20": 3747.94,
+    "ema50": 3887.66,
+    "bullDaysLast5": 2,
+    "keyLevels": {
+      "midnightOpen": 3704.61,
+      "ny830Open": null,
+      "ny930Open": null,
+      "pdh": 3746.01,
+      "pdl": 3645.21,
+      "pdeq": 3695.61,
+      "pwh": 3864.11,
+      "pwl": 3636.51
+    },
+    "midnightRelation": "BELOW_MIDNIGHT",
+    "midnightRelationTh": "ราคาอยู่ใต้ NY Midnight Open (-12.5) — โซน Discount ของวัน",
+    "sessions": {
+      "tradingDayKey": "2026-12-14",
+      "midnightOpen": 3704.61,
+      "ny830Open": null,
+      "ny930Open": null,
+      "currentDay": {
+        "high": 3753.41,
+        "low": 3679.41,
+        "eq": 3716.41,
+        "range": 74,
+        "open": 3734.91,
+        "close": 3692.11,
+        "barsCount": 51
       },
+      "asian": {
+        "high": 3750.41,
+        "low": 3704.21,
+        "eq": 3727.31,
+        "range": 46.2,
+        "open": 3738.41,
+        "close": 3704.61,
+        "barsCount": 16
+      },
+      "london": {
+        "high": 3720.41,
+        "low": 3679.41,
+        "eq": 3699.91,
+        "range": 41,
+        "open": 3713.81,
+        "close": 3692.11,
+        "barsCount": 19
+>>>>>>> Stashed changes
+      },
+      "nyAm": null,
+      "londonClose": null,
       "sweeps": [
         {
-          "type": "ASIAN_HIGH_BREAK",
-          "direction": "BULLISH",
-          "label": "London expanded above Asian High",
-          "labelTh": "London ทะลุยืนเหนือ Asian High (Expansion ขาขึ้น)"
+          "type": "ASIAN_LOW_BREAK",
+          "direction": "BEARISH",
+          "label": "London expanded below Asian Low",
+          "labelTh": "London หลุดลงใต้ Asian Low (Expansion ขาลง)"
         }
       ]
     },
     "asianVolatilityNote": {
-      "ratio": 0.31,
+      "ratio": 0.39,
       "status": "NORMAL",
-      "noteTh": "Asian Range ปกติ (39 จุด ≈ 31% ของ ATR)"
+      "noteTh": "Asian Range ปกติ (46.2 จุด ≈ 39% ของ ATR)"
     },
     "ipda": {
       "d20": {
         "days": 20,
+<<<<<<< Updated upstream
         "high": 3908.43,
         "low": 3406.43,
         "eq": 3657.43,
@@ -1508,10 +2716,26 @@
         "bearOteZone": [
           3716.67,
           3803.01
+=======
+        "high": 3887.21,
+        "low": 3408.11,
+        "eq": 3647.66,
+        "positionPct": 59.3,
+        "zone": "PREMIUM",
+        "zoneTh": "Premium Zone (ครึ่งบนของกรอบ)",
+        "bullOteZone": [
+          3508.72,
+          3591.13
+        ],
+        "bearOteZone": [
+          3704.19,
+          3786.6
+>>>>>>> Stashed changes
         ]
       },
       "d40": {
         "days": 40,
+<<<<<<< Updated upstream
         "high": 4201.63,
         "low": 3406.43,
         "eq": 3804.03,
@@ -1525,10 +2749,26 @@
         "bearOteZone": [
           3897.86,
           4034.64
+=======
+        "high": 4194.11,
+        "low": 3408.11,
+        "eq": 3801.11,
+        "positionPct": 36.1,
+        "zone": "DISCOUNT",
+        "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
+        "bullOteZone": [
+          3573.17,
+          3708.36
+        ],
+        "bearOteZone": [
+          3893.86,
+          4029.05
+>>>>>>> Stashed changes
         ]
       },
       "d60": {
         "days": 60,
+<<<<<<< Updated upstream
         "high": 4421.03,
         "low": 3406.43,
         "eq": 3913.73,
@@ -1542,6 +2782,21 @@
         "bearOteZone": [
           4033.45,
           4207.96
+=======
+        "high": 4405.01,
+        "low": 3408.11,
+        "eq": 3906.56,
+        "positionPct": 28.5,
+        "zone": "DISCOUNT",
+        "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
+        "bullOteZone": [
+          3617.46,
+          3788.93
+        ],
+        "bearOteZone": [
+          4024.19,
+          4195.66
+>>>>>>> Stashed changes
         ]
       }
     },
@@ -1551,9 +2806,15 @@
           {
             "tf": "1D",
             "type": "BISI (Bullish FVG)",
+<<<<<<< Updated upstream
             "top": 3615.83,
             "ce": 3592.98,
             "bottom": 3570.13,
+=======
+            "top": 3617.51,
+            "ce": 3594.66,
+            "bottom": 3571.81,
+>>>>>>> Stashed changes
             "size": 45.7,
             "mitigatedCE": true,
             "time": 1795789800000
@@ -1563,9 +2824,15 @@
           {
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
+<<<<<<< Updated upstream
             "top": 3820.43,
             "ce": 3780.58,
             "bottom": 3740.73,
+=======
+            "top": 3822.11,
+            "ce": 3782.26,
+            "bottom": 3742.41,
+>>>>>>> Stashed changes
             "size": 79.7,
             "mitigatedCE": true,
             "time": 1794978000000
@@ -1573,9 +2840,15 @@
           {
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
+<<<<<<< Updated upstream
             "top": 3970.83,
             "ce": 3939.63,
             "bottom": 3908.43,
+=======
+            "top": 3972.51,
+            "ce": 3941.31,
+            "bottom": 3910.11,
+>>>>>>> Stashed changes
             "size": 62.4,
             "mitigatedCE": false,
             "time": 1794459600000
@@ -1583,9 +2856,15 @@
           {
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
+<<<<<<< Updated upstream
             "top": 4002.03,
             "ce": 3994.58,
             "bottom": 3987.13,
+=======
+            "top": 4003.71,
+            "ce": 3996.26,
+            "bottom": 3988.81,
+>>>>>>> Stashed changes
             "size": 14.9,
             "mitigatedCE": false,
             "time": 1794373200000
@@ -1597,33 +2876,56 @@
           {
             "tf": "4H",
             "type": "BISI (Bullish FVG)",
+<<<<<<< Updated upstream
             "top": 3701.43,
             "ce": 3693.73,
             "bottom": 3686.03,
+=======
+            "top": 3703.11,
+            "ce": 3695.41,
+            "bottom": 3687.71,
+>>>>>>> Stashed changes
             "size": 15.4,
             "mitigatedCE": true,
             "time": 1796961600000
           }
         ],
-        "bearish": []
+        "bearish": [
+          {
+            "tf": "4H",
+            "type": "SIBI (Bearish FVG)",
+            "top": 3732.91,
+            "ce": 3726.66,
+            "bottom": 3720.41,
+            "size": 12.5,
+            "mitigatedCE": false,
+            "time": 1797206400000
+          }
+        ]
       }
     },
     "smt": {
       "goldSilver": {
         "pair": "XAU vs XAG (Silver)",
+<<<<<<< Updated upstream
         "signal": "BULLISH_SMT",
         "detailTh": "Bullish SMT: ทองทำ Lower Low กวาด Sell-Side Liquidity แต่ XAG (Silver) ยก Low ไม่หลุดตาม (สัญญาณสะสมขึ้น)"
+=======
+        "signal": "ALIGNED",
+        "detailTh": "XAU และ XAG (Silver) วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)"
+>>>>>>> Stashed changes
       },
       "goldDxy": {
         "pair": "XAU vs DXY",
-        "signal": "BEARISH_SMT",
-        "detailTh": "Bearish Weakness SMT: ทองหลุด Lower Low แม้ DXY ยังไม่ทะลุ High เดิม"
+        "signal": "ALIGNED",
+        "detailTh": "XAU และ DXY วิ่งสวนทางกันตามปกติ (ยังไม่เกิด Inverse SMT Divergence)"
       }
     },
     "liquidityLadder": {
       "bsl": [
         {
           "label": "London High",
+<<<<<<< Updated upstream
           "price": 3744.33
         },
         {
@@ -1641,10 +2943,30 @@
         {
           "label": "IPDA 20D High",
           "price": 3908.43
+=======
+          "price": 3720.41
+        },
+        {
+          "label": "4H Bearish FVG (CE)",
+          "price": 3726.66
+        },
+        {
+          "label": "PDH (Prev Day High)",
+          "price": 3746.01
+        },
+        {
+          "label": "Asian High",
+          "price": 3750.41
+        },
+        {
+          "label": "1D Bearish FVG (CE)",
+          "price": 3782.26
+>>>>>>> Stashed changes
         }
       ],
       "ssl": [
         {
+<<<<<<< Updated upstream
           "label": "4H Bullish FVG (CE)",
           "price": 3693.73
         },
@@ -1663,11 +2985,288 @@
         {
           "label": "PWL (Prev Week Low)",
           "price": 3634.83
+=======
+          "label": "London Low",
+          "price": 3679.41
+        },
+        {
+          "label": "PDL (Prev Day Low)",
+          "price": 3645.21
+        },
+        {
+          "label": "PWL (Prev Week Low)",
+          "price": 3636.51
+        },
+        {
+          "label": "1D Bullish FVG (CE)",
+          "price": 3594.66
+        },
+        {
+          "label": "IPDA 20D Low",
+          "price": 3408.11
+        }
+      ]
+    }
+  },
+  "nqIct": {
+    "assetName": "NASDAQ (NQ)",
+    "spotCalibrated": true,
+    "efpOffsetUsed": 0,
+    "spotPrice": 26360.75,
+    "atr14": 755.68,
+    "htfOrderFlow": "BEARISH",
+    "htfOrderFlowTh": "NASDAQ (NQ) Daily Order Flow ขาลงชัด (อยู่ใต้ EMA20 < EMA50)",
+    "ema20": 26947.79,
+    "ema50": 27871.11,
+    "bullDaysLast5": 3,
+    "keyLevels": {
+      "midnightOpen": 26413.75,
+      "ny830Open": null,
+      "ny930Open": null,
+      "pdh": 26520.75,
+      "pdl": 25638.25,
+      "pdeq": 26079.5,
+      "pwh": 27737,
+      "pwl": 25638.25
+    },
+    "midnightRelation": "BELOW_MIDNIGHT",
+    "midnightRelationTh": "ราคาอยู่ใต้ NY Midnight Open (-53) — โซน Discount ของวัน",
+    "sessions": {
+      "tradingDayKey": "2026-12-14",
+      "midnightOpen": 26413.75,
+      "ny830Open": null,
+      "ny930Open": null,
+      "currentDay": {
+        "high": 26560,
+        "low": 26247.25,
+        "eq": 26403.63,
+        "range": 312.75,
+        "open": 26389.75,
+        "close": 26360.75,
+        "barsCount": 51
+      },
+      "asian": {
+        "high": 26537,
+        "low": 26338.25,
+        "eq": 26437.63,
+        "range": 198.75,
+        "open": 26440,
+        "close": 26416,
+        "barsCount": 16
+      },
+      "london": {
+        "high": 26560,
+        "low": 26247.25,
+        "eq": 26403.63,
+        "range": 312.75,
+        "open": 26458.5,
+        "close": 26360.75,
+        "barsCount": 19
+      },
+      "nyAm": null,
+      "londonClose": null,
+      "sweeps": [
+        {
+          "type": "SEEK_AND_DESTROY_SWEEP",
+          "direction": "NEUTRAL",
+          "label": "London swept BOTH Asian High & Low (Seek & Destroy)",
+          "labelTh": "London กวาดทั้ง Asian High และ Asian Low แล้ว (ระวัง Seek & Destroy)"
+        }
+      ]
+    },
+    "asianVolatilityNote": {
+      "ratio": 0.26,
+      "status": "NORMAL",
+      "noteTh": "Asian Range ปกติ (198.75 จุด ≈ 26% ของ ATR)"
+    },
+    "ipda": {
+      "d20": {
+        "days": 20,
+        "high": 28279.25,
+        "low": 24976.5,
+        "eq": 26627.88,
+        "positionPct": 41.9,
+        "zone": "DISCOUNT",
+        "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
+        "bullOteZone": [
+          25670.08,
+          26238.15
+        ],
+        "bearOteZone": [
+          27017.6,
+          27585.67
+        ]
+      },
+      "d40": {
+        "days": 40,
+        "high": 30178,
+        "low": 24976.5,
+        "eq": 27577.25,
+        "positionPct": 26.6,
+        "zone": "DISCOUNT",
+        "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
+        "bullOteZone": [
+          26068.82,
+          26963.47
+        ],
+        "bearOteZone": [
+          28191.03,
+          29085.69
+        ]
+      },
+      "d60": {
+        "days": 60,
+        "high": 31616.5,
+        "low": 24976.5,
+        "eq": 28296.5,
+        "positionPct": 20.8,
+        "zone": "DEEP_DISCOUNT",
+        "zoneTh": "Deep Discount (โซนถูกจัด — ใกล้ Sell-Side Liquidity)",
+        "bullOteZone": [
+          26370.9,
+          27512.98
+        ],
+        "bearOteZone": [
+          29080.02,
+          30222.1
+        ]
+      }
+    },
+    "fvgs": {
+      "daily": {
+        "bullish": [],
+        "bearish": [
+          {
+            "tf": "1D",
+            "type": "SIBI (Bearish FVG)",
+            "top": 27695.25,
+            "ce": 27596.63,
+            "bottom": 27498,
+            "size": 197.25,
+            "mitigatedCE": true,
+            "time": 1794805200000
+          },
+          {
+            "tf": "1D",
+            "type": "SIBI (Bearish FVG)",
+            "top": 29111,
+            "ce": 29001.13,
+            "bottom": 28891.25,
+            "size": 219.75,
+            "mitigatedCE": false,
+            "time": 1793332800000
+          },
+          {
+            "tf": "1D",
+            "type": "SIBI (Bearish FVG)",
+            "top": 29674.25,
+            "ce": 29427.13,
+            "bottom": 29180,
+            "size": 494.25,
+            "mitigatedCE": false,
+            "time": 1793246400000
+          }
+        ]
+      },
+      "h4": {
+        "bullish": [
+          {
+            "tf": "4H",
+            "type": "BISI (Bullish FVG)",
+            "top": 26258.75,
+            "ce": 26228.75,
+            "bottom": 26198.75,
+            "size": 60,
+            "mitigatedCE": false,
+            "time": 1796990400000
+          },
+          {
+            "tf": "4H",
+            "type": "BISI (Bullish FVG)",
+            "top": 25961,
+            "ce": 25926,
+            "bottom": 25891,
+            "size": 70,
+            "mitigatedCE": false,
+            "time": 1796976000000
+          }
+        ],
+        "bearish": [
+          {
+            "tf": "4H",
+            "type": "SIBI (Bearish FVG)",
+            "top": 27573,
+            "ce": 27391.13,
+            "bottom": 27209.25,
+            "size": 363.75,
+            "mitigatedCE": false,
+            "time": 1796342400000
+          }
+        ]
+      }
+    },
+    "smt": {
+      "nqEs": {
+        "pair": "NQ vs ES (S&P 500)",
+        "signal": "ALIGNED",
+        "detailTh": "NQ และ ES (S&P 500) วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)"
+      },
+      "nqYm": {
+        "pair": "NQ vs YM (Dow)",
+        "signal": "ALIGNED",
+        "detailTh": "NQ และ YM (Dow) วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)"
+      }
+    },
+    "liquidityLadder": {
+      "bsl": [
+        {
+          "label": "PDH (Prev Day High)",
+          "price": 26520.75
+        },
+        {
+          "label": "Asian High",
+          "price": 26537
+        },
+        {
+          "label": "London High",
+          "price": 26560
+        },
+        {
+          "label": "4H Bearish FVG (CE)",
+          "price": 27391.13
+        },
+        {
+          "label": "1D Bearish FVG (CE)",
+          "price": 27596.63
+        }
+      ],
+      "ssl": [
+        {
+          "label": "Asian Low",
+          "price": 26338.25
+        },
+        {
+          "label": "London Low",
+          "price": 26247.25
+        },
+        {
+          "label": "4H Bullish FVG (CE)",
+          "price": 26228.75
+        },
+        {
+          "label": "4H Bullish FVG (CE)",
+          "price": 25926
+        },
+        {
+          "label": "PDL (Prev Day Low)",
+          "price": 25638.25
+>>>>>>> Stashed changes
         }
       ]
     }
   },
   "bias": {
+<<<<<<< Updated upstream
     "totalScore": 9.5,
     "htfScore": 1.5,
     "sessionScore": -6.4,
@@ -1685,6 +3284,25 @@
       "intermarket": -0.4,
       "positioning": 9.2,
       "riskRegime": 1.8
+=======
+    "totalScore": -10.7,
+    "htfScore": -8,
+    "sessionScore": -35.6,
+    "alignedHtfSession": true,
+    "bias": "BEARISH",
+    "biasTh": "LEAN BEARISH (เอียงลง — รอ Sweep / เด้งขาย)",
+    "conviction": "MODERATE",
+    "colorHex": "#F87171",
+    "discordColor": 16281969,
+    "seekAndDestroyActive": false,
+    "dashForCashWarning": false,
+    "pillarTotals": {
+      "macro": 6.7,
+      "ict": -18.7,
+      "intermarket": -2.5,
+      "positioning": 0.2,
+      "riskRegime": 3.6
+>>>>>>> Stashed changes
     },
     "pillarWeights": {
       "macro": 30,
@@ -1694,6 +3312,7 @@
       "riskRegime": 10
     },
     "primaryDOL": {
+<<<<<<< Updated upstream
       "label": "London High",
       "price": 3744.33
     },
@@ -1704,22 +3323,39 @@
     "invalidationLevel": {
       "label": "4H Bullish FVG (CE)",
       "price": 3693.73
+=======
+      "label": "London Low",
+      "price": 3679.41
+    },
+    "secondaryDOL": {
+      "label": "PDL (Prev Day Low)",
+      "price": 3645.21
+    },
+    "invalidationLevel": {
+      "label": "London High",
+      "price": 3720.41
+>>>>>>> Stashed changes
     },
     "factors": [
       {
         "pillar": "macro",
         "name": "US 10Y Real Yield (TIPS)",
-        "valueText": "2.81% (5D: -10 bps)",
-        "score": 0.8,
+        "valueText": "2.8% (5D: -15 bps)",
+        "score": 6,
         "maxScore": 10,
-        "signal": "NEUTRAL",
-        "reasonTh": "Real Yield ทรงตัว ไม่มีแรงกดดันชัดเจน"
+        "signal": "BULLISH",
+        "reasonTh": "Real Yield ลดลง → ต้นทุนถือทองลด หนุน XAUUSD"
       },
       {
         "pillar": "macro",
         "name": "US 10Y Treasury Yield",
+<<<<<<< Updated upstream
         "valueText": "4.873% (Intraday: -4.6 bps)",
         "score": 4.5,
+=======
+        "valueText": "4.883% (Intraday: -4.6 bps)",
+        "score": 4.4,
+>>>>>>> Stashed changes
         "maxScore": 8,
         "signal": "BULLISH",
         "reasonTh": "บอนด์ยีลด์ 10 ปีอ่อนตัว → บวกต่อทองคำ"
@@ -1727,43 +3363,64 @@
       {
         "pillar": "macro",
         "name": "US Dollar Index (DXY)",
+<<<<<<< Updated upstream
         "valueText": "105.447 (1D: -0.21%, 5D: +0.52%)",
         "score": -0.4,
+=======
+        "valueText": "105.776 (1D: +0.25%, 5D: +1.09%)",
+        "score": -4.5,
+>>>>>>> Stashed changes
         "maxScore": 8,
-        "signal": "NEUTRAL",
-        "reasonTh": "DXY แกว่งออกข้าง รอตัวเร่งข่าว"
+        "signal": "BEARISH",
+        "reasonTh": "ดอลลาร์แข็งค่า → กดดันทองคำ"
       },
       {
         "pillar": "macro",
         "name": "Breakeven Inflation & US2Y",
-        "valueText": "BE10Y: 2.13% | US2Y: 4.78% | 10Y-2Y: 0.15%",
-        "score": 1.3,
+        "valueText": "BE10Y: 2.09% | US2Y: 4.78%",
+        "score": 0.8,
         "maxScore": 4,
         "signal": "BULLISH",
-        "reasonTh": "คาดการณ์เงินเฟ้อเพิ่ม / US2Y ลดลง (ตลาดมอง Fed ผ่อนคลาย) → หนุนทอง"
+        "reasonTh": "คาดการณ์เงินเฟ้อเพิ่ม / US2Y ลดลง → หนุนทอง"
       },
       {
         "pillar": "ict",
         "name": "HTF Daily Order Flow",
+<<<<<<< Updated upstream
         "valueText": "BEARISH (EMA20: 3751.09, EMA50: 3892.03)",
+=======
+        "valueText": "BEARISH (EMA20: 3747.94)",
+>>>>>>> Stashed changes
         "score": -7,
         "maxScore": 8,
         "signal": "BEARISH",
-        "reasonTh": "Daily Order Flow ขาลงชัด (ราคาอยู่ใต้ EMA20 < EMA50)"
+        "reasonTh": "XAUUSD Daily Order Flow ขาลงชัด (อยู่ใต้ EMA20 < EMA50)"
       },
       {
         "pillar": "ict",
         "name": "Power of 3 (NY Midnight Open)",
+<<<<<<< Updated upstream
         "valueText": "Midnight: 3653.63 | PDEQ: 3766.23",
         "score": -4,
         "maxScore": 6,
         "signal": "BEARISH",
         "reasonTh": "ราคาอยู่เหนือ NY Midnight Open (+60.41) — โซน Premium ของวัน (สาย Sell รอ Sweep/MSS, สาย Buy ระวังไล่ราคา)"
+=======
+        "valueText": "Midnight: 3704.61 | PDEQ: 3695.61",
+        "score": -5,
+        "maxScore": 6,
+        "signal": "BEARISH",
+        "reasonTh": "ราคาอยู่ใต้ NY Midnight Open (-12.5) — โซน Discount ของวัน"
+>>>>>>> Stashed changes
       },
       {
         "pillar": "ict",
         "name": "IPDA 20/40/60D Matrix",
+<<<<<<< Updated upstream
         "valueText": "20D: 61.3% | 40D: 38.7% | 60D: 30.3%",
+=======
+        "valueText": "20D: 59.3% | 60D: 28.5%",
+>>>>>>> Stashed changes
         "score": 2,
         "maxScore": 6,
         "signal": "BULLISH",
@@ -1771,75 +3428,107 @@
       },
       {
         "pillar": "ict",
-        "name": "Liquidity Sweeps & Active FVGs",
-        "valueText": "Sweeps: 1 | Bull FVG: 2 | Bear FVG: 3",
-        "score": 1.7,
+        "name": "Liquidity Sweeps & FVGs",
+        "valueText": "Sweeps: 1 | Bull FVG: 2 | Bear FVG: 4",
+        "score": -8.7,
         "maxScore": 10,
-        "signal": "BULLISH",
-        "reasonTh": "London ทะลุยืนเหนือ Asian High (Expansion ขาขึ้น)"
+        "signal": "BEARISH",
+        "reasonTh": "London หลุดลงใต้ Asian Low (Expansion ขาลง)"
       },
       {
         "pillar": "intermarket",
+<<<<<<< Updated upstream
         "name": "ICT SMT: XAU vs XAG (Silver)",
         "valueText": "BULLISH_SMT (GSR: 85.59)",
         "score": 5.5,
         "maxScore": 6,
         "signal": "BULLISH",
         "reasonTh": "Bullish SMT: ทองทำ Lower Low กวาด Sell-Side Liquidity แต่ XAG (Silver) ยก Low ไม่หลุดตาม (สัญญาณสะสมขึ้น)"
+=======
+        "name": "ICT SMT: XAU vs XAG",
+        "valueText": "ALIGNED (GSR: 86.03)",
+        "score": -0.9,
+        "maxScore": 6,
+        "signal": "NEUTRAL",
+        "reasonTh": "XAU และ XAG (Silver) วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)"
+>>>>>>> Stashed changes
       },
       {
         "pillar": "intermarket",
         "name": "ICT Inverse SMT: XAU vs DXY",
-        "valueText": "BEARISH_SMT",
-        "score": -5,
+        "valueText": "ALIGNED",
+        "score": 0,
         "maxScore": 5,
-        "signal": "BEARISH",
-        "reasonTh": "Bearish Weakness SMT: ทองหลุด Lower Low แม้ DXY ยังไม่ทะลุ High เดิม"
+        "signal": "NEUTRAL",
+        "reasonTh": "XAU และ DXY วิ่งสวนทางกันตามปกติ (ยังไม่เกิด Inverse SMT Divergence)"
       },
       {
         "pillar": "intermarket",
+<<<<<<< Updated upstream
         "name": "Miners (GDX/GLD), USDJPY & CNY",
         "valueText": "GDX-GLD 5D: -1.86% | USDJPY: 161.301",
         "score": -0.9,
+=======
+        "name": "Miners (GDX/GLD) & FX",
+        "valueText": "GDX-GLD 5D: -3.07% | USDJPY: 161.952",
+        "score": -1.6,
+>>>>>>> Stashed changes
         "maxScore": 4,
         "signal": "BEARISH",
-        "reasonTh": "หุ้นเหมืองทองอ่อนกว่าทอง / USDJPY พุ่ง สะท้อนแรงหนุนฝั่งขึ้นยังไม่เต็มที่"
+        "reasonTh": "เหมืองทองอ่อนกว่าทอง / USDJPY พุ่ง"
       },
       {
         "pillar": "positioning",
-        "name": "CFTC COT (Smart Money & Funds)",
-        "valueText": "MM 52W: 4.6% | Comm 26W: 100% (2026-12-01)",
-        "score": 6.7,
+        "name": "CFTC COT (Smart Money)",
+        "valueText": "MM 52W: 16.5% | Comm 26W: 91%",
+        "score": 2.7,
         "maxScore": 10,
         "signal": "BULLISH",
-        "reasonTh": "กองทุนลดสถานะ Long ต่ำมาก + Commercials สะสม (โอกาสดีดกลับสูง)"
+        "reasonTh": "สถานะกองทุนสมดุล ไม่มีภาวะ Crowded สุดโต่ง"
       },
       {
         "pillar": "positioning",
+<<<<<<< Updated upstream
         "name": "GLD ETF Flow & COMEX EFP Spread",
         "valueText": "GLD: INFLOW (-1.94% 5D) | EFP: +18.77",
         "score": 2.5,
+=======
+        "name": "GLD ETF Flow & EFP",
+        "valueText": "GLD: OUTFLOW | EFP: +17.09",
+        "score": -2.5,
+>>>>>>> Stashed changes
         "maxScore": 5,
-        "signal": "BULLISH",
-        "reasonTh": "กระแสเงินกองทุน GLD ไหลเข้า + โครงสร้าง Futures Premium แข็งแกร่ง"
+        "signal": "BEARISH",
+        "reasonTh": "ฟันด์โฟลว์ GLD ชะลอ/ไหลออก"
       },
       {
         "pillar": "riskRegime",
         "name": "VIX Regime & News Catalyst",
+<<<<<<< Updated upstream
         "valueText": "VIX: 23.35 (-10.98%) | News: MIXED",
         "score": 2,
+=======
+        "valueText": "VIX: 23.52 (+1.16%) | News: BEARISH",
+        "score": 3,
+>>>>>>> Stashed changes
         "maxScore": 5,
         "signal": "BULLISH",
-        "reasonTh": "ความผันผวน/พาดหัวข่าวหนุนความต้องการสินทรัพย์ปลอดภัย (Safe-Haven Bid)"
+        "reasonTh": "Safe-Haven Bid หนุนทองคำ"
       },
       {
         "pillar": "riskRegime",
+<<<<<<< Updated upstream
         "name": "WTI Crude & Copper/Gold Pulse",
         "valueText": "WTI 5D: -7.06% | Cu 5D: -2.06%",
         "score": -1.7,
+=======
+        "name": "WTI Crude & Copper Pulse",
+        "valueText": "WTI 5D: -4.11% | Cu 5D: -1.52%",
+        "score": -0.9,
+>>>>>>> Stashed changes
         "maxScore": 3,
         "signal": "BEARISH",
-        "reasonTh": "น้ำมันลง/ทองแดงขึ้น สะท้อนโหมด Reflation Risk-On ลดความน่าสนใจทองคำ"
+        "reasonTh": "Reflation Risk-On ลดความน่าสนใจทอง"
       },
       {
         "pillar": "riskRegime",
@@ -1848,11 +3537,231 @@
         "score": 1.5,
         "maxScore": 2,
         "signal": "BULLISH",
-        "reasonTh": "สถิติฤดูกาลเดือนนี้: Strong Bullish (Year-End / Pre-Jan Rally)"
+        "reasonTh": "สถิติฤดูกาล: Strong Bullish (Year-End / Pre-Jan Rally)"
+      }
+    ]
+  },
+  "nqBias": {
+    "totalScore": 7.7,
+    "htfScore": 4.2,
+    "sessionScore": -11.6,
+    "alignedHtfSession": false,
+    "bias": "NEUTRAL",
+    "biasTh": "NEUTRAL (ออกข้าง / รอการกวาดสภาพคล่อง)",
+    "conviction": "LOW — SEEK & DESTROY",
+    "colorHex": "#F59E0B",
+    "discordColor": 16096779,
+    "seekAndDestroyActive": true,
+    "pillarTotals": {
+      "ratesMacro": 17.6,
+      "ict": -11.5,
+      "triadSmt": 0,
+      "flowBreadth": 4.9,
+      "riskRegime": -3.3
+    },
+    "pillarWeights": {
+      "ratesMacro": 30,
+      "ict": 30,
+      "triadSmt": 20,
+      "flowBreadth": 10,
+      "riskRegime": 10
+    },
+    "primaryDOL": {
+      "label": "PDH (Prev Day High)",
+      "price": 26520.75
+    },
+    "secondaryDOL": {
+      "label": "Asian High",
+      "price": 26537
+    },
+    "invalidationLevel": {
+      "label": "Asian Low",
+      "price": 26338.25
+    },
+    "factors": [
+      {
+        "pillar": "ratesMacro",
+        "name": "US 10Y Real Yield (Tech Valuation)",
+        "valueText": "2.8% (5D: -15 bps)",
+        "score": 10,
+        "maxScore": 10,
+        "signal": "BULLISH",
+        "reasonTh": "Real Yield ลง → ลด Discount Rate หนุน Valuation หุ้น Tech/NASDAQ"
+      },
+      {
+        "pillar": "ratesMacro",
+        "name": "US 10Y Nominal Yield",
+        "valueText": "4.883% (Intraday: -4.6 bps)",
+        "score": 5.8,
+        "maxScore": 10,
+        "signal": "BULLISH",
+        "reasonTh": "ยีลด์ 10 ปีปรับลด → ผลดีโดยตรงต่อ NASDAQ"
+      },
+      {
+        "pillar": "ratesMacro",
+        "name": "DXY & US2Y Policy Rate",
+        "valueText": "DXY: 105.776 (+0.25%) | US2Y: 4.78%",
+        "score": 1.8,
+        "maxScore": 10,
+        "signal": "BULLISH",
+        "reasonTh": "ดอลลาร์/US2Y อ่อน → สภาพคล่องผ่อนคลาย หนุน NASDAQ"
+      },
+      {
+        "pillar": "ict",
+        "name": "NQ HTF Daily Order Flow",
+        "valueText": "BEARISH (EMA20: 26947.79)",
+        "score": -7,
+        "maxScore": 8,
+        "signal": "BEARISH",
+        "reasonTh": "NASDAQ (NQ) Daily Order Flow ขาลงชัด (อยู่ใต้ EMA20 < EMA50)"
+      },
+      {
+        "pillar": "ict",
+        "name": "NQ Power of 3 (Midnight & 9:30 Open)",
+        "valueText": "Midnight: 26413.75 | 9:30: -",
+        "score": -2,
+        "maxScore": 6,
+        "signal": "BEARISH",
+        "reasonTh": "ราคาอยู่ใต้ NY Midnight Open (-53) — โซน Discount ของวัน"
+      },
+      {
+        "pillar": "ict",
+        "name": "NQ IPDA 20/40/60D Matrix",
+        "valueText": "20D: 41.9% | 60D: 20.8%",
+        "score": 2,
+        "maxScore": 6,
+        "signal": "BULLISH",
+        "reasonTh": "Discount Zone (ครึ่งล่างของกรอบ)"
+      },
+      {
+        "pillar": "ict",
+        "name": "NQ Liquidity Sweeps & FVGs",
+        "valueText": "Sweeps: 1 | Bull FVG: 2 | Bear FVG: 4",
+        "score": -4.5,
+        "maxScore": 10,
+        "signal": "BEARISH",
+        "reasonTh": "London กวาดทั้ง Asian High และ Asian Low แล้ว (ระวัง Seek & Destroy)"
+      },
+      {
+        "pillar": "triadSmt",
+        "name": "ICT Index SMT: NQ vs ES (S&P 500)",
+        "valueText": "ALIGNED",
+        "score": 0,
+        "maxScore": 12,
+        "signal": "NEUTRAL",
+        "reasonTh": "NQ และ ES (S&P 500) วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)"
+      },
+      {
+        "pillar": "triadSmt",
+        "name": "ICT Index SMT: NQ vs YM (Dow)",
+        "valueText": "ALIGNED",
+        "score": 0,
+        "maxScore": 8,
+        "signal": "NEUTRAL",
+        "reasonTh": "NQ และ YM (Dow) วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)"
+      },
+      {
+        "pillar": "flowBreadth",
+        "name": "QQQ Institutional Flow & NQ/ES Leadership",
+        "valueText": "QQQ: INFLOW | NQ-ES 5D: +0.55%",
+        "score": 4.9,
+        "maxScore": 10,
+        "signal": "BULLISH",
+        "reasonTh": "เม็ดเงิน QQQ ไหลเข้าและ Tech นำตลาด (NQ แข็งกว่า ES)"
+      },
+      {
+        "pillar": "riskRegime",
+        "name": "VIX Fear Gauge & Equity News",
+        "valueText": "VIX: 23.52 (+1.16%) | NQ News: BEARISH",
+        "score": -4.5,
+        "maxScore": 8,
+        "signal": "BEARISH",
+        "reasonTh": "VIX สูง/ข่าวลบกดดัน → ระวังแรงขาย Risk-Off ใน NASDAQ"
+      },
+      {
+        "pillar": "riskRegime",
+        "name": "Nasdaq Monthly Seasonality",
+        "valueText": "Month 12: +1.2",
+        "score": 1.2,
+        "maxScore": 2,
+        "signal": "BULLISH",
+        "reasonTh": "สถิติฤดูกาล NASDAQ: Bullish (Santa Claus Rally)"
+      }
+    ]
+  },
+  "crossAsset": {
+    "regimeId": "MIXED_ROTATION",
+    "regimeTitleTh": "โหมดสมดุล / เลือกเทรดตาม Liquidity ของแต่ละตัว",
+    "regimeDescTh": "ตัวเลข Macro ผสมผสานระหว่างปัจจัยดอกเบี้ยและความเสี่ยง แนะนำโฟกัสสินทรัพย์ที่มีโครงสร้าง ICT + SMT ชัดกว่า",
+    "cleanerAsset": "BOTH",
+    "rows": [
+      {
+        "factor": "10Y Real Yield (TIPS)",
+        "value": "2.8% (5D: -15 bps)",
+        "xauImpact": "POSITIVE",
+        "xauTextTh": "ผลดี: ต้นทุนถือทองลดลง",
+        "nqImpact": "POSITIVE",
+        "nqTextTh": "ผลดี: หนุน Valuation หุ้น Tech",
+        "relationTh": "วิ่งทางเดียวกัน (Real Yield ลง = บวกทั้งคู่ / พุ่ง = ลบทั้งคู่)"
+      },
+      {
+        "factor": "US 10Y Bond Yield",
+        "value": "4.883% (-4.6 bps)",
+        "xauImpact": "POSITIVE",
+        "xauTextTh": "ผลดี: บอนด์ยีลด์อ่อนหนุนทอง",
+        "nqImpact": "POSITIVE",
+        "nqTextTh": "ผลดี: ต้นทุนกู้ยืมลด หนุน NQ",
+        "relationTh": "Yield เป็นศัตรูร่วมของทั้งทองและหุ้น Tech"
+      },
+      {
+        "factor": "US Dollar (DXY)",
+        "value": "105.776 (1D: +0.25%)",
+        "xauImpact": "NEGATIVE",
+        "xauTextTh": "ผลเสียมาก: ดอลลาร์แข็งกด XAU",
+        "nqImpact": "NEGATIVE",
+        "nqTextTh": "ผลเสีย: สภาพคล่องตึงตัว",
+        "relationTh": "DXY กระทบ XAUUSD แรงกว่า NASDAQ โดยตรง"
+      },
+      {
+        "factor": "VIX (ความกลัวตลาด)",
+        "value": "23.52 (1D: +1.16%)",
+        "xauImpact": "POSITIVE",
+        "xauTextTh": "ผลดี: เงินหนีความเสี่ยงเข้า Safe-Haven",
+        "nqImpact": "NEGATIVE",
+        "nqTextTh": "ผลเสียมาก: โหมด Risk-Off กดดัน NQ",
+        "relationTh": "จุดตัดสำคัญ! VIX 20–34 มักทำ XAU ขึ้นสวน NQ ลง"
+      },
+      {
+        "factor": "น้ำมันดิบ (WTI) & เงินเฟ้อ",
+        "value": "WTI 5D: -4.11% | Cu 5D: -1.52%",
+        "xauImpact": "NEGATIVE",
+        "xauTextTh": "ผลเสีย: แรงกดดันเงินเฟ้อลดลง",
+        "nqImpact": "NEUTRAL",
+        "nqTextTh": "ผลดี: เงินเฟ้อผ่อนคลาย",
+        "relationTh": "น้ำมันพุ่งแรง (Stagflation) = บวก XAU / ลบ NASDAQ"
+      },
+      {
+        "factor": "ICT SMT Divergence",
+        "value": "XAU: ALIGNED/ALIGNED | NQ: ALIGNED/ALIGNED",
+        "xauImpact": "NEUTRAL",
+        "xauTextTh": "ALIGNED",
+        "nqImpact": "NEUTRAL",
+        "nqTextTh": "NQ/YM: ALIGNED",
+        "relationTh": "สัญญาณรายใหญ่ (Smart Money Footprint) เฉพาะของแต่ละตลาด"
+      },
+      {
+        "factor": "โทนข่าว & ข่าวแดง (News)",
+        "value": "Risk: MODERATE | XAU News: BEARISH | NQ News: BEARISH",
+        "xauImpact": "NEGATIVE",
+        "xauTextTh": "ผลเสีย: ข่าวกดดันทอง",
+        "nqImpact": "NEGATIVE",
+        "nqTextTh": "ผลเสีย: ข่าวกดดันหุ้นเทค",
+        "relationTh": "ดูผลกระทบแยกรายข่าวในหน้า ข่าวละเอียด"
       }
     ]
   },
   "narrative": {
+<<<<<<< Updated upstream
     "source": "Deterministic ICT Quant Engine",
     "headlineTh": "🟡 โหมด NEUTRAL (+9.5/100) — แรงซื้อและแรงขายถ่วงดุลกัน แนะนำรอราคากวาด Liquidity ขอบกรอบ (Asian/PDH/PDL) พร้อมยืนยัน SMT ก่อนค่อยเข้าเทรด",
     "sessionFocusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของรอบวัน",
@@ -2309,6 +4218,915 @@
       "h": 3714.03,
       "l": 3714.03,
       "c": 3714.03
+=======
+    "source": "Dual-Asset ICT Quant Engine",
+    "headlineTh": "โหมดสมดุล / เลือกเทรดตาม Liquidity ของแต่ละตัว — XAUUSD (-10.7) vs NASDAQ (+7.7)",
+    "regimeSummaryTh": "ตัวเลข Macro ผสมผสานระหว่างปัจจัยดอกเบี้ยและความเสี่ยง แนะนำโฟกัสสินทรัพย์ที่มีโครงสร้าง ICT + SMT ชัดกว่า",
+    "sessionFocusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
+    "executionPlanTh": "เน้นหน้า SELL (-10.7): รอเด้ง/Sweep เหนือ NY Midnight Open (3704.61) หรือ 4H Bearish FVG (3720.41–3732.91) แล้วหา MSS ลงเป้า DOL ที่ London Low (3679.41) | เสียทรงถ้าปิดเหนือ 3720.41",
+    "nqExecutionPlanTh": "โหมด NEUTRAL (+7.7): หลีกเลี่ยงกลางกรอบ รอ NASDAQ (NQ) กวาด Asian/London High-Low หรือ PDH (26520.75) / PDL (25638.25) พร้อมเช็ก SMT ค่อยเข้าเทรด",
+    "riskNoteTh": "วันจันทร์ไร้ข่าวแดงสหรัฐฯ — ตามตำรา ICT มักเป็นวันสะสมสภาพคล่อง (Accumulation) เพื่อรอขยายตัววันอังคาร–พฤหัส",
+    "invalidationTh": "XAU Invalidation: 3720.41 (London High) | NQ Invalidation: 26338.25 (Asian Low)"
+  },
+  "sparkline15m": [
+    {
+      "t": 1797014700000,
+      "o": 3731.41,
+      "h": 3732.31,
+      "l": 3727.31,
+      "c": 3731.91
+    },
+    {
+      "t": 1797015600000,
+      "o": 3731.61,
+      "h": 3732.71,
+      "l": 3727.31,
+      "c": 3727.91
+    },
+    {
+      "t": 1797016500000,
+      "o": 3727.51,
+      "h": 3728.01,
+      "l": 3721.51,
+      "c": 3727.21
+    },
+    {
+      "t": 1797017400000,
+      "o": 3727.11,
+      "h": 3727.61,
+      "l": 3721.31,
+      "c": 3722.01
+    },
+    {
+      "t": 1797018300000,
+      "o": 3722.11,
+      "h": 3727.41,
+      "l": 3721.01,
+      "c": 3726.61
+    },
+    {
+      "t": 1797019200000,
+      "o": 3726.61,
+      "h": 3728.41,
+      "l": 3722.41,
+      "c": 3722.91
+    },
+    {
+      "t": 1797020100000,
+      "o": 3723.41,
+      "h": 3727.11,
+      "l": 3722.91,
+      "c": 3725.31
+    },
+    {
+      "t": 1797021000000,
+      "o": 3725.41,
+      "h": 3730.61,
+      "l": 3725.11,
+      "c": 3725.71
+    },
+    {
+      "t": 1797021900000,
+      "o": 3725.61,
+      "h": 3727.41,
+      "l": 3723.91,
+      "c": 3725.81
+    },
+    {
+      "t": 1797022800000,
+      "o": 3725.71,
+      "h": 3732.21,
+      "l": 3725.01,
+      "c": 3731.31
+    },
+    {
+      "t": 1797023700000,
+      "o": 3731.01,
+      "h": 3735.61,
+      "l": 3730.11,
+      "c": 3731.71
+    },
+    {
+      "t": 1797024600000,
+      "o": 3731.71,
+      "h": 3736.31,
+      "l": 3731.11,
+      "c": 3734.71
+    },
+    {
+      "t": 1797025500000,
+      "o": 3734.21,
+      "h": 3737.91,
+      "l": 3726.61,
+      "c": 3726.61
+    },
+    {
+      "t": 1797202800000,
+      "o": 3734.91,
+      "h": 3737.01,
+      "l": 3732.91,
+      "c": 3735.41
+    },
+    {
+      "t": 1797203700000,
+      "o": 3735.21,
+      "h": 3747.41,
+      "l": 3732.91,
+      "c": 3742.51
+    },
+    {
+      "t": 1797204600000,
+      "o": 3742.21,
+      "h": 3744.21,
+      "l": 3738.31,
+      "c": 3740.61
+    },
+    {
+      "t": 1797205500000,
+      "o": 3740.71,
+      "h": 3747.01,
+      "l": 3737.01,
+      "c": 3742.91
+    },
+    {
+      "t": 1797206400000,
+      "o": 3742.61,
+      "h": 3752.61,
+      "l": 3740.21,
+      "c": 3749.21
+    },
+    {
+      "t": 1797207300000,
+      "o": 3749.21,
+      "h": 3753.41,
+      "l": 3743.01,
+      "c": 3743.91
+    },
+    {
+      "t": 1797208200000,
+      "o": 3743.71,
+      "h": 3751.11,
+      "l": 3738.11,
+      "c": 3739.11
+    },
+    {
+      "t": 1797209100000,
+      "o": 3739.01,
+      "h": 3744.61,
+      "l": 3738.71,
+      "c": 3738.71
+    },
+    {
+      "t": 1797210000000,
+      "o": 3738.41,
+      "h": 3750.41,
+      "l": 3733.31,
+      "c": 3736.21
+    },
+    {
+      "t": 1797210900000,
+      "o": 3735.01,
+      "h": 3737.71,
+      "l": 3729.21,
+      "c": 3732.61
+    },
+    {
+      "t": 1797211800000,
+      "o": 3733.31,
+      "h": 3733.71,
+      "l": 3720.11,
+      "c": 3726.31
+    },
+    {
+      "t": 1797212700000,
+      "o": 3726.51,
+      "h": 3726.91,
+      "l": 3714.91,
+      "c": 3716.61
+    },
+    {
+      "t": 1797213600000,
+      "o": 3717.01,
+      "h": 3719.61,
+      "l": 3708.61,
+      "c": 3718.81
+    },
+    {
+      "t": 1797214500000,
+      "o": 3718.71,
+      "h": 3726.11,
+      "l": 3718.61,
+      "c": 3719.81
+    },
+    {
+      "t": 1797215400000,
+      "o": 3720.81,
+      "h": 3727.41,
+      "l": 3719.41,
+      "c": 3722.41
+    },
+    {
+      "t": 1797216300000,
+      "o": 3722.21,
+      "h": 3722.21,
+      "l": 3716.41,
+      "c": 3718.71
+    },
+    {
+      "t": 1797217200000,
+      "o": 3719.01,
+      "h": 3719.61,
+      "l": 3713.31,
+      "c": 3715.41
+    },
+    {
+      "t": 1797218100000,
+      "o": 3715.81,
+      "h": 3717.91,
+      "l": 3708.71,
+      "c": 3710.51
+    },
+    {
+      "t": 1797219000000,
+      "o": 3711.01,
+      "h": 3715.31,
+      "l": 3706.11,
+      "c": 3706.91
+    },
+    {
+      "t": 1797219900000,
+      "o": 3707.31,
+      "h": 3711.41,
+      "l": 3706.81,
+      "c": 3708.11
+    },
+    {
+      "t": 1797220800000,
+      "o": 3707.81,
+      "h": 3710.71,
+      "l": 3707.21,
+      "c": 3708.71
+    },
+    {
+      "t": 1797221700000,
+      "o": 3708.91,
+      "h": 3709.11,
+      "l": 3704.21,
+      "c": 3709.01
+    },
+    {
+      "t": 1797222600000,
+      "o": 3709.21,
+      "h": 3710.61,
+      "l": 3705.61,
+      "c": 3706.51
+    },
+    {
+      "t": 1797223500000,
+      "o": 3706.51,
+      "h": 3708.71,
+      "l": 3704.41,
+      "c": 3704.61
+    },
+    {
+      "t": 1797224400000,
+      "o": 3704.61,
+      "h": 3716.31,
+      "l": 3703.61,
+      "c": 3715.31
+    },
+    {
+      "t": 1797225300000,
+      "o": 3714.81,
+      "h": 3719.01,
+      "l": 3712.01,
+      "c": 3714.01
+    },
+    {
+      "t": 1797226200000,
+      "o": 3714.01,
+      "h": 3716.41,
+      "l": 3708.21,
+      "c": 3709.31
+    },
+    {
+      "t": 1797227100000,
+      "o": 3709.11,
+      "h": 3714.41,
+      "l": 3707.71,
+      "c": 3712.31
+    },
+    {
+      "t": 1797228000000,
+      "o": 3712.01,
+      "h": 3718.21,
+      "l": 3710.31,
+      "c": 3711.71
+    },
+    {
+      "t": 1797228900000,
+      "o": 3711.81,
+      "h": 3714.71,
+      "l": 3708.31,
+      "c": 3709.01
+    },
+    {
+      "t": 1797229800000,
+      "o": 3708.81,
+      "h": 3714.11,
+      "l": 3708.71,
+      "c": 3712.11
+    },
+    {
+      "t": 1797230700000,
+      "o": 3712.31,
+      "h": 3717.51,
+      "l": 3711.21,
+      "c": 3714.31
+    },
+    {
+      "t": 1797231600000,
+      "o": 3713.81,
+      "h": 3720.41,
+      "l": 3711.51,
+      "c": 3719.21
+    },
+    {
+      "t": 1797232500000,
+      "o": 3718.91,
+      "h": 3719.01,
+      "l": 3707.91,
+      "c": 3709.81
+    },
+    {
+      "t": 1797233400000,
+      "o": 3709.61,
+      "h": 3712.11,
+      "l": 3705.71,
+      "c": 3709.61
+    },
+    {
+      "t": 1797234300000,
+      "o": 3709.21,
+      "h": 3711.91,
+      "l": 3705.11,
+      "c": 3705.41
+    },
+    {
+      "t": 1797235200000,
+      "o": 3705.31,
+      "h": 3708.81,
+      "l": 3696.21,
+      "c": 3698.61
+    },
+    {
+      "t": 1797236100000,
+      "o": 3699.01,
+      "h": 3699.21,
+      "l": 3692.11,
+      "c": 3695.91
+    },
+    {
+      "t": 1797237000000,
+      "o": 3695.41,
+      "h": 3698.51,
+      "l": 3691.81,
+      "c": 3693.11
+    },
+    {
+      "t": 1797237900000,
+      "o": 3693.31,
+      "h": 3699.81,
+      "l": 3691.51,
+      "c": 3697.31
+    },
+    {
+      "t": 1797238800000,
+      "o": 3697.31,
+      "h": 3698.81,
+      "l": 3693.21,
+      "c": 3695.61
+    },
+    {
+      "t": 1797239700000,
+      "o": 3696.31,
+      "h": 3699.41,
+      "l": 3695.51,
+      "c": 3697.51
+    },
+    {
+      "t": 1797240600000,
+      "o": 3697.41,
+      "h": 3701.41,
+      "l": 3696.11,
+      "c": 3697.11
+    },
+    {
+      "t": 1797241500000,
+      "o": 3697.21,
+      "h": 3699.01,
+      "l": 3693.01,
+      "c": 3694.01
+    },
+    {
+      "t": 1797242400000,
+      "o": 3694.21,
+      "h": 3698.61,
+      "l": 3693.01,
+      "c": 3693.31
+    },
+    {
+      "t": 1797243300000,
+      "o": 3693.61,
+      "h": 3693.91,
+      "l": 3683.71,
+      "c": 3684.81
+    },
+    {
+      "t": 1797244200000,
+      "o": 3685.01,
+      "h": 3688.31,
+      "l": 3679.41,
+      "c": 3688.11
+    },
+    {
+      "t": 1797245100000,
+      "o": 3688.81,
+      "h": 3692.31,
+      "l": 3684.01,
+      "c": 3684.61
+    },
+    {
+      "t": 1797246000000,
+      "o": 3684.41,
+      "h": 3690.21,
+      "l": 3683.31,
+      "c": 3689.81
+    },
+    {
+      "t": 1797246900000,
+      "o": 3689.81,
+      "h": 3692.41,
+      "l": 3687.81,
+      "c": 3691.41
+    },
+    {
+      "t": 1797247578000,
+      "o": 3692.11,
+      "h": 3692.11,
+      "l": 3692.11,
+      "c": 3692.11
+    }
+  ],
+  "nqSparkline15m": [
+    {
+      "t": 1797014700000,
+      "o": 26468.75,
+      "h": 26476.5,
+      "l": 26420.5,
+      "c": 26431
+    },
+    {
+      "t": 1797015600000,
+      "o": 26430.5,
+      "h": 26430.5,
+      "l": 26364,
+      "c": 26392.5
+    },
+    {
+      "t": 1797016500000,
+      "o": 26392.75,
+      "h": 26396.75,
+      "l": 26339,
+      "c": 26378.75
+    },
+    {
+      "t": 1797017400000,
+      "o": 26378.5,
+      "h": 26411.75,
+      "l": 26365.75,
+      "c": 26387.5
+    },
+    {
+      "t": 1797018300000,
+      "o": 26387.5,
+      "h": 26400.5,
+      "l": 26332,
+      "c": 26351.25
+    },
+    {
+      "t": 1797019200000,
+      "o": 26350.5,
+      "h": 26351.5,
+      "l": 26269.75,
+      "c": 26274
+    },
+    {
+      "t": 1797020100000,
+      "o": 26272,
+      "h": 26311.25,
+      "l": 26263,
+      "c": 26266.5
+    },
+    {
+      "t": 1797021000000,
+      "o": 26267.25,
+      "h": 26361,
+      "l": 26262.5,
+      "c": 26340.75
+    },
+    {
+      "t": 1797021900000,
+      "o": 26340.25,
+      "h": 26372.75,
+      "l": 26278.5,
+      "c": 26317
+    },
+    {
+      "t": 1797022800000,
+      "o": 26317.25,
+      "h": 26368.5,
+      "l": 26277.25,
+      "c": 26361
+    },
+    {
+      "t": 1797023700000,
+      "o": 26361.25,
+      "h": 26370.25,
+      "l": 26346.5,
+      "c": 26348
+    },
+    {
+      "t": 1797024600000,
+      "o": 26348.5,
+      "h": 26361.25,
+      "l": 26332,
+      "c": 26342
+    },
+    {
+      "t": 1797025500000,
+      "o": 26341.75,
+      "h": 26357.25,
+      "l": 26322.5,
+      "c": 26322.5
+    },
+    {
+      "t": 1797202800000,
+      "o": 26389.75,
+      "h": 26402.5,
+      "l": 26365.75,
+      "c": 26387.5
+    },
+    {
+      "t": 1797203700000,
+      "o": 26387.75,
+      "h": 26457.5,
+      "l": 26378.75,
+      "c": 26441.5
+    },
+    {
+      "t": 1797204600000,
+      "o": 26441,
+      "h": 26444.5,
+      "l": 26391.75,
+      "c": 26402
+    },
+    {
+      "t": 1797205500000,
+      "o": 26399.25,
+      "h": 26406.75,
+      "l": 26329.25,
+      "c": 26351.5
+    },
+    {
+      "t": 1797206400000,
+      "o": 26345.5,
+      "h": 26437.25,
+      "l": 26331,
+      "c": 26406.75
+    },
+    {
+      "t": 1797207300000,
+      "o": 26411.75,
+      "h": 26420,
+      "l": 26352.5,
+      "c": 26395.75
+    },
+    {
+      "t": 1797208200000,
+      "o": 26396.25,
+      "h": 26441.5,
+      "l": 26372.5,
+      "c": 26434
+    },
+    {
+      "t": 1797209100000,
+      "o": 26433.5,
+      "h": 26465.25,
+      "l": 26411.5,
+      "c": 26438.25
+    },
+    {
+      "t": 1797210000000,
+      "o": 26440,
+      "h": 26537,
+      "l": 26428,
+      "c": 26500.75
+    },
+    {
+      "t": 1797210900000,
+      "o": 26499.5,
+      "h": 26525.5,
+      "l": 26457.75,
+      "c": 26501.75
+    },
+    {
+      "t": 1797211800000,
+      "o": 26503.75,
+      "h": 26511,
+      "l": 26427.25,
+      "c": 26436
+    },
+    {
+      "t": 1797212700000,
+      "o": 26433.5,
+      "h": 26444.25,
+      "l": 26349.5,
+      "c": 26353.75
+    },
+    {
+      "t": 1797213600000,
+      "o": 26353.25,
+      "h": 26415,
+      "l": 26338.25,
+      "c": 26393.75
+    },
+    {
+      "t": 1797214500000,
+      "o": 26394,
+      "h": 26463.75,
+      "l": 26381.75,
+      "c": 26453.25
+    },
+    {
+      "t": 1797215400000,
+      "o": 26456.5,
+      "h": 26493.25,
+      "l": 26446.25,
+      "c": 26446.75
+    },
+    {
+      "t": 1797216300000,
+      "o": 26447.5,
+      "h": 26471.25,
+      "l": 26401.25,
+      "c": 26413.75
+    },
+    {
+      "t": 1797217200000,
+      "o": 26416,
+      "h": 26443.75,
+      "l": 26393.75,
+      "c": 26430.75
+    },
+    {
+      "t": 1797218100000,
+      "o": 26431.75,
+      "h": 26439.5,
+      "l": 26371.75,
+      "c": 26398.5
+    },
+    {
+      "t": 1797219000000,
+      "o": 26400.25,
+      "h": 26416.5,
+      "l": 26382.25,
+      "c": 26406
+    },
+    {
+      "t": 1797219900000,
+      "o": 26405.5,
+      "h": 26440.25,
+      "l": 26401.75,
+      "c": 26413
+    },
+    {
+      "t": 1797220800000,
+      "o": 26413,
+      "h": 26453.5,
+      "l": 26413,
+      "c": 26431.5
+    },
+    {
+      "t": 1797221700000,
+      "o": 26433,
+      "h": 26433,
+      "l": 26390.5,
+      "c": 26415.75
+    },
+    {
+      "t": 1797222600000,
+      "o": 26414,
+      "h": 26416.25,
+      "l": 26382.25,
+      "c": 26386
+    },
+    {
+      "t": 1797223500000,
+      "o": 26386.5,
+      "h": 26438.25,
+      "l": 26386.25,
+      "c": 26416
+    },
+    {
+      "t": 1797224400000,
+      "o": 26413.75,
+      "h": 26442.25,
+      "l": 26398.75,
+      "c": 26406.75
+    },
+    {
+      "t": 1797225300000,
+      "o": 26403.25,
+      "h": 26417.5,
+      "l": 26392.75,
+      "c": 26402.5
+    },
+    {
+      "t": 1797226200000,
+      "o": 26400.25,
+      "h": 26403,
+      "l": 26361.75,
+      "c": 26370.5
+    },
+    {
+      "t": 1797227100000,
+      "o": 26370.75,
+      "h": 26397.5,
+      "l": 26361.5,
+      "c": 26392.75
+    },
+    {
+      "t": 1797228000000,
+      "o": 26392.5,
+      "h": 26433.5,
+      "l": 26386.5,
+      "c": 26431.25
+    },
+    {
+      "t": 1797228900000,
+      "o": 26429.5,
+      "h": 26432,
+      "l": 26409,
+      "c": 26413
+    },
+    {
+      "t": 1797229800000,
+      "o": 26413.75,
+      "h": 26471,
+      "l": 26412.25,
+      "c": 26471
+    },
+    {
+      "t": 1797230700000,
+      "o": 26471.25,
+      "h": 26483.25,
+      "l": 26455.5,
+      "c": 26460.75
+    },
+    {
+      "t": 1797231600000,
+      "o": 26458.5,
+      "h": 26513.5,
+      "l": 26452.5,
+      "c": 26499
+    },
+    {
+      "t": 1797232500000,
+      "o": 26496.5,
+      "h": 26515,
+      "l": 26466.5,
+      "c": 26475
+    },
+    {
+      "t": 1797233400000,
+      "o": 26476.25,
+      "h": 26510.75,
+      "l": 26466,
+      "c": 26485.25
+    },
+    {
+      "t": 1797234300000,
+      "o": 26487.5,
+      "h": 26524.75,
+      "l": 26482.5,
+      "c": 26519.25
+    },
+    {
+      "t": 1797235200000,
+      "o": 26521.25,
+      "h": 26560,
+      "l": 26498.75,
+      "c": 26532.75
+    },
+    {
+      "t": 1797236100000,
+      "o": 26532,
+      "h": 26545.75,
+      "l": 26458.75,
+      "c": 26458.75
+    },
+    {
+      "t": 1797237000000,
+      "o": 26460,
+      "h": 26474,
+      "l": 26446,
+      "c": 26449.5
+    },
+    {
+      "t": 1797237900000,
+      "o": 26448,
+      "h": 26467,
+      "l": 26417.75,
+      "c": 26420.5
+    },
+    {
+      "t": 1797238800000,
+      "o": 26424,
+      "h": 26455.5,
+      "l": 26390,
+      "c": 26454.25
+    },
+    {
+      "t": 1797239700000,
+      "o": 26455,
+      "h": 26484.25,
+      "l": 26440.75,
+      "c": 26443.5
+    },
+    {
+      "t": 1797240600000,
+      "o": 26443,
+      "h": 26443,
+      "l": 26410.25,
+      "c": 26424.5
+    },
+    {
+      "t": 1797241500000,
+      "o": 26422.75,
+      "h": 26446,
+      "l": 26414.25,
+      "c": 26420
+    },
+    {
+      "t": 1797242400000,
+      "o": 26419.25,
+      "h": 26441.5,
+      "l": 26392.25,
+      "c": 26392.75
+    },
+    {
+      "t": 1797243300000,
+      "o": 26392.25,
+      "h": 26395.25,
+      "l": 26247.25,
+      "c": 26261.25
+    },
+    {
+      "t": 1797244200000,
+      "o": 26261.75,
+      "h": 26307,
+      "l": 26259.75,
+      "c": 26294
+    },
+    {
+      "t": 1797245100000,
+      "o": 26301.5,
+      "h": 26322,
+      "l": 26295.25,
+      "c": 26316
+    },
+    {
+      "t": 1797246000000,
+      "o": 26312.25,
+      "h": 26372.5,
+      "l": 26305.75,
+      "c": 26326.75
+    },
+    {
+      "t": 1797246900000,
+      "o": 26326.5,
+      "h": 26360.75,
+      "l": 26322.75,
+      "c": 26348.5
+    },
+    {
+      "t": 1797247581000,
+      "o": 26360.75,
+      "h": 26360.75,
+      "l": 26360.75,
+      "c": 26360.75
+>>>>>>> Stashed changes
     }
   ],
   "accuracyStats": {
@@ -2317,6 +5135,9 @@
     "wins": 0,
     "losses": 0,
     "winRatePct": null,
+    "nqGradedCount": 0,
+    "nqWins": 0,
+    "nqWinRatePct": null,
     "bySession": {}
   },
   "notifiedDiscord": true

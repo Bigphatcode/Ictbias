@@ -1,15 +1,24 @@
 {
+<<<<<<< Updated upstream
   "updatedAt": "2026-12-11T16:56:09.442Z",
+=======
+  "updatedAt": "2026-12-14T11:36:22.083Z",
+  "sentCheckpointKeys": [],
+>>>>>>> Stashed changes
   "accuracyStats": {
     "totalLogged": 2,
     "gradedCount": 0,
     "wins": 0,
     "losses": 0,
     "winRatePct": null,
+    "nqGradedCount": 0,
+    "nqWins": 0,
+    "nqWinRatePct": null,
     "bySession": {}
   },
   "records": [
     {
+<<<<<<< Updated upstream
       "key": "2026-12-11_LONDON_CLOSE",
       "generatedAt": "2026-12-11T16:56:09.442Z",
       "timeTH": "2026-12-11 23:56",
@@ -39,6 +48,46 @@
       "outcome": "PENDING",
       "exitSpotPrice": null,
       "deltaPts": null,
+=======
+      "key": "2026-12-14_LONDON_OPEN",
+      "generatedAt": "2026-12-14T11:36:22.083Z",
+      "timeTH": "2026-12-14 18:36",
+      "timeNY": "2026-12-14 06:36",
+      "checkpointId": "LONDON_OPEN",
+      "checkpointLabel": "Asian Close → London Open Killzone",
+      "spotPrice": 3692.11,
+      "totalScore": -10.7,
+      "htfScore": -8,
+      "sessionScore": -35.6,
+      "bias": "BEARISH",
+      "conviction": "MODERATE",
+      "nqPrice": 26360.75,
+      "nqScore": 7.7,
+      "nqBias": "NEUTRAL",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3679.41
+      },
+      "invalidation": {
+        "label": "London High",
+        "price": 3720.41
+      },
+      "dxy": 105.776,
+      "us10y": 4.883,
+      "realYield10y": 2.8,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "ALIGNED",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": false,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+>>>>>>> Stashed changes
       "gradedAt": null
     },
     {
@@ -68,10 +117,10 @@
       "realYield10y": 2.81,
       "smtSilver": "ALIGNED",
       "smtDxy": "BEARISH_SMT",
-      "outcome": "PENDING",
-      "exitSpotPrice": null,
-      "deltaPts": null,
-      "gradedAt": null
+      "outcome": "SKIP_NEUTRAL",
+      "exitSpotPrice": 3687.89,
+      "deltaPts": -26.77,
+      "gradedAt": "2026-12-14T11:34:51.107Z"
     }
   ]
 }

@@ -56,7 +56,6 @@ export async function fetchYahooCandles(symbol, range = '5d', interval = '15m') 
 }
 
 export async function fetchLiveSpot(base = 'XAU', quote = 'USD') {
-  // Primary: Swissquote institutional public BBO feed (zero API key, real-time spot)
   try {
     const url = `https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/${base}/${quote}`;
     const data = await fetchJson(url, 8000);
@@ -79,7 +78,6 @@ export async function fetchLiveSpot(base = 'XAU', quote = 'USD') {
     console.warn(`[spot] Swissquote ${base}${quote} failed: ${err.message}`);
   }
 
-  // Fallback for XAU: Gold-API
   if (base === 'XAU') {
     try {
       const data = await fetchJson('https://api.gold-api.com/price/XAU', 8000);
@@ -102,17 +100,35 @@ export async function fetchLiveSpot(base = 'XAU', quote = 'USD') {
   return null;
 }
 
+export function computeEMA(values, period) {
+  if (!values || values.length === 0) return null;
+  const k = 2 / (period + 1);
+  let ema = values[0];
+  for (let i = 1; i < values.length; i++) {
+    ema = values[i] * k + ema * (1 - k);
+  }
+  return ema;
+}
+
+export function round(v, dp = 2) {
+  if (v == null || Number.isNaN(v)) return null;
+  const f = 10 ** dp;
+  return Math.round(v * f) / f;
+}
+
 function summarizeDailySeries(series) {
   const c = series?.candles || [];
   if (c.length < 2) {
     return {
       price: series?.regularMarketPrice ?? null,
+      change1d: null,
       change1dPct: null,
       change5dPct: null,
       change20dPct: null,
       ema20: null,
       ema50: null,
-      aboveEma20: null
+      aboveEma20: null,
+      aboveEma50: null
     };
   }
   const latest = series.regularMarketPrice ?? c[c.length - 1].close;
@@ -137,20 +153,19 @@ function summarizeDailySeries(series) {
   };
 }
 
-export function computeEMA(values, period) {
-  if (!values || values.length === 0) return null;
-  const k = 2 / (period + 1);
-  let ema = values[0];
-  for (let i = 1; i < values.length; i++) {
-    ema = values[i] * k + ema * (1 - k);
-  }
-  return ema;
-}
-
-export function round(v, dp = 2) {
-  if (v == null || Number.isNaN(v)) return null;
-  const f = 10 ** dp;
-  return Math.round(v * f) / f;
+function computeVolumeFlowProxy(candles, summary) {
+  if (!candles || candles.length < 21) return null;
+  const recent5 = candles.slice(-5);
+  const prev20 = candles.slice(-21, -1);
+  const avgVol5 = recent5.reduce((s, x) => s + x.volume, 0) / recent5.length;
+  const avgVol20 = prev20.reduce((s, x) => s + x.volume, 0) / prev20.length;
+  const signedVol5 = recent5.reduce((s, x) => s + (x.close >= x.open ? x.volume : -x.volume), 0);
+  return {
+    volRatio5v20: avgVol20 > 0 ? round(avgVol5 / avgVol20, 2) : 1,
+    netFlowBias: signedVol5 >= 0 ? 'INFLOW' : 'OUTFLOW',
+    change5dPct: summary.change5dPct,
+    change20dPct: summary.change20dPct
+  };
 }
 
 export async function fetchAllMarketData() {
@@ -163,6 +178,14 @@ export async function fetchAllMarketData() {
     silver15m,
     silver1h,
     silver1d,
+    nq15m,
+    nq1h,
+    nq1d,
+    es1h,
+    es1d,
+    ym1h,
+    ndx1d,
+    qqq1d,
     dxy15m,
     dxy1h,
     dxy1d,
@@ -187,6 +210,14 @@ export async function fetchAllMarketData() {
     fetchYahooCandles(SYMBOLS.silverFutures, '5d', '15m'),
     fetchYahooCandles(SYMBOLS.silverFutures, '1mo', '1h'),
     fetchYahooCandles(SYMBOLS.silverFutures, '3mo', '1d'),
+    fetchYahooCandles(SYMBOLS.nqFutures, '5d', '15m'),
+    fetchYahooCandles(SYMBOLS.nqFutures, '1mo', '1h'),
+    fetchYahooCandles(SYMBOLS.nqFutures, '6mo', '1d'),
+    fetchYahooCandles(SYMBOLS.esFutures, '1mo', '1h'),
+    fetchYahooCandles(SYMBOLS.esFutures, '3mo', '1d'),
+    fetchYahooCandles(SYMBOLS.ymFutures, '1mo', '1h'),
+    fetchYahooCandles(SYMBOLS.ndxCash, '3mo', '1d'),
+    fetchYahooCandles(SYMBOLS.qqq, '3mo', '1d'),
     fetchYahooCandles(SYMBOLS.dxy, '5d', '15m'),
     fetchYahooCandles(SYMBOLS.dxy, '1mo', '1h'),
     fetchYahooCandles(SYMBOLS.dxy, '6mo', '1d'),
@@ -214,8 +245,18 @@ export async function fetchAllMarketData() {
     ? round(spotPrice / silverPrice, 2)
     : null;
 
+  const nqFutPrice = nq15m.regularMarketPrice ?? nq1d.regularMarketPrice;
+  const ndxCashPrice = ndx1d.regularMarketPrice;
+  const nqBasis = (nqFutPrice != null && ndxCashPrice != null)
+    ? round(nqFutPrice - ndxCashPrice, 2)
+    : null;
+
   const goldSummary = summarizeDailySeries(gold1d);
   const silverSummary = summarizeDailySeries(silver1d);
+  const nqSummary = summarizeDailySeries(nq1d);
+  const esSummary = summarizeDailySeries(es1d);
+  const ndxSummary = summarizeDailySeries(ndx1d);
+  const qqqSummary = summarizeDailySeries(qqq1d);
   const dxySummary = summarizeDailySeries(dxy1d);
   const us10ySummary = summarizeDailySeries(us10y1d);
   const us30ySummary = summarizeDailySeries(us30y1d);
@@ -229,34 +270,21 @@ export async function fetchAllMarketData() {
   const gldSummary = summarizeDailySeries(gld1d);
   const gdxSummary = summarizeDailySeries(gdx1d);
 
-  // Compute Copper/Gold ratio trend (growth vs fear gauge)
   const copperGoldRatio = (copperSummary.price && spotPrice)
     ? round((copperSummary.price / spotPrice) * 1000, 3)
     : null;
 
-  // Compute GDX/GLD relative strength (institutional gold miner sponsorship)
   const gdxGldChange5d = (gdxSummary.change5dPct != null && gldSummary.change5dPct != null)
     ? round(gdxSummary.change5dPct - gldSummary.change5dPct, 2)
     : null;
 
-  // Compute GLD volume accumulation proxy (last 5d avg volume vs 20d avg volume * price sign)
-  const gldCandles = gld1d.candles || [];
-  let gldFlowProxy = null;
-  if (gldCandles.length >= 21) {
-    const recent5 = gldCandles.slice(-5);
-    const prev20 = gldCandles.slice(-21, -1);
-    const avgVol5 = recent5.reduce((s, x) => s + x.volume, 0) / recent5.length;
-    const avgVol20 = prev20.reduce((s, x) => s + x.volume, 0) / prev20.length;
-    const signedVol5 = recent5.reduce((s, x) => s + (x.close >= x.open ? x.volume : -x.volume), 0);
-    gldFlowProxy = {
-      volRatio5v20: avgVol20 > 0 ? round(avgVol5 / avgVol20, 2) : 1,
-      netFlowBias: signedVol5 > 0 ? 'INFLOW' : 'OUTFLOW',
-      change5dPct: gldSummary.change5dPct,
-      change20dPct: gldSummary.change20dPct
-    };
-  }
+  const nqEsSpread5d = (nqSummary.change5dPct != null && esSummary.change5dPct != null)
+    ? round(nqSummary.change5dPct - esSummary.change5dPct, 2)
+    : null;
 
-  // US10Y intraday change from 1h candles
+  const gldFlowProxy = computeVolumeFlowProxy(gld1d.candles, gldSummary);
+  const qqqFlowProxy = computeVolumeFlowProxy(qqq1d.candles, qqqSummary);
+
   const us10yIntradayChangeBps = (() => {
     const c = us10y1h.candles;
     if (!c || c.length < 6) return us10ySummary.change1d != null ? round(us10ySummary.change1d * 100, 1) : null;
@@ -272,12 +300,20 @@ export async function fetchAllMarketData() {
       xauSpot: round(spotPrice, 2),
       goldFutures: round(goldFutPrice, 2),
       efpSpread,
+      nqFutures: round(nqFutPrice, 2),
+      ndxCash: round(ndxCashPrice, 2),
+      nqBasis,
+      nqEsSpread5d,
       xagSpot: round(silverPrice, 3),
       goldSilverRatio,
       copperGoldRatio,
       gdxGldSpread5d: gdxGldChange5d,
       gold: goldSummary,
       silver: silverSummary,
+      nq: nqSummary,
+      es: esSummary,
+      ndx: ndxSummary,
+      qqq: { ...qqqSummary, flowProxy: qqqFlowProxy },
       dxy: dxySummary,
       us10y: { ...us10ySummary, intradayChangeBps: us10yIntradayChangeBps },
       us30y: us30ySummary,
@@ -297,6 +333,11 @@ export async function fetchAllMarketData() {
       gold1d: gold1d.candles,
       silver15m: silver15m.candles,
       silver1h: silver1h.candles,
+      nq15m: nq15m.candles,
+      nq1h: nq1h.candles,
+      nq1d: nq1d.candles,
+      es1h: es1h.candles,
+      ym1h: ym1h.candles,
       dxy15m: dxy15m.candles,
       dxy1h: dxy1h.candles,
       dxy1d: dxy1d.candles

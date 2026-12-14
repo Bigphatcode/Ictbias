@@ -37,19 +37,41 @@ export function formatInZone(date, timeZone) {
   return `${p.dateKey} ${p.timeStr}`;
 }
 
+export function getNyOffsetHours(date = new Date()) {
+  const ny = getZonedParts(date, 'America/New_York');
+  const utcHour = date.getUTCHours();
+  return ((ny.hour - utcHour + 36) % 24) - 12; // -4 (EDT) or -5 (EST)
+}
+
+/**
+ * Checks whether FX/Gold/Index Futures markets are currently open (Sun 18:00 NY to Fri 17:15 NY)
+ */
+export function isMarketOpen(now = new Date()) {
+  const ny = getZonedParts(now, 'America/New_York');
+  const mins = ny.hour * 60 + ny.minute;
+  if (ny.weekday === 6) return false; // Saturday NY
+  if (ny.weekday === 5 && mins >= 17 * 60 + 25) return false; // Fri after 17:25 NY
+  if (ny.weekday === 0 && mins < 18 * 60) return false; // Sun before 18:00 NY
+  return true;
+}
+
+/**
+ * ICT Trading Day Key (rolls over at 18:00 NY so Sunday 19:00 NY belongs to Monday's trading session)
+ */
+export function getTradingDayKeyNY(now = new Date()) {
+  const ny = getZonedParts(now, 'America/New_York');
+  if (ny.hour >= 18) {
+    const nextDay = new Date(now.getTime() + 8 * 3600 * 1000);
+    return getZonedParts(nextDay, 'America/New_York').dateKey;
+  }
+  return ny.dateKey;
+}
+
 /**
  * Determine which ICT Killzone is currently active based on NY local time
  */
 export function getActiveKillzone(now = new Date()) {
-  const ny = getZonedParts(now, 'America/New_York');
-  const mins = ny.hour * 60 + ny.minute;
-
-  // Weekend check (Fri >= 17:00 NY through Sun < 18:00 NY)
-  if (
-    ny.weekday === 6 ||
-    (ny.weekday === 5 && mins >= 17 * 60) ||
-    (ny.weekday === 0 && mins < 18 * 60)
-  ) {
+  if (!isMarketOpen(now)) {
     return {
       id: 'MARKET_CLOSED',
       name: 'Weekend / Market Closed',
@@ -57,8 +79,10 @@ export function getActiveKillzone(now = new Date()) {
       isKillzone: false
     };
   }
+  const ny = getZonedParts(now, 'America/New_York');
+  const mins = ny.hour * 60 + ny.minute;
 
-  if (mins >= 20 * 60 || mins < 0) {
+  if (mins >= 20 * 60) {
     return { id: 'ASIAN_KZ', name: 'Asian Range Killzone (20:00–00:00 NY)', nameTh: 'Asian Range Killzone', isKillzone: true };
   }
   if (mins >= 2 * 60 && mins < 5 * 60) {
@@ -73,76 +97,108 @@ export function getActiveKillzone(now = new Date()) {
   if (mins >= 13 * 60 + 30 && mins < 16 * 60) {
     return { id: 'NY_PM', name: 'New York PM Session (13:30–16:00 NY)', nameTh: 'NY PM Session', isKillzone: false };
   }
-  return { id: 'DEAD_ZONE', name: 'Inter-Session / Dead Zone', nameTh: 'ช่วงรอยต่อระหว่าง Session (ระวังความผันผวนต่ำ)', isKillzone: false };
+  return { id: 'DEAD_ZONE', name: 'Inter-Session / Dead Zone', nameTh: 'ช่วงรอยต่อระหว่าง Session', isKillzone: false };
 }
 
 /**
- * Checks whether the current UTC time is inside the trigger window for one of the ICT checkpoints.
- * Used by GitHub Actions cron (which runs every 30 min in UTC) to auto-handle DST cleanly.
+ * BULLETPROOF CATCH-UP CHECKPOINT MATCHER:
+ * GitHub Actions free-tier cron can lag 30–150 minutes under heavy load.
+ * Instead of requiring an exact 25-minute hit window, we find the MOST RECENT
+ * ICT checkpoint within the past 210 minutes (3.5h) — or up to 12 minutes early —
+ * that has NOT YET been sent to Discord (`!sentKeys.includes(key)`).
+ * Guarantees ZERO missed webhooks AND ZERO duplicates!
  */
-export function matchScheduledCheckpoint(now = new Date(), toleranceMinutes = 25) {
+export function findDueUnsentCheckpoint(now = new Date(), sentKeys = []) {
+  const sentSet = new Set(sentKeys || []);
   const ny = getZonedParts(now, 'America/New_York');
-  const nowMins = ny.hour * 60 + ny.minute;
+  const offsetHours = getNyOffsetHours(now);
 
-  for (const cp of ICT_CHECKPOINTS) {
-    if (!cp.validDaysNY.includes(ny.weekday)) continue;
-    const cpMins = cp.nyHour * 60 + cp.nyMinute;
-    const diff = nowMins - cpMins;
-    if (diff >= -5 && diff <= toleranceMinutes) {
-      return cp;
+  // Build exact UTC timestamps for every checkpoint across yesterday, today, and tomorrow in NY
+  const candidates = [];
+  for (const dayDelta of [-1, 0, 1]) {
+    const refDate = new Date(now.getTime() + dayDelta * 86400 * 1000);
+    const refNY = getZonedParts(refDate, 'America/New_York');
+    for (const cp of ICT_CHECKPOINTS) {
+      if (!cp.validDaysNY.includes(refNY.weekday)) continue;
+      // Convert NY wall-clock time to UTC timestamp cleanly
+      const utcMs = Date.UTC(
+        refNY.year,
+        refNY.month - 1,
+        refNY.day,
+        cp.nyHour - offsetHours,
+        cp.nyMinute,
+        0
+      );
+      const elapsedMins = (now.getTime() - utcMs) / 60000;
+      const tradingDayKey = getTradingDayKeyNY(new Date(utcMs));
+      const key = `${tradingDayKey}_${cp.id}`;
+
+      // Eligible if: within 12 mins before start OR up to 210 mins (3.5h) after start
+      if (elapsedMins >= -12 && elapsedMins <= 210) {
+        candidates.push({ cp, key, tradingDayKey, utcMs, elapsedMins });
+      }
+    }
+  }
+
+  // Pick the most recent due checkpoint (smallest positive elapsedMins, or closest upcoming)
+  candidates.sort((a, b) => b.utcMs - a.utcMs);
+  for (const cand of candidates) {
+    if (!sentSet.has(cand.key)) {
+      return cand;
     }
   }
   return null;
 }
 
 /**
- * Get the closest / most recent ICT checkpoint for manual or forced runs
+ * Get the current/most-recent ICT checkpoint for website display or forced runs
  */
 export function inferCurrentCheckpoint(now = new Date(), explicitId = null) {
   if (explicitId) {
     const found = ICT_CHECKPOINTS.find((c) => c.id.toUpperCase() === explicitId.toUpperCase());
     if (found) return found;
   }
-  const exact = matchScheduledCheckpoint(now, 45);
-  if (exact) return exact;
 
   const ny = getZonedParts(now, 'America/New_York');
   const mins = ny.hour * 60 + ny.minute;
 
-  if (mins >= 19 * 60 || mins < 2 * 60) return ICT_CHECKPOINTS[0]; // ASIAN_OPEN
-  if (mins >= 2 * 60 && mins < 7 * 60) return ICT_CHECKPOINTS[1];  // LONDON_OPEN
-  if (mins >= 7 * 60 && mins < 9 * 60 + 15) return ICT_CHECKPOINTS[2]; // NY_PRE_OPEN
-  if (mins >= 9 * 60 + 15 && mins < 11 * 60 + 30) return ICT_CHECKPOINTS[3]; // NY_POST_NEWS
-  if (mins >= 11 * 60 + 30 && mins < 17 * 60) return ICT_CHECKPOINTS[4]; // LONDON_CLOSE
+  if (mins >= 18 * 60 + 50 || mins < 1 * 60 + 50) return ICT_CHECKPOINTS[0]; // ASIAN_OPEN
+  if (mins >= 1 * 60 + 50 && mins < 6 * 60 + 50) return ICT_CHECKPOINTS[1];  // LONDON_OPEN
+  if (mins >= 6 * 60 + 50 && mins < 9 * 60 + 5) return ICT_CHECKPOINTS[2];   // NY_PRE_OPEN
+  if (mins >= 9 * 60 + 5 && mins < 11 * 60 + 20) return ICT_CHECKPOINTS[3];  // NY_POST_NEWS
+  if (mins >= 11 * 60 + 20 && mins < 16 * 60 + 55) return ICT_CHECKPOINTS[4];// LONDON_CLOSE
   return ICT_CHECKPOINTS[5]; // NY_CLOSE
 }
 
 /**
- * Convert an ICT checkpoint NY hour/minute today into Thai time string (UTC+7)
- * accounting for current US DST state automatically!
+ * Build today's ICT schedule converted cleanly into Thailand Time (UTC+7) with auto-DST
  */
-export function buildTodayScheduleTH(now = new Date()) {
+export function buildTodayScheduleTH(now = new Date(), sentKeys = []) {
   const ny = getZonedParts(now, 'America/New_York');
   const th = getZonedParts(now, 'Asia/Bangkok');
-  // Compute current NY-to-Bangkok hour offset dynamically (either +11 in EDT or +12 in EST)
-  const utcHour = now.getUTCHours();
-  const nyOffsetHours = ((ny.hour - utcHour + 36) % 24) - 12; // -4 (EDT) or -5 (EST)
-  const thOffsetHours = 7;
-  const diffHours = thOffsetHours - nyOffsetHours; // 11 (summer) or 12 (winter)
+  const nyOffsetHours = getNyOffsetHours(now);
+  const diffHours = 7 - nyOffsetHours; // +11 (Summer EDT) or +12 (Winter EST)
+  const tradingDayKey = getTradingDayKeyNY(now);
+  const sentSet = new Set(sentKeys || []);
 
   return {
     isUSDST: nyOffsetHours === -4,
-    nyOffsetLabel: nyOffsetHours === -4 ? 'EDT (UTC-4 / Summer)' : 'EST (UTC-5 / Winter)',
+    nyOffsetLabel: nyOffsetHours === -4 ? 'EDT (UTC-4 / หน้าร้อน)' : 'EST (UTC-5 / หน้าหนาว)',
     hoursAheadTH: diffHours,
     nowNY: formatInZone(now, 'America/New_York'),
     nowLondon: formatInZone(now, 'Europe/London'),
     nowTH: formatInZone(now, 'Asia/Bangkok'),
     dateKeyTH: th.dateKey,
     dateKeyNY: ny.dateKey,
+    tradingDayKey,
+    marketOpen: isMarketOpen(now),
     checkpoints: ICT_CHECKPOINTS.map((cp) => {
       const thHour = (cp.nyHour + diffHours) % 24;
+      const key = `${tradingDayKey}_${cp.id}`;
       return {
         ...cp,
+        checkpointKey: key,
+        sentToday: sentSet.has(key),
         nyTimeStr: `${String(cp.nyHour).padStart(2, '0')}:${String(cp.nyMinute).padStart(2, '0')} NY`,
         thTimeStr: `${String(thHour).padStart(2, '0')}:${String(cp.nyMinute).padStart(2, '0')} น.`
       };

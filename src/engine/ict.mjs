@@ -1,9 +1,6 @@
 import { getZonedParts } from '../timezone.mjs';
 import { computeEMA, round } from '../fetchers/market.mjs';
 
-/**
- * Resample 1h candles into 4h candles for ICT H4 FVG / Structure analysis
- */
 function resampleTo4H(candles1h) {
   if (!candles1h || candles1h.length < 4) return [];
   const buckets = new Map();
@@ -22,9 +19,6 @@ function resampleTo4H(candles1h) {
   return Array.from(buckets.values()).sort((a, b) => a.time - b.time);
 }
 
-/**
- * Compute 14-period Wilder/Simple ATR on daily candles
- */
 function computeATR(candles, period = 14) {
   if (!candles || candles.length < period + 1) return null;
   const trs = [];
@@ -42,11 +36,6 @@ function computeATR(candles, period = 14) {
   return recent.reduce((a, b) => a + b, 0) / recent.length;
 }
 
-/**
- * Detect active unmitigated ICT Fair Value Gaps (FVGs)
- * Bullish FVG: candle[i-1].high < candle[i+1].low
- * Bearish FVG: candle[i-1].low > candle[i+1].high
- */
 function detectActiveFVGs(candles, timeframeLabel, spotOffset = 0, minGapPct = 0.0012) {
   if (!candles || candles.length < 5) return { bullish: [], bearish: [] };
   const bullish = [];
@@ -58,12 +47,10 @@ function detectActiveFVGs(candles, timeframeLabel, spotOffset = 0, minGapPct = 0
     const curr = candles[i];
     const next = candles[i + 1];
 
-    // Bullish FVG (BISI)
     if (next.low > prev.high) {
       const gapSize = next.low - prev.high;
       if (gapSize / curr.close >= minGapPct) {
         const ce = (next.low + prev.high) / 2;
-        // Check if completely invalidated by a subsequent candle closing below bottom
         let invalidated = false;
         let mitigatedCE = false;
         for (let j = i + 2; j < candles.length; j++) {
@@ -88,7 +75,6 @@ function detectActiveFVGs(candles, timeframeLabel, spotOffset = 0, minGapPct = 0
       }
     }
 
-    // Bearish FVG (SIBI)
     if (prev.low > next.high) {
       const gapSize = prev.low - next.high;
       if (gapSize / curr.close >= minGapPct) {
@@ -124,29 +110,23 @@ function detectActiveFVGs(candles, timeframeLabel, spotOffset = 0, minGapPct = 0
   };
 }
 
-/**
- * Determine ICT Trading Day Date Key (a new FX/Gold trading day starts at 18:00 NY)
- */
 function getIctTradingDayKey(ms) {
   const d = new Date(ms);
   const ny = getZonedParts(d, 'America/New_York');
   if (ny.hour >= 18) {
-    // Advance date key by 1 calendar day in NY
     const next = new Date(ms + 8 * 3600 * 1000);
     return getZonedParts(next, 'America/New_York').dateKey;
   }
   return ny.dateKey;
 }
 
-/**
- * Extract Asian, London, NY AM session highs/lows and Midnight / 8:30 NY Open prices
- */
 function extractSessionMetrics(candles15m, spotOffset = 0) {
   if (!candles15m || candles15m.length < 10) {
     return {
       tradingDayKey: null,
       midnightOpen: null,
       ny830Open: null,
+      ny930Open: null,
       asian: null,
       london: null,
       nyAm: null,
@@ -154,7 +134,6 @@ function extractSessionMetrics(candles15m, spotOffset = 0) {
     };
   }
 
-  // Group 15m candles by ICT trading day (18:00 NY to 17:00 NY next day)
   const dayBuckets = new Map();
   for (const c of candles15m) {
     const key = getIctTradingDayKey(c.time);
@@ -167,12 +146,12 @@ function extractSessionMetrics(candles15m, spotOffset = 0) {
   const todayCandles = dayBuckets.get(currentDayKey) || [];
   const prevDayCandles = prevDayKey ? dayBuckets.get(prevDayKey) || [] : [];
 
-  // Fallback if today just opened (< 4 candles): also inspect previous trading day sessions
   const activeCandles = todayCandles.length >= 4 ? todayCandles : prevDayCandles;
   const activeKey = todayCandles.length >= 4 ? currentDayKey : prevDayKey;
 
   let midnightOpen = null;
   let ny830Open = null;
+  let ny930Open = null;
   const asianBars = [];
   const londonBars = [];
   const nyAmBars = [];
@@ -182,22 +161,13 @@ function extractSessionMetrics(candles15m, spotOffset = 0) {
     const ny = getZonedParts(new Date(c.time), 'America/New_York');
     const mins = ny.hour * 60 + ny.minute;
 
-    // NY Midnight Open (00:00 NY)
-    if (midnightOpen == null && ny.hour === 0 && ny.minute <= 15) {
-      midnightOpen = c.open;
-    }
-    // 8:30 AM NY Open
-    if (ny830Open == null && ny.hour === 8 && ny.minute >= 30 && ny.minute <= 45) {
-      ny830Open = c.open;
-    }
+    if (midnightOpen == null && ny.hour === 0 && ny.minute <= 15) midnightOpen = c.open;
+    if (ny830Open == null && ny.hour === 8 && ny.minute >= 30 && ny.minute <= 45) ny830Open = c.open;
+    if (ny930Open == null && ny.hour === 9 && ny.minute >= 30 && ny.minute <= 45) ny930Open = c.open;
 
-    // Asian Range: 20:00 - 00:00 NY
     if (ny.hour >= 20 && ny.hour <= 23) asianBars.push(c);
-    // London Session: 02:00 - 07:00 NY
     if (mins >= 2 * 60 && mins < 7 * 60) londonBars.push(c);
-    // NY AM Killzone: 07:00 - 11:00 NY
     if (mins >= 7 * 60 && mins < 11 * 60) nyAmBars.push(c);
-    // London Close Killzone: 10:00 - 12:00 NY
     if (mins >= 10 * 60 && mins < 12 * 60) londonCloseBars.push(c);
   }
 
@@ -222,7 +192,6 @@ function extractSessionMetrics(candles15m, spotOffset = 0) {
   const londonClose = summarizeRange(londonCloseBars);
   const currentDay = summarizeRange(activeCandles);
 
-  // Detect Judas Swings / Liquidity Sweeps
   const sweeps = [];
   if (asian && london) {
     const sweptAsianHigh = london.high > asian.high;
@@ -232,7 +201,7 @@ function extractSessionMetrics(candles15m, spotOffset = 0) {
         type: 'SEEK_AND_DESTROY_SWEEP',
         direction: 'NEUTRAL',
         label: 'London swept BOTH Asian High & Low (Seek & Destroy)',
-        labelTh: 'London กวาดทั้ง Asian High และ Asian Low แล้ว (ระวังโครงสร้าง Seek & Destroy)'
+        labelTh: 'London กวาดทั้ง Asian High และ Asian Low แล้ว (ระวัง Seek & Destroy)'
       });
     } else if (sweptAsianLow && london.close > asian.low) {
       sweeps.push({
@@ -287,6 +256,7 @@ function extractSessionMetrics(candles15m, spotOffset = 0) {
     tradingDayKey: activeKey,
     midnightOpen: midnightOpen != null ? round(midnightOpen - spotOffset, 2) : null,
     ny830Open: ny830Open != null ? round(ny830Open - spotOffset, 2) : null,
+    ny930Open: ny930Open != null ? round(ny930Open - spotOffset, 2) : null,
     currentDay,
     asian,
     london,
@@ -296,9 +266,6 @@ function extractSessionMetrics(candles15m, spotOffset = 0) {
   };
 }
 
-/**
- * Find significant swing highs and swing lows on aligned H1 bars and compare for ICT SMT Divergence
- */
 function findSwings(bars, window = 2) {
   const highs = [];
   const lows = [];
@@ -327,137 +294,125 @@ function alignCandlesByTime(primary, secondary) {
   return aligned;
 }
 
-/**
- * Algorithmic ICT SMT Divergence Detector (H1 over recent 48 aligned bars)
- * mode = 'POSITIVE' (Gold vs Silver) or 'INVERSE' (Gold vs DXY)
- */
-function detectSmtDivergence(goldBars, otherBars, otherName, mode = 'POSITIVE') {
-  const aligned = alignCandlesByTime(goldBars, otherBars).slice(-54);
+export function detectSmtDivergence(primaryBars, otherBars, primaryName, otherName, mode = 'POSITIVE') {
+  const aligned = alignCandlesByTime(primaryBars, otherBars).slice(-54);
   if (aligned.length < 18) {
     return {
-      pair: `XAU vs ${otherName}`,
+      pair: `${primaryName} vs ${otherName}`,
       signal: 'NONE',
       detailTh: `ข้อมูลแท่ง H1 ของ ${otherName} ไม่เพียงพอสำหรับตรวจ SMT`
     };
   }
 
-  // Split into previous window (bars 0..N-15) and recent window (last 14 bars)
   const splitIdx = aligned.length - 14;
   const prevSlice = aligned.slice(0, splitIdx);
   const recentSlice = aligned.slice(splitIdx);
 
-  const prevGoldHigh = Math.max(...prevSlice.map((x) => x.p.high));
-  const prevGoldLow = Math.min(...prevSlice.map((x) => x.p.low));
-  const recentGoldHigh = Math.max(...recentSlice.map((x) => x.p.high));
-  const recentGoldLow = Math.min(...recentSlice.map((x) => x.p.low));
+  const prevPHigh = Math.max(...prevSlice.map((x) => x.p.high));
+  const prevPLow = Math.min(...prevSlice.map((x) => x.p.low));
+  const recentPHigh = Math.max(...recentSlice.map((x) => x.p.high));
+  const recentPLow = Math.min(...recentSlice.map((x) => x.p.low));
 
-  const prevOtherHigh = Math.max(...prevSlice.map((x) => x.s.high));
-  const prevOtherLow = Math.min(...prevSlice.map((x) => x.s.low));
-  const recentOtherHigh = Math.max(...recentSlice.map((x) => x.s.high));
-  const recentOtherLow = Math.min(...recentSlice.map((x) => x.s.low));
+  const prevOHigh = Math.max(...prevSlice.map((x) => x.s.high));
+  const prevOLow = Math.min(...prevSlice.map((x) => x.s.low));
+  const recentOHigh = Math.max(...recentSlice.map((x) => x.s.high));
+  const recentOLow = Math.min(...recentSlice.map((x) => x.s.low));
 
-  // Tolerance (0.04%) to ignore microscopic tick noise
   const tol = 0.0004;
-  const goldHH = recentGoldHigh > prevGoldHigh * (1 + tol);
-  const goldLL = recentGoldLow < prevGoldLow * (1 - tol);
-  const otherHH = recentOtherHigh > prevOtherHigh * (1 + tol);
-  const otherLL = recentOtherLow < prevOtherLow * (1 - tol);
+  const pHH = recentPHigh > prevPHigh * (1 + tol);
+  const pLL = recentPLow < prevPLow * (1 - tol);
+  const oHH = recentOHigh > prevOHigh * (1 + tol);
+  const oLL = recentOLow < prevOLow * (1 - tol);
 
   if (mode === 'POSITIVE') {
-    // Bullish SMT: one metal sweeps Low while the other refuses to make Lower Low
-    if (goldLL && !otherLL) {
+    if (pLL && !oLL) {
       return {
-        pair: `XAU vs ${otherName}`,
+        pair: `${primaryName} vs ${otherName}`,
         signal: 'BULLISH_SMT',
-        detailTh: `Bullish SMT: ทองทำ Lower Low กวาด Sell-Side Liquidity แต่ ${otherName} ยก Low ไม่หลุดตาม (สัญญาณสะสมขึ้น)`
+        detailTh: `Bullish SMT: ${primaryName} กวาด Lower Low แต่ ${otherName} ยก Low ไม่หลุดตาม (สัญญาณสะสมขึ้น)`
       };
     }
-    if (!goldLL && otherLL) {
+    if (!pLL && oLL) {
       return {
-        pair: `XAU vs ${otherName}`,
+        pair: `${primaryName} vs ${otherName}`,
         signal: 'BULLISH_SMT',
-        detailTh: `Bullish SMT: ${otherName} ทำ Lower Low แต่ทองแข็งกว่าไม่หลุด Low ตาม (Relative Strength ขาขึ้น)`
+        detailTh: `Bullish SMT: ${otherName} ทำ Lower Low แต่ ${primaryName} แข็งกว่าไม่หลุด Low ตาม (Relative Strength ขาขึ้น)`
       };
     }
-    // Bearish SMT: one metal sweeps High while the other fails to make Higher High
-    if (goldHH && !otherHH) {
+    if (pHH && !oHH) {
       return {
-        pair: `XAU vs ${otherName}`,
+        pair: `${primaryName} vs ${otherName}`,
         signal: 'BEARISH_SMT',
-        detailTh: `Bearish SMT: ทองขึ้นทำ Higher High กวาด Buy-Side Liquidity แต่ ${otherName} ไม่ทำ High ตาม (ระวังกลับตัวลง)`
+        detailTh: `Bearish SMT: ${primaryName} ขึ้นทำ Higher High แต่ ${otherName} ไม่ทำ High ตาม (ระวังกลับตัวลง)`
       };
     }
-    if (!goldHH && otherHH) {
+    if (!pHH && oHH) {
       return {
-        pair: `XAU vs ${otherName}`,
+        pair: `${primaryName} vs ${otherName}`,
         signal: 'BEARISH_SMT',
-        detailTh: `Bearish SMT: ${otherName} ทำ Higher High แต่ทองอ่อนกว่าไม่สามารถขึ้นผ่าน High เดิมได้`
+        detailTh: `Bearish SMT: ${otherName} ทำ Higher High แต่ ${primaryName} อ่อนกว่าไม่สามารถทะลุ High เดิมได้`
       };
     }
     return {
-      pair: `XAU vs ${otherName}`,
+      pair: `${primaryName} vs ${otherName}`,
       signal: 'ALIGNED',
-      detailTh: `ทองและ ${otherName} วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)`
+      detailTh: `${primaryName} และ ${otherName} วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)`
     };
   }
 
-  // INVERSE correlation (Gold vs DXY)
-  if (!goldLL && otherHH) {
+  // INVERSE correlation (e.g. XAU vs DXY)
+  if (!pLL && oHH) {
     return {
-      pair: `XAU vs ${otherName}`,
+      pair: `${primaryName} vs ${otherName}`,
       signal: 'BULLISH_SMT',
-      detailTh: `Bullish Inverse SMT: DXY พุ่งทำ Higher High แต่ทองแข็งมากไม่หลุด Low ตาม (Institutional Accumulation)`
+      detailTh: `Bullish Inverse SMT: ${otherName} พุ่งทำ Higher High แต่ ${primaryName} แข็งมากไม่หลุด Low ตาม (Institutional Accumulation)`
     };
   }
-  if (goldHH && !otherLL) {
+  if (pHH && !oLL) {
     return {
-      pair: `XAU vs ${otherName}`,
+      pair: `${primaryName} vs ${otherName}`,
       signal: 'BULLISH_SMT',
-      detailTh: `Bullish Strength SMT: ทองทะลุ Higher High ได้แม้ DXY ยังไม่หลุด Low`
+      detailTh: `Bullish Strength SMT: ${primaryName} ทะลุ Higher High ได้แม้ ${otherName} ยังไม่หลุด Low`
     };
   }
-  if (!goldHH && otherLL) {
+  if (!pHH && oLL) {
     return {
-      pair: `XAU vs ${otherName}`,
+      pair: `${primaryName} vs ${otherName}`,
       signal: 'BEARISH_SMT',
-      detailTh: `Bearish Inverse SMT: DXY ร่วงทำ Lower Low แต่ทองไม่สามารถทำ Higher High ตามได้ (Distribution ฝั่งบน)`
+      detailTh: `Bearish Inverse SMT: ${otherName} ร่วงทำ Lower Low แต่ ${primaryName} ไม่สามารถทำ Higher High ตามได้ (Distribution ฝั่งบน)`
     };
   }
-  if (goldLL && !otherHH) {
+  if (pLL && !oHH) {
     return {
-      pair: `XAU vs ${otherName}`,
+      pair: `${primaryName} vs ${otherName}`,
       signal: 'BEARISH_SMT',
-      detailTh: `Bearish Weakness SMT: ทองหลุด Lower Low แม้ DXY ยังไม่ทะลุ High เดิม`
+      detailTh: `Bearish Weakness SMT: ${primaryName} หลุด Lower Low แม้ ${otherName} ยังไม่ทะลุ High เดิม`
     };
   }
 
-  // Secondary check using internal pivot swings
-  const gSwings = findSwings(aligned.map((x) => x.p), 2);
+  const pSwings = findSwings(aligned.map((x) => x.p), 2);
   const oSwings = findSwings(aligned.map((x) => x.s), 2);
-  if (gSwings.lows.length >= 2 && oSwings.highs.length >= 2) {
-    const gL1 = gSwings.lows[gSwings.lows.length - 2];
-    const gL2 = gSwings.lows[gSwings.lows.length - 1];
+  if (pSwings.lows.length >= 2 && oSwings.highs.length >= 2) {
+    const pL1 = pSwings.lows[pSwings.lows.length - 2];
+    const pL2 = pSwings.lows[pSwings.lows.length - 1];
     const oH1 = oSwings.highs[oSwings.highs.length - 2];
     const oH2 = oSwings.highs[oSwings.highs.length - 1];
-    if (gL2.price > gL1.price && oH2.price > oH1.price) {
+    if (pL2.price > pL1.price && oH2.price > oH1.price) {
       return {
-        pair: `XAU vs ${otherName}`,
+        pair: `${primaryName} vs ${otherName}`,
         signal: 'BULLISH_SMT',
-        detailTh: `Bullish Swing SMT: DXY ทำ Swing High สูงขึ้น แต่ทองยก Swing Low (สัญญาณรับซื้อแฝง)`
+        detailTh: `Bullish Swing SMT: ${otherName} ทำ Swing High สูงขึ้น แต่ ${primaryName} ยก Swing Low`
       };
     }
   }
 
   return {
-    pair: `XAU vs ${otherName}`,
+    pair: `${primaryName} vs ${otherName}`,
     signal: 'ALIGNED',
-    detailTh: `ทองและ DXY วิ่งสวนทางกันตามปกติ (ยังไม่เกิด Inverse SMT Divergence)`
+    detailTh: `${primaryName} และ ${otherName} วิ่งสวนทางกันตามปกติ (ยังไม่เกิด Inverse SMT Divergence)`
   };
 }
 
-/**
- * Compute IPDA Lookback Dealing Range (20, 40, 60 trading days) & PD Array position
- */
 function computeIpdaRange(dailyCandles, days, currentPrice, spotOffset = 0) {
   const slice = dailyCandles.slice(-days);
   if (slice.length < 5) return null;
@@ -483,12 +438,6 @@ function computeIpdaRange(dailyCandles, days, currentPrice, spotOffset = 0) {
     zoneTh = 'Discount Zone (ครึ่งล่างของกรอบ)';
   }
 
-  // OTE (Optimal Trade Entry: 61.8% - 79% retracement)
-  const bullOteTop = round(high - range * 0.618, 2);
-  const bullOteBottom = round(high - range * 0.79, 2);
-  const bearOteBottom = round(low + range * 0.618, 2);
-  const bearOteTop = round(low + range * 0.79, 2);
-
   return {
     days,
     high: round(high, 2),
@@ -497,66 +446,52 @@ function computeIpdaRange(dailyCandles, days, currentPrice, spotOffset = 0) {
     positionPct: round(positionPct, 1),
     zone,
     zoneTh,
-    bullOteZone: [bullOteBottom, bullOteTop],
-    bearOteZone: [bearOteBottom, bearOteTop]
+    bullOteZone: [round(high - range * 0.79, 2), round(high - range * 0.618, 2)],
+    bearOteZone: [round(low + range * 0.618, 2), round(low + range * 0.79, 2)]
   };
 }
 
-export function analyzeIctStructure(marketData) {
-  const { quotes, series } = marketData;
-  const spotPrice = quotes.xauSpot ?? quotes.goldFutures;
-  const spotOffset = quotes.efpSpread ?? 0; // Calibrate GC=F levels cleanly to Spot XAUUSD!
+function buildGenericIctStructure({ assetName, price, spotOffset, candles15m, candles1h, candles1d, minGap1d, minGap4h, smtObj }) {
+  const candles4h = resampleTo4H(candles1h);
+  const atr14 = computeATR(candles1d, 14);
 
-  const gold1d = series.gold1d || [];
-  const gold1h = series.gold1h || [];
-  const gold15m = series.gold15m || [];
-  const gold4h = resampleTo4H(gold1h);
-
-  const atr14 = computeATR(gold1d, 14);
-
-  // Previous Day High / Low (PDH / PDL) & Weekly High / Low (PWH / PWL)
-  const prevDay = gold1d.length >= 2 ? gold1d[gold1d.length - 2] : null;
+  const prevDay = candles1d.length >= 2 ? candles1d[candles1d.length - 2] : null;
   const pdh = prevDay ? round(prevDay.high - spotOffset, 2) : null;
   const pdl = prevDay ? round(prevDay.low - spotOffset, 2) : null;
   const pdeq = pdh != null && pdl != null ? round((pdh + pdl) / 2, 2) : null;
 
-  // Previous 5 trading days ~ Previous Week Liquidity
-  const prevWeekSlice = gold1d.slice(-7, -1);
+  const prevWeekSlice = candles1d.slice(-7, -1);
   const pwh = prevWeekSlice.length ? round(Math.max(...prevWeekSlice.map((c) => c.high)) - spotOffset, 2) : null;
   const pwl = prevWeekSlice.length ? round(Math.min(...prevWeekSlice.map((c) => c.low)) - spotOffset, 2) : null;
 
-  // IPDA 20 / 40 / 60-day Dealing Ranges
-  const ipda20 = computeIpdaRange(gold1d, 20, spotPrice, spotOffset);
-  const ipda40 = computeIpdaRange(gold1d, 40, spotPrice, spotOffset);
-  const ipda60 = computeIpdaRange(gold1d, 60, spotPrice, spotOffset);
+  const ipda20 = computeIpdaRange(candles1d, 20, price, spotOffset);
+  const ipda40 = computeIpdaRange(candles1d, 40, price, spotOffset);
+  const ipda60 = computeIpdaRange(candles1d, 60, price, spotOffset);
 
-  // HTF Daily Order Flow
-  const closes1d = gold1d.map((c) => c.close - spotOffset);
+  const closes1d = candles1d.map((c) => c.close - spotOffset);
   const ema20 = computeEMA(closes1d, 20);
   const ema50 = computeEMA(closes1d, 50);
-  const last5 = gold1d.slice(-5);
+  const last5 = candles1d.slice(-5);
   const bullDays5 = last5.filter((c) => c.close > c.open).length;
 
   let htfOrderFlow = 'NEUTRAL';
-  let htfOrderFlowTh = 'โครงสร้าง Daily แกว่งตัวในกรอบ (Consolidation)';
-  if (spotPrice > ema20 && ema20 > ema50) {
+  let htfOrderFlowTh = `${assetName} Daily แกว่งตัวในกรอบ (Consolidation)`;
+  if (price > ema20 && ema20 > ema50) {
     htfOrderFlow = 'BULLISH';
-    htfOrderFlowTh = 'Daily Order Flow ขาขึ้นชัด (ราคาอยู่เหนือ EMA20 > EMA50)';
-  } else if (spotPrice < ema20 && ema20 < ema50) {
+    htfOrderFlowTh = `${assetName} Daily Order Flow ขาขึ้นชัด (ยืนเหนือ EMA20 > EMA50)`;
+  } else if (price < ema20 && ema20 < ema50) {
     htfOrderFlow = 'BEARISH';
-    htfOrderFlowTh = 'Daily Order Flow ขาลงชัด (ราคาอยู่ใต้ EMA20 < EMA50)';
-  } else if (spotPrice > ema20) {
+    htfOrderFlowTh = `${assetName} Daily Order Flow ขาลงชัด (อยู่ใต้ EMA20 < EMA50)`;
+  } else if (price > ema20) {
     htfOrderFlow = 'MILD_BULLISH';
-    htfOrderFlowTh = 'Daily ฟื้นตัวเหนือ EMA20 (มีแรงซื้อระยะสั้น)';
-  } else if (spotPrice < ema20) {
+    htfOrderFlowTh = `${assetName} Daily ฟื้นตัวเหนือ EMA20`;
+  } else if (price < ema20) {
     htfOrderFlow = 'MILD_BEARISH';
-    htfOrderFlowTh = 'Daily พักตัวใต้ EMA20 (ระวังแรงขายระยะสั้น)';
+    htfOrderFlowTh = `${assetName} Daily พักตัวใต้ EMA20`;
   }
 
-  // Session Ranges, NY Midnight Open, Judas Swings
-  const sessions = extractSessionMetrics(gold15m, spotOffset);
+  const sessions = extractSessionMetrics(candles15m, spotOffset);
 
-  // Asian Range Volatility check vs Daily ATR
   let asianVolatilityNote = null;
   if (sessions.asian && atr14) {
     const ratio = sessions.asian.range / atr14;
@@ -564,13 +499,13 @@ export function analyzeIctStructure(marketData) {
       asianVolatilityNote = {
         ratio: round(ratio, 2),
         status: 'COMPRESSED',
-        noteTh: `Asian Range แคบมาก (${sessions.asian.range} จุด ≈ ${Math.round(ratio * 100)}% ของ ATR) — โอกาสเกิด Expansion แรงช่วง London/NY สูง!`
+        noteTh: `Asian Range แคบมาก (${sessions.asian.range} จุด ≈ ${Math.round(ratio * 100)}% ของ ATR) — โอกาส Expansion แรงช่วง London/NY สูง!`
       };
     } else if (ratio > 0.65) {
       asianVolatilityNote = {
         ratio: round(ratio, 2),
         status: 'EXTENDED',
-        noteTh: `Asian Range กว้างผิดปกติ (${sessions.asian.range} จุด ≈ ${Math.round(ratio * 100)}% ของ ATR) — ระวัง London/NY ออกข้างหรือกลับตัว`
+        noteTh: `Asian Range กว้างมาก (${sessions.asian.range} จุด ≈ ${Math.round(ratio * 100)}% ของ ATR) — ระวัง London/NY ออกข้างหรือกลับตัว`
       };
     } else {
       asianVolatilityNote = {
@@ -581,42 +516,37 @@ export function analyzeIctStructure(marketData) {
     }
   }
 
-  // Power of 3 (AMD) position vs NY Midnight Open
   let midnightRelation = 'UNKNOWN';
   let midnightRelationTh = 'ยังไม่เปิดช่วง NY Midnight Open';
   if (sessions.midnightOpen != null) {
-    const diff = round(spotPrice - sessions.midnightOpen, 2);
-    if (diff > 2) {
+    const diff = round(price - sessions.midnightOpen, 2);
+    const thresh = price * 0.0005;
+    if (diff > thresh) {
       midnightRelation = 'ABOVE_MIDNIGHT';
-      midnightRelationTh = `ราคาอยู่เหนือ NY Midnight Open (+${diff}) — โซน Premium ของวัน (สาย Sell รอ Sweep/MSS, สาย Buy ระวังไล่ราคา)`;
-    } else if (diff < -2) {
+      midnightRelationTh = `ราคาอยู่เหนือ NY Midnight Open (+${diff}) — โซน Premium ของวัน`;
+    } else if (diff < -thresh) {
       midnightRelation = 'BELOW_MIDNIGHT';
-      midnightRelationTh = `ราคาอยู่ใต้ NY Midnight Open (${diff}) — โซน Discount ของวัน (เหมาะสำหรับ Buy-side AMD หาก Bias ใหญ่ขึ้น)`;
+      midnightRelationTh = `ราคาอยู่ใต้ NY Midnight Open (${diff}) — โซน Discount ของวัน`;
     } else {
       midnightRelation = 'AT_MIDNIGHT';
-      midnightRelationTh = `ราคาเกาะบริเวณ NY Midnight Open (${sessions.midnightOpen}) — จุดชี้ชะตา Power of 3`;
+      midnightRelationTh = `ราคาเกาะบริเวณ NY Midnight Open (${sessions.midnightOpen})`;
     }
   }
 
-  // Unmitigated FVGs (Daily & H4)
-  const dailyFvgs = detectActiveFVGs(gold1d, '1D', spotOffset, 0.002);
-  const h4Fvgs = detectActiveFVGs(gold4h, '4H', spotOffset, 0.0012);
+  const dailyFvgs = detectActiveFVGs(candles1d, '1D', spotOffset, minGap1d);
+  const h4Fvgs = detectActiveFVGs(candles4h, '4H', spotOffset, minGap4h);
 
-  // ICT SMT Divergence (Gold vs Silver & Gold vs DXY)
-  const smtSilver = detectSmtDivergence(gold1h, series.silver1h, 'XAG (Silver)', 'POSITIVE');
-  const smtDxy = detectSmtDivergence(gold1h, series.dxy1h, 'DXY', 'INVERSE');
-
-  // Build Buy-Side Liquidity (BSL) & Sell-Side Liquidity (SSL) Ladder
+  const minDist = price * 0.0004;
   const bslCandidates = [
     sessions.asian?.high ? { label: 'Asian High', price: sessions.asian.high } : null,
     sessions.london?.high ? { label: 'London High', price: sessions.london.high } : null,
     pdh ? { label: 'PDH (Prev Day High)', price: pdh } : null,
     pwh ? { label: 'PWH (Prev Week High)', price: pwh } : null,
     ipda20?.high ? { label: 'IPDA 20D High', price: ipda20.high } : null,
-    ...h4Fvgs.bearish.map((f) => ({ label: `4H Bearish FVG (CE)`, price: f.ce })),
-    ...dailyFvgs.bearish.map((f) => ({ label: `1D Bearish FVG (CE)`, price: f.ce }))
+    ...h4Fvgs.bearish.map((f) => ({ label: '4H Bearish FVG (CE)', price: f.ce })),
+    ...dailyFvgs.bearish.map((f) => ({ label: '1D Bearish FVG (CE)', price: f.ce }))
   ]
-    .filter((x) => x && x.price > spotPrice + 1.5)
+    .filter((x) => x && x.price > price + minDist)
     .sort((a, b) => a.price - b.price);
 
   const sslCandidates = [
@@ -625,16 +555,17 @@ export function analyzeIctStructure(marketData) {
     pdl ? { label: 'PDL (Prev Day Low)', price: pdl } : null,
     pwl ? { label: 'PWL (Prev Week Low)', price: pwl } : null,
     ipda20?.low ? { label: 'IPDA 20D Low', price: ipda20.low } : null,
-    ...h4Fvgs.bullish.map((f) => ({ label: `4H Bullish FVG (CE)`, price: f.ce })),
-    ...dailyFvgs.bullish.map((f) => ({ label: `1D Bullish FVG (CE)`, price: f.ce }))
+    ...h4Fvgs.bullish.map((f) => ({ label: '4H Bullish FVG (CE)', price: f.ce })),
+    ...dailyFvgs.bullish.map((f) => ({ label: '1D Bullish FVG (CE)', price: f.ce }))
   ]
-    .filter((x) => x && x.price < spotPrice - 1.5)
+    .filter((x) => x && x.price < price - minDist)
     .sort((a, b) => b.price - a.price);
 
   return {
+    assetName,
     spotCalibrated: true,
     efpOffsetUsed: spotOffset,
-    spotPrice: round(spotPrice, 2),
+    spotPrice: round(price, 2),
     atr14: round(atr14, 2),
     htfOrderFlow,
     htfOrderFlowTh,
@@ -644,6 +575,7 @@ export function analyzeIctStructure(marketData) {
     keyLevels: {
       midnightOpen: sessions.midnightOpen,
       ny830Open: sessions.ny830Open,
+      ny930Open: sessions.ny930Open,
       pdh,
       pdl,
       pdeq,
@@ -654,22 +586,52 @@ export function analyzeIctStructure(marketData) {
     midnightRelationTh,
     sessions,
     asianVolatilityNote,
-    ipda: {
-      d20: ipda20,
-      d40: ipda40,
-      d60: ipda60
-    },
-    fvgs: {
-      daily: dailyFvgs,
-      h4: h4Fvgs
-    },
-    smt: {
-      goldSilver: smtSilver,
-      goldDxy: smtDxy
-    },
+    ipda: { d20: ipda20, d40: ipda40, d60: ipda60 },
+    fvgs: { daily: dailyFvgs, h4: h4Fvgs },
+    smt: smtObj,
     liquidityLadder: {
       bsl: bslCandidates.slice(0, 5),
       ssl: sslCandidates.slice(0, 5)
     }
   };
+}
+
+export function analyzeIctStructure(marketData) {
+  const { quotes, series } = marketData;
+  const spotPrice = quotes.xauSpot ?? quotes.goldFutures;
+  const spotOffset = quotes.efpSpread ?? 0;
+
+  return buildGenericIctStructure({
+    assetName: 'XAUUSD',
+    price: spotPrice,
+    spotOffset,
+    candles15m: series.gold15m || [],
+    candles1h: series.gold1h || [],
+    candles1d: series.gold1d || [],
+    minGap1d: 0.002,
+    minGap4h: 0.0012,
+    smtObj: {
+      goldSilver: detectSmtDivergence(series.gold1h, series.silver1h, 'XAU', 'XAG (Silver)', 'POSITIVE'),
+      goldDxy: detectSmtDivergence(series.gold1h, series.dxy1h, 'XAU', 'DXY', 'INVERSE')
+    }
+  });
+}
+
+export function analyzeNasdaqIctStructure(marketData) {
+  const { quotes, series } = marketData;
+  const nqPrice = quotes.nqFutures ?? quotes.ndxCash;
+  return buildGenericIctStructure({
+    assetName: 'NASDAQ (NQ)',
+    price: nqPrice,
+    spotOffset: 0,
+    candles15m: series.nq15m || [],
+    candles1h: series.nq1h || [],
+    candles1d: series.nq1d || [],
+    minGap1d: 0.0025,
+    minGap4h: 0.0012,
+    smtObj: {
+      nqEs: detectSmtDivergence(series.nq1h, series.es1h, 'NQ', 'ES (S&P 500)', 'POSITIVE'),
+      nqYm: detectSmtDivergence(series.nq1h, series.ym1h, 'NQ', 'YM (Dow)', 'POSITIVE')
+    }
+  });
 }
