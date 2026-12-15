@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T21:48:20.270Z",
+  "updatedAt": "2026-12-15T23:23:39.825Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -9,10 +9,11 @@
     "2026-12-15_LONDON_OPEN",
     "2026-12-15_NY_PRE_OPEN",
     "2026-12-15_NY_POST_NEWS",
-    "2026-12-15_LONDON_CLOSE"
+    "2026-12-15_LONDON_CLOSE",
+    "2026-12-15_NY_CLOSE"
   ],
   "accuracyStats": {
-    "totalLogged": 11,
+    "totalLogged": 12,
     "gradedCount": 7,
     "wins": 6,
     "losses": 1,
@@ -49,6 +50,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-15_NY_CLOSE",
+      "generatedAt": "2026-12-15T23:23:39.825Z",
+      "timeTH": "2026-12-16 06:23",
+      "timeNY": "2026-12-15 18:23",
+      "checkpointId": "NY_CLOSE",
+      "checkpointLabel": "NY Close & Daily Scorecard",
+      "spotPrice": 3695.36,
+      "totalScore": -0.2,
+      "htfScore": -3.5,
+      "sessionScore": -20.3,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "nqPrice": 26056.25,
+      "nqScore": 1.3,
+      "nqBias": "NEUTRAL",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3687.95
+      },
+      "invalidation": {
+        "label": "Asian High",
+        "price": 3698.65
+      },
+      "dxy": 105.807,
+      "us10y": 4.839,
+      "realYield10y": 2.78,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "ALIGNED",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-15_LONDON_CLOSE",
       "generatedAt": "2026-12-15T17:34:39.803Z",
