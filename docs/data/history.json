@@ -1,14 +1,15 @@
 {
-  "updatedAt": "2026-12-15T05:49:04.160Z",
+  "updatedAt": "2026-12-15T07:58:49.426Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
     "2026-12-14_LONDON_CLOSE",
     "2026-12-14_NY_CLOSE",
-    "2026-12-15_ASIAN_OPEN"
+    "2026-12-15_ASIAN_OPEN",
+    "2026-12-15_LONDON_OPEN"
   ],
   "accuracyStats": {
-    "totalLogged": 7,
+    "totalLogged": 8,
     "gradedCount": 4,
     "wins": 4,
     "losses": 0,
@@ -40,6 +41,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-15_LONDON_OPEN",
+      "generatedAt": "2026-12-15T07:58:49.426Z",
+      "timeTH": "2026-12-15 14:58",
+      "timeNY": "2026-12-15 02:58",
+      "checkpointId": "LONDON_OPEN",
+      "checkpointLabel": "Asian Close → London Open Killzone",
+      "spotPrice": 3708.38,
+      "totalScore": 11.5,
+      "htfScore": -8.5,
+      "sessionScore": 2.6,
+      "bias": "BULLISH",
+      "conviction": "MODERATE",
+      "nqPrice": 26497.25,
+      "nqScore": 10,
+      "nqBias": "BULLISH",
+      "regime": "RATE_CUT_TAILWIND",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "4H Bearish FVG (CE)",
+        "price": 3719.72
+      },
+      "invalidation": {
+        "label": "London Low",
+        "price": 3692.97
+      },
+      "dxy": 105.966,
+      "us10y": 4.859,
+      "realYield10y": 2.79,
+      "smtSilver": "BULLISH_SMT",
+      "smtDxy": "BULLISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-15_ASIAN_OPEN",
       "generatedAt": "2026-12-14T23:49:50.420Z",
