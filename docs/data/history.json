@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:43:13.150Z",
+  "updatedAt": "2026-12-17T22:40:04.843Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -21,10 +21,11 @@
     "2026-12-17_LONDON_OPEN",
     "2026-12-17_NY_PRE_OPEN",
     "2026-12-17_NY_POST_NEWS",
-    "2026-12-17_LONDON_CLOSE"
+    "2026-12-17_LONDON_CLOSE",
+    "2026-12-17_NY_CLOSE"
   ],
   "accuracyStats": {
-    "totalLogged": 23,
+    "totalLogged": 24,
     "gradedCount": 15,
     "wins": 11,
     "losses": 4,
@@ -66,6 +67,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-17_NY_CLOSE",
+      "generatedAt": "2026-12-17T22:40:04.843Z",
+      "timeTH": "2026-12-18 05:40",
+      "timeNY": "2026-12-17 17:40",
+      "checkpointId": "NY_CLOSE",
+      "checkpointLabel": "NY Close & Daily Scorecard",
+      "spotPrice": 3694.64,
+      "totalScore": -8.3,
+      "htfScore": -11.9,
+      "sessionScore": -30.7,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "nqPrice": 27545.25,
+      "nqScore": 16,
+      "nqBias": "BULLISH",
+      "regime": "RISK_ON_GOLDILOCKS",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3669.84
+      },
+      "invalidation": {
+        "label": "PDH (Prev Day High)",
+        "price": 3707.64
+      },
+      "dxy": 106.051,
+      "us10y": 4.971,
+      "realYield10y": 2.81,
+      "smtSilver": "BEARISH_SMT",
+      "smtDxy": "ALIGNED",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-17_LONDON_CLOSE",
       "generatedAt": "2026-12-17T16:47:40.855Z",
