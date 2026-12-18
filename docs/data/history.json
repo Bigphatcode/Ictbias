@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:21:38.435Z",
+  "updatedAt": "2026-12-18T11:16:21.225Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -32,9 +32,9 @@
     "wins": 12,
     "losses": 4,
     "winRatePct": 75,
-    "nqGradedCount": 16,
-    "nqWins": 11,
-    "nqWinRatePct": 68.8,
+    "nqGradedCount": 17,
+    "nqWins": 12,
+    "nqWinRatePct": 70.6,
     "bySession": {
       "NY_CLOSE": {
         "wins": 3,
@@ -102,13 +102,13 @@
       "smtDxy": "BULLISH_SMT",
       "smtNqEs": "ALIGNED",
       "notifiedDiscord": true,
-      "outcome": "PENDING",
-      "exitSpotPrice": null,
-      "deltaPts": null,
-      "nqOutcome": "PENDING",
-      "exitNqPrice": null,
-      "nqDeltaPts": null,
-      "gradedAt": null
+      "outcome": "SKIP_NEUTRAL",
+      "exitSpotPrice": 3649.8,
+      "deltaPts": -22.13,
+      "nqOutcome": "WIN",
+      "exitNqPrice": 27525.25,
+      "nqDeltaPts": 135,
+      "gradedAt": "2026-12-18T11:16:21.225Z"
     },
     {
       "key": "2026-12-18_ASIAN_OPEN",
