@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T20:14:28.749Z",
+  "updatedAt": "2026-12-18T21:13:00.009Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -31,14 +31,19 @@
   ],
   "accuracyStats": {
     "totalLogged": 29,
-    "gradedCount": 18,
+    "gradedCount": 19,
     "wins": 13,
-    "losses": 5,
-    "winRatePct": 72.2,
-    "nqGradedCount": 18,
-    "nqWins": 13,
-    "nqWinRatePct": 72.2,
+    "losses": 6,
+    "winRatePct": 68.4,
+    "nqGradedCount": 19,
+    "nqWins": 14,
+    "nqWinRatePct": 73.7,
     "bySession": {
+      "LONDON_CLOSE": {
+        "wins": 2,
+        "total": 4,
+        "winRatePct": 50
+      },
       "NY_POST_NEWS": {
         "wins": 2,
         "total": 3,
@@ -63,11 +68,6 @@
         "wins": 1,
         "total": 2,
         "winRatePct": 50
-      },
-      "LONDON_CLOSE": {
-        "wins": 2,
-        "total": 3,
-        "winRatePct": 66.7
       }
     }
   },
@@ -105,13 +105,13 @@
       "smtDxy": "BEARISH_SMT",
       "smtNqEs": "ALIGNED",
       "notifiedDiscord": true,
-      "outcome": "PENDING",
-      "exitSpotPrice": null,
-      "deltaPts": null,
-      "nqOutcome": "PENDING",
-      "exitNqPrice": null,
-      "nqDeltaPts": null,
-      "gradedAt": null
+      "outcome": "LOSS",
+      "exitSpotPrice": 3653.43,
+      "deltaPts": 4.96,
+      "nqOutcome": "WIN",
+      "exitNqPrice": 28126.75,
+      "nqDeltaPts": 51.5,
+      "gradedAt": "2026-12-18T21:13:00.009Z"
     },
     {
       "key": "2026-12-18_NY_POST_NEWS",
