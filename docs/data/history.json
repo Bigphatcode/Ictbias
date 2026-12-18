@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:15:53.201Z",
+  "updatedAt": "2026-12-18T17:14:54.349Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -26,10 +26,11 @@
     "2026-12-18_ASIAN_OPEN",
     "2026-12-18_LONDON_OPEN",
     "2026-12-18_NY_PRE_OPEN",
-    "2026-12-18_NY_POST_NEWS"
+    "2026-12-18_NY_POST_NEWS",
+    "2026-12-18_LONDON_CLOSE"
   ],
   "accuracyStats": {
-    "totalLogged": 28,
+    "totalLogged": 29,
     "gradedCount": 17,
     "wins": 13,
     "losses": 4,
@@ -71,6 +72,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-18_LONDON_CLOSE",
+      "generatedAt": "2026-12-18T17:14:54.349Z",
+      "timeTH": "2026-12-19 00:14",
+      "timeNY": "2026-12-18 12:14",
+      "checkpointId": "LONDON_CLOSE",
+      "checkpointLabel": "London Close Killzone",
+      "spotPrice": 3648.47,
+      "totalScore": -20,
+      "htfScore": -16.8,
+      "sessionScore": -49.3,
+      "bias": "BEARISH",
+      "conviction": "MODERATE",
+      "nqPrice": 28075.25,
+      "nqScore": 21.8,
+      "nqBias": "BULLISH",
+      "regime": "RISK_ON_GOLDILOCKS",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3643.87
+      },
+      "invalidation": {
+        "label": "4H Bearish FVG (CE)",
+        "price": 3664.12
+      },
+      "dxy": 106.272,
+      "us10y": 4.983,
+      "realYield10y": 2.81,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "BEARISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-18_NY_POST_NEWS",
       "generatedAt": "2026-12-18T14:26:11.673Z",
