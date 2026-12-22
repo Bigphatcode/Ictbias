@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:54:02.243Z",
+  "updatedAt": "2026-12-22T07:06:23.458Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -35,10 +35,11 @@
     "2026-12-21_NY_POST_NEWS",
     "2026-12-21_LONDON_CLOSE",
     "2026-12-21_NY_CLOSE",
-    "2026-12-22_ASIAN_OPEN"
+    "2026-12-22_ASIAN_OPEN",
+    "2026-12-22_LONDON_OPEN"
   ],
   "accuracyStats": {
-    "totalLogged": 37,
+    "totalLogged": 38,
     "gradedCount": 27,
     "wins": 20,
     "losses": 7,
@@ -80,6 +81,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-22_LONDON_OPEN",
+      "generatedAt": "2026-12-22T07:06:23.458Z",
+      "timeTH": "2026-12-22 14:06",
+      "timeNY": "2026-12-22 02:06",
+      "checkpointId": "LONDON_OPEN",
+      "checkpointLabel": "Asian Close → London Open Killzone",
+      "spotPrice": 3592.54,
+      "totalScore": -15.2,
+      "htfScore": -28.2,
+      "sessionScore": -34.4,
+      "bias": "BEARISH",
+      "conviction": "MODERATE",
+      "nqPrice": 27996.75,
+      "nqScore": 1.9,
+      "nqBias": "NEUTRAL",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "IPDA 20D Low",
+        "price": 3406.23
+      },
+      "invalidation": {
+        "label": "Asian High",
+        "price": 3625.23
+      },
+      "dxy": 106.32,
+      "us10y": 5.01,
+      "realYield10y": 2.84,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "BEARISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-22_ASIAN_OPEN",
       "generatedAt": "2026-12-22T01:02:22.265Z",
