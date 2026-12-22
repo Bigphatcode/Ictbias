@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-22T04:55:12.826Z",
+  "generatedAt": "2026-12-22T05:54:02.243Z",
   "updateType": "LIVE_REFRESH",
   "checkpointKey": "2026-12-22_ASIAN_OPEN",
   "checkpoint": {
@@ -19,20 +19,20 @@
     "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน"
   },
   "activeKillzone": {
-    "id": "ASIAN_KZ",
-    "name": "Asian Range Killzone (20:00–00:00 NY)",
-    "nameTh": "Asian Range Killzone",
-    "isKillzone": true
+    "id": "DEAD_ZONE",
+    "name": "Inter-Session / Dead Zone",
+    "nameTh": "ช่วงรอยต่อระหว่าง Session",
+    "isKillzone": false
   },
   "schedule": {
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-21 23:55",
-    "nowLondon": "2026-12-22 04:55",
-    "nowTH": "2026-12-22 11:55",
+    "nowNY": "2026-12-22 00:54",
+    "nowLondon": "2026-12-22 05:54",
+    "nowTH": "2026-12-22 12:54",
     "dateKeyTH": "2026-12-22",
-    "dateKeyNY": "2026-12-21",
+    "dateKeyNY": "2026-12-22",
     "tradingDayKey": "2026-12-22",
     "marketOpen": true,
     "checkpoints": [
@@ -153,62 +153,62 @@
     ]
   },
   "market": {
-    "xauSpot": 3597.29,
-    "goldFutures": 3615.8,
-    "efpSpread": 18.52,
-    "nqFutures": 28048.5,
+    "xauSpot": 3604.32,
+    "goldFutures": 3616.9,
+    "efpSpread": 12.58,
+    "nqFutures": 28042.25,
     "ndxCash": 27897.92,
-    "nqBasis": 150.58,
-    "nqEsSpread5d": 1.54,
-    "xagSpot": 41.57,
-    "goldSilverRatio": 86.54,
-    "copperGoldRatio": 1.522,
+    "nqBasis": 144.33,
+    "nqEsSpread5d": 1.53,
+    "xagSpot": 41.688,
+    "goldSilverRatio": 86.46,
+    "copperGoldRatio": 1.52,
     "gdxGldSpread5d": 1.95,
     "gold": {
-      "price": 3615.4,
+      "price": 3616.9,
       "prevClose": 3635.8999,
-      "change1d": -20.4999,
-      "change1dPct": -0.56,
-      "change5dPct": -3.28,
-      "change20dPct": -0.99,
-      "ema20": 3720.0762,
-      "ema50": 3853.4615,
+      "change1d": -18.9999,
+      "change1dPct": -0.52,
+      "change5dPct": -3.24,
+      "change20dPct": -0.94,
+      "ema20": 3720.2191,
+      "ema50": 3853.5204,
       "aboveEma20": false,
       "aboveEma50": false
     },
     "silver": {
-      "price": 41.775,
+      "price": 41.79,
       "prevClose": 41.925,
-      "change1d": -0.15,
-      "change1dPct": -0.36,
-      "change5dPct": -2.71,
-      "change20dPct": -3.18,
-      "ema20": 43.7994,
-      "ema50": 48.1608,
+      "change1d": -0.135,
+      "change1dPct": -0.32,
+      "change5dPct": -2.67,
+      "change20dPct": -3.15,
+      "ema20": 43.801,
+      "ema50": 48.1693,
       "aboveEma20": false,
       "aboveEma50": false
     },
     "nq": {
-      "price": 28048.5,
+      "price": 28042.25,
       "prevClose": 28177.5,
-      "change1d": -129,
-      "change1dPct": -0.46,
-      "change5dPct": 8.93,
-      "change20dPct": 4.63,
-      "ema20": 27089.086,
-      "ema50": 27721.6486,
+      "change1d": -135.25,
+      "change1dPct": -0.48,
+      "change5dPct": 8.91,
+      "change20dPct": 4.6,
+      "ema20": 27088.4907,
+      "ema50": 27721.4035,
       "aboveEma20": true,
       "aboveEma50": true
     },
     "es": {
-      "price": 7408.5,
+      "price": 7408.25,
       "prevClose": 7414.75,
-      "change1d": -6.25,
-      "change1dPct": -0.08,
-      "change5dPct": 7.39,
+      "change1d": -6.5,
+      "change1dPct": -0.09,
+      "change5dPct": 7.38,
       "change20dPct": 2.12,
-      "ema20": 7247.1754,
-      "ema50": 7396.9844,
+      "ema20": 7247.149,
+      "ema50": 7396.8446,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -219,8 +219,8 @@
       "change1dPct": 0.26,
       "change5dPct": 7.5,
       "change20dPct": 11.46,
-      "ema20": 26971.3322,
-      "ema50": 27739.3467,
+      "ema20": 26971.3326,
+      "ema50": 27739.3468,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -243,14 +243,14 @@
       }
     },
     "dxy": {
-      "price": 106.254,
+      "price": 106.244,
       "prevClose": 106.16,
-      "change1d": 0.094,
-      "change1dPct": 0.09,
-      "change5dPct": 0.51,
-      "change20dPct": 1.85,
-      "ema20": 105.2503,
-      "ema50": 103.8912,
+      "change1d": 0.084,
+      "change1dPct": 0.08,
+      "change5dPct": 0.5,
+      "change20dPct": 1.84,
+      "ema20": 105.2493,
+      "ema50": 103.8908,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -316,50 +316,50 @@
       "aboveEma50": false
     },
     "usdjpy": {
-      "price": 161.632,
+      "price": 161.546,
       "prevClose": 161.691,
-      "change1d": -0.059,
-      "change1dPct": -0.04,
-      "change5dPct": -0.08,
-      "change20dPct": 1.65,
-      "ema20": 160.8926,
-      "ema50": 159.7763,
+      "change1d": -0.145,
+      "change1dPct": -0.09,
+      "change5dPct": -0.13,
+      "change20dPct": 1.6,
+      "ema20": 160.8844,
+      "ema50": 159.773,
       "aboveEma20": true,
       "aboveEma50": true
     },
     "usdcny": {
-      "price": 6.7068,
+      "price": 6.7064,
       "prevClose": 6.7052,
-      "change1d": 0.0016,
+      "change1d": 0.0012,
       "change1dPct": 0.02,
-      "change5dPct": 0.43,
-      "change20dPct": 0.64,
+      "change5dPct": 0.42,
+      "change20dPct": 0.63,
       "ema20": 6.6846,
       "ema50": 6.6806,
       "aboveEma20": true,
       "aboveEma50": true
     },
     "wti": {
-      "price": 81.5,
+      "price": 81.37,
       "prevClose": 81.94,
-      "change1d": -0.44,
-      "change1dPct": -0.54,
-      "change5dPct": 7.12,
-      "change20dPct": 1.66,
-      "ema20": 82.0574,
-      "ema50": 86.2254,
+      "change1d": -0.57,
+      "change1dPct": -0.7,
+      "change5dPct": 6.95,
+      "change20dPct": 1.5,
+      "ema20": 82.0432,
+      "ema50": 86.132,
       "aboveEma20": false,
       "aboveEma50": false
     },
     "copper": {
-      "price": 5.4745,
+      "price": 5.4775,
       "prevClose": 5.416,
-      "change1d": 0.0585,
-      "change1dPct": 1.08,
-      "change5dPct": 4.41,
-      "change20dPct": -2.71,
-      "ema20": 5.5035,
-      "ema50": 5.8333,
+      "change1d": 0.0615,
+      "change1dPct": 1.14,
+      "change5dPct": 4.46,
+      "change20dPct": -2.66,
+      "ema20": 5.5038,
+      "ema50": 5.8388,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -1216,10 +1216,10 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-22T04:55:12.826Z",
+    "fetchedAt": "2026-12-22T05:54:02.243Z",
     "eventRiskLevel": "MODERATE",
     "seekAndDestroyWarning": false,
-    "eventRiskReasonTh": "วันจันทร์ไร้ข่าวแดงสหรัฐฯ — ตามตำรา ICT มักเป็นวันสะสมสภาพคล่อง (Accumulation) เพื่อรอขยายตัววันอังคาร–พฤหัส",
+    "eventRiskReasonTh": "มีข่าวสหรัฐฯ ระดับกลาง/สูงวันนี้ — ระมัดระวังช่วง 19:30–22:00 น. ตามเวลาไทย",
     "nextMajorEvent": {
       "title": "Core PCE Price Index m/m",
       "country": "USD",
@@ -1232,7 +1232,7 @@
       "timeTH": "2026-12-23 20:30",
       "forecast": "0.2%",
       "previous": "0.3%",
-      "hoursFromNow": 32.58,
+      "hoursFromNow": 31.6,
       "isPast": false,
       "isTodayNY": false,
       "impactGuide": {
@@ -1266,9 +1266,9 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": 10.08,
+        "hoursFromNow": 9.1,
         "isPast": false,
-        "isTodayNY": false,
+        "isTodayNY": true,
         "impactGuide": {
           "category": "US Growth (เศรษฐกิจ)",
           "higher": {
@@ -1295,7 +1295,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": 32.58,
+        "hoursFromNow": 31.6,
         "isPast": false,
         "isTodayNY": false,
         "impactGuide": {
@@ -1324,7 +1324,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": 32.58,
+        "hoursFromNow": 31.6,
         "isPast": false,
         "isTodayNY": false,
         "impactGuide": {
@@ -1353,7 +1353,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": 32.58,
+        "hoursFromNow": 31.6,
         "isPast": false,
         "isTodayNY": false,
         "impactGuide": {
@@ -1382,7 +1382,7 @@
         "timeTH": "2026-12-24 08:05",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": 44.16,
+        "hoursFromNow": 43.18,
         "isPast": false,
         "isTodayNY": false,
         "impactGuide": {
@@ -1750,48 +1750,48 @@
   "ict": {
     "assetName": "XAUUSD",
     "spotCalibrated": true,
-    "efpOffsetUsed": 18.52,
-    "spotPrice": 3597.29,
-    "atr14": 101.41,
+    "efpOffsetUsed": 12.58,
+    "spotPrice": 3604.32,
+    "atr14": 101.39,
     "htfOrderFlow": "BEARISH",
     "htfOrderFlowTh": "XAUUSD Daily Order Flow ขาลงชัด (อยู่ใต้ EMA20 < EMA50)",
-    "ema20": 3701.56,
-    "ema50": 3834.94,
+    "ema20": 3707.64,
+    "ema50": 3840.94,
     "bullDaysLast5": 1,
     "keyLevels": {
-      "midnightOpen": null,
+      "midnightOpen": 3600.52,
       "ny830Open": null,
       "ny930Open": null,
-      "pdh": 3689.48,
-      "pdl": 3610.28,
-      "pdeq": 3649.88,
-      "pwh": 3751.98,
-      "pwl": 3610.28
+      "pdh": 3695.42,
+      "pdl": 3616.22,
+      "pdeq": 3655.82,
+      "pwh": 3757.92,
+      "pwl": 3616.22
     },
-    "midnightRelation": "UNKNOWN",
-    "midnightRelationTh": "ยังไม่เปิดช่วง NY Midnight Open",
+    "midnightRelation": "ABOVE_MIDNIGHT",
+    "midnightRelationTh": "ราคาอยู่เหนือ NY Midnight Open (+3.8) — โซน Premium ของวัน",
     "sessions": {
       "tradingDayKey": "2026-12-22",
-      "midnightOpen": null,
+      "midnightOpen": 3600.52,
       "ny830Open": null,
       "ny930Open": null,
       "currentDay": {
-        "high": 3627.88,
-        "low": 3591.78,
-        "eq": 3609.83,
-        "range": 36.1,
-        "open": 3617.08,
-        "close": 3597.28,
-        "barsCount": 25
+        "high": 3633.82,
+        "low": 3598.62,
+        "eq": 3616.22,
+        "range": 35.2,
+        "open": 3623.02,
+        "close": 3604.32,
+        "barsCount": 24
       },
       "asian": {
-        "high": 3625.68,
-        "low": 3591.78,
-        "eq": 3608.73,
-        "range": 33.9,
-        "open": 3613.58,
-        "close": 3597.28,
-        "barsCount": 17
+        "high": 3631.62,
+        "low": 3607.72,
+        "eq": 3619.67,
+        "range": 23.9,
+        "open": 3619.12,
+        "close": 3616.32,
+        "barsCount": 12
       },
       "london": null,
       "nyAm": null,
@@ -1799,60 +1799,60 @@
       "sweeps": []
     },
     "asianVolatilityNote": {
-      "ratio": 0.33,
+      "ratio": 0.24,
       "status": "NORMAL",
-      "noteTh": "Asian Range ปกติ (33.9 จุด ≈ 33% ของ ATR)"
+      "noteTh": "Asian Range ปกติ (23.9 จุด ≈ 24% ของ ATR)"
     },
     "ipda": {
       "d20": {
         "days": 20,
-        "high": 3862.68,
-        "low": 3406.68,
-        "eq": 3634.68,
-        "positionPct": 41.8,
+        "high": 3868.62,
+        "low": 3412.62,
+        "eq": 3640.62,
+        "positionPct": 42,
         "zone": "DISCOUNT",
         "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
         "bullOteZone": [
-          3502.44,
-          3580.87
+          3508.38,
+          3586.81
         ],
         "bearOteZone": [
-          3688.49,
-          3766.92
+          3694.43,
+          3772.86
         ]
       },
       "d40": {
         "days": 40,
-        "high": 4139.18,
-        "low": 3406.68,
-        "eq": 3772.93,
-        "positionPct": 26,
+        "high": 4145.12,
+        "low": 3412.62,
+        "eq": 3778.87,
+        "positionPct": 26.2,
         "zone": "DISCOUNT",
         "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
         "bullOteZone": [
-          3560.51,
-          3686.5
+          3566.45,
+          3692.44
         ],
         "bearOteZone": [
-          3859.37,
-          3985.36
+          3865.31,
+          3991.3
         ]
       },
       "d60": {
         "days": 60,
-        "high": 4240.48,
-        "low": 3406.68,
-        "eq": 3823.58,
-        "positionPct": 22.9,
+        "high": 4246.42,
+        "low": 3412.62,
+        "eq": 3829.52,
+        "positionPct": 23,
         "zone": "DISCOUNT",
         "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
         "bullOteZone": [
-          3581.78,
-          3725.19
+          3587.72,
+          3731.13
         ],
         "bearOteZone": [
-          3921.97,
-          4065.38
+          3927.91,
+          4071.32
         ]
       }
     },
@@ -1862,9 +1862,9 @@
           {
             "tf": "1D",
             "type": "BISI (Bullish FVG)",
-            "top": 3616.08,
-            "ce": 3593.23,
-            "bottom": 3570.38,
+            "top": 3622.02,
+            "ce": 3599.17,
+            "bottom": 3576.32,
             "size": 45.7,
             "mitigatedCE": true,
             "time": 1795789800000
@@ -1874,9 +1874,9 @@
           {
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
-            "top": 3820.68,
-            "ce": 3780.83,
-            "bottom": 3740.98,
+            "top": 3826.62,
+            "ce": 3786.77,
+            "bottom": 3746.92,
             "size": 79.7,
             "mitigatedCE": true,
             "time": 1794978000000
@@ -1884,9 +1884,9 @@
           {
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
-            "top": 3971.08,
-            "ce": 3939.88,
-            "bottom": 3908.68,
+            "top": 3977.02,
+            "ce": 3945.82,
+            "bottom": 3914.62,
             "size": 62.4,
             "mitigatedCE": false,
             "time": 1794459600000
@@ -1894,9 +1894,9 @@
           {
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
-            "top": 4002.28,
-            "ce": 3994.83,
-            "bottom": 3987.38,
+            "top": 4008.22,
+            "ce": 4000.77,
+            "bottom": 3993.32,
             "size": 14.9,
             "mitigatedCE": false,
             "time": 1794373200000
@@ -1909,9 +1909,19 @@
           {
             "tf": "4H",
             "type": "SIBI (Bearish FVG)",
-            "top": 3638.98,
-            "ce": 3635.13,
-            "bottom": 3631.28,
+            "top": 3616.22,
+            "ce": 3613.87,
+            "bottom": 3611.52,
+            "size": 4.7,
+            "mitigatedCE": false,
+            "time": 1797897600000
+          },
+          {
+            "tf": "4H",
+            "type": "SIBI (Bearish FVG)",
+            "top": 3644.92,
+            "ce": 3641.07,
+            "bottom": 3637.22,
             "size": 7.7,
             "mitigatedCE": false,
             "time": 1797854400000
@@ -1919,22 +1929,12 @@
           {
             "tf": "4H",
             "type": "SIBI (Bearish FVG)",
-            "top": 3688.48,
-            "ce": 3684.23,
-            "bottom": 3679.98,
+            "top": 3694.42,
+            "ce": 3690.17,
+            "bottom": 3685.92,
             "size": 8.5,
             "mitigatedCE": true,
             "time": 1797552000000
-          },
-          {
-            "tf": "4H",
-            "type": "SIBI (Bearish FVG)",
-            "top": 3731.48,
-            "ce": 3725.23,
-            "bottom": 3718.98,
-            "size": 12.5,
-            "mitigatedCE": true,
-            "time": 1797206400000
           }
         ]
       }
@@ -1954,38 +1954,34 @@
     "liquidityLadder": {
       "bsl": [
         {
+          "label": "4H Bearish FVG (CE)",
+          "price": 3613.87
+        },
+        {
           "label": "Asian High",
-          "price": 3625.68
+          "price": 3631.62
         },
         {
           "label": "4H Bearish FVG (CE)",
-          "price": 3635.13
+          "price": 3641.07
         },
         {
           "label": "4H Bearish FVG (CE)",
-          "price": 3684.23
+          "price": 3690.17
         },
         {
           "label": "PDH (Prev Day High)",
-          "price": 3689.48
-        },
-        {
-          "label": "4H Bearish FVG (CE)",
-          "price": 3725.23
+          "price": 3695.42
         }
       ],
       "ssl": [
         {
           "label": "1D Bullish FVG (CE)",
-          "price": 3593.23
-        },
-        {
-          "label": "Asian Low",
-          "price": 3591.78
+          "price": 3599.17
         },
         {
           "label": "IPDA 20D Low",
-          "price": 3406.68
+          "price": 3412.62
         }
       ]
     }
@@ -1994,15 +1990,15 @@
     "assetName": "NASDAQ (NQ)",
     "spotCalibrated": true,
     "efpOffsetUsed": 0,
-    "spotPrice": 28048.5,
-    "atr14": 755.51,
+    "spotPrice": 28042.25,
+    "atr14": 756.47,
     "htfOrderFlow": "MILD_BULLISH",
     "htfOrderFlowTh": "NASDAQ (NQ) Daily ฟื้นตัวเหนือ EMA20",
-    "ema20": 27089.09,
-    "ema50": 27721.65,
+    "ema20": 27088.49,
+    "ema50": 27721.4,
     "bullDaysLast5": 4,
     "keyLevels": {
-      "midnightOpen": null,
+      "midnightOpen": 28066.25,
       "ny830Open": null,
       "ny930Open": null,
       "pdh": 28342.25,
@@ -2011,30 +2007,30 @@
       "pwh": 28342.25,
       "pwl": 25550
     },
-    "midnightRelation": "UNKNOWN",
-    "midnightRelationTh": "ยังไม่เปิดช่วง NY Midnight Open",
+    "midnightRelation": "BELOW_MIDNIGHT",
+    "midnightRelationTh": "ราคาอยู่ใต้ NY Midnight Open (-24) — โซน Discount ของวัน",
     "sessions": {
       "tradingDayKey": "2026-12-22",
-      "midnightOpen": null,
+      "midnightOpen": 28066.25,
       "ny830Open": null,
       "ny930Open": null,
       "currentDay": {
         "high": 28278,
-        "low": 28032.5,
-        "eq": 28155.25,
-        "range": 245.5,
+        "low": 28018.5,
+        "eq": 28148.25,
+        "range": 259.5,
         "open": 28165.5,
-        "close": 28048.5,
-        "barsCount": 25
+        "close": 28042.25,
+        "barsCount": 24
       },
       "asian": {
         "high": 28216.75,
-        "low": 28032.5,
-        "eq": 28124.63,
-        "range": 184.25,
-        "open": 28151.25,
-        "close": 28048.5,
-        "barsCount": 17
+        "low": 28091.5,
+        "eq": 28154.13,
+        "range": 125.25,
+        "open": 28153.25,
+        "close": 28101.75,
+        "barsCount": 12
       },
       "london": null,
       "nyAm": null,
@@ -2042,9 +2038,9 @@
       "sweeps": []
     },
     "asianVolatilityNote": {
-      "ratio": 0.24,
-      "status": "NORMAL",
-      "noteTh": "Asian Range ปกติ (184.25 จุด ≈ 24% ของ ATR)"
+      "ratio": 0.17,
+      "status": "COMPRESSED",
+      "noteTh": "Asian Range แคบมาก (125.25 จุด ≈ 17% ของ ATR) — โอกาส Expansion แรงช่วง London/NY สูง!"
     },
     "ipda": {
       "d20": {
@@ -2052,7 +2048,7 @@
         "high": 28342.25,
         "low": 25027.5,
         "eq": 26684.88,
-        "positionPct": 91.1,
+        "positionPct": 90.9,
         "zone": "DEEP_PREMIUM",
         "zoneTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)",
         "bullOteZone": [
@@ -2069,7 +2065,7 @@
         "high": 30178,
         "low": 24976.5,
         "eq": 27577.25,
-        "positionPct": 59.1,
+        "positionPct": 58.9,
         "zone": "PREMIUM",
         "zoneTh": "Premium Zone (ครึ่งบนของกรอบ)",
         "bullOteZone": [
@@ -2086,7 +2082,7 @@
         "high": 31616.5,
         "low": 24976.5,
         "eq": 28296.5,
-        "positionPct": 46.3,
+        "positionPct": 46.2,
         "zone": "EQUILIBRIUM",
         "zoneTh": "Equilibrium (กลางกรอบ)",
         "bullOteZone": [
@@ -2105,10 +2101,10 @@
           {
             "tf": "1D",
             "type": "BISI (Bullish FVG)",
-            "top": 28032.5,
-            "ce": 27703.75,
+            "top": 28019,
+            "ce": 27697,
             "bottom": 27375,
-            "size": 657.5,
+            "size": 644,
             "mitigatedCE": false,
             "time": 1797829200000
           },
@@ -2240,10 +2236,6 @@
       ],
       "ssl": [
         {
-          "label": "Asian Low",
-          "price": 28032.5
-        },
-        {
           "label": "PDL (Prev Day Low)",
           "price": 27972.5
         },
@@ -2258,14 +2250,18 @@
         {
           "label": "1D Bullish FVG (CE)",
           "price": 27704.5
+        },
+        {
+          "label": "1D Bullish FVG (CE)",
+          "price": 27697
         }
       ]
     }
   },
   "bias": {
-    "totalScore": -14.6,
-    "htfScore": -27.6,
-    "sessionScore": -33.3,
+    "totalScore": -17,
+    "htfScore": -27.5,
+    "sessionScore": -37.1,
     "alignedHtfSession": true,
     "bias": "BEARISH",
     "biasTh": "LEAN BEARISH (เอียงลง — รอ Sweep / เด้งขาย)",
@@ -2275,11 +2271,11 @@
     "seekAndDestroyActive": false,
     "dashForCashWarning": false,
     "pillarTotals": {
-      "macro": -7,
-      "ict": -10,
-      "intermarket": -4,
+      "macro": -6.9,
+      "ict": -12.5,
+      "intermarket": -3.9,
       "positioning": 4.6,
-      "riskRegime": 1.8
+      "riskRegime": 1.7
     },
     "pillarWeights": {
       "macro": 30,
@@ -2290,15 +2286,15 @@
     },
     "primaryDOL": {
       "label": "1D Bullish FVG (CE)",
-      "price": 3593.23
+      "price": 3599.17
     },
     "secondaryDOL": {
-      "label": "Asian Low",
-      "price": 3591.78
+      "label": "IPDA 20D Low",
+      "price": 3412.62
     },
     "invalidationLevel": {
-      "label": "Asian High",
-      "price": 3625.68
+      "label": "4H Bearish FVG (CE)",
+      "price": 3613.87
     },
     "factors": [
       {
@@ -2322,8 +2318,8 @@
       {
         "pillar": "macro",
         "name": "US Dollar Index (DXY)",
-        "valueText": "106.254 (1D: +0.09%, 5D: +0.51%)",
-        "score": -2.5,
+        "valueText": "106.244 (1D: +0.08%, 5D: +0.5%)",
+        "score": -2.4,
         "maxScore": 8,
         "signal": "BEARISH",
         "reasonTh": "ดอลลาร์แข็งค่า → กดดันทองคำ"
@@ -2340,7 +2336,7 @@
       {
         "pillar": "ict",
         "name": "HTF Daily Order Flow",
-        "valueText": "BEARISH (EMA20: 3701.56)",
+        "valueText": "BEARISH (EMA20: 3707.64)",
         "score": -8,
         "maxScore": 8,
         "signal": "BEARISH",
@@ -2349,16 +2345,16 @@
       {
         "pillar": "ict",
         "name": "Power of 3 (NY Midnight Open)",
-        "valueText": "Midnight: - | PDEQ: 3649.88",
-        "score": -1.5,
+        "valueText": "Midnight: 3600.52 | PDEQ: 3655.82",
+        "score": -4,
         "maxScore": 6,
         "signal": "BEARISH",
-        "reasonTh": "ยังไม่เปิดช่วง NY Midnight Open"
+        "reasonTh": "ราคาอยู่เหนือ NY Midnight Open (+3.8) — โซน Premium ของวัน"
       },
       {
         "pillar": "ict",
         "name": "IPDA 20/40/60D Matrix",
-        "valueText": "20D: 41.8% | 60D: 22.9%",
+        "valueText": "20D: 42% | 60D: 23%",
         "score": 4,
         "maxScore": 6,
         "signal": "BULLISH",
@@ -2376,8 +2372,8 @@
       {
         "pillar": "intermarket",
         "name": "ICT SMT: XAU vs XAG",
-        "valueText": "ALIGNED (GSR: 86.54)",
-        "score": -0.4,
+        "valueText": "ALIGNED (GSR: 86.46)",
+        "score": -0.3,
         "maxScore": 6,
         "signal": "NEUTRAL",
         "reasonTh": "XAU และ XAG (Silver) วิ่งสอดคล้องกัน (ยังไม่พบ SMT Divergence ชัดเจนบน H1)"
@@ -2394,7 +2390,7 @@
       {
         "pillar": "intermarket",
         "name": "Miners (GDX/GLD) & FX",
-        "valueText": "GDX-GLD 5D: +1.95% | USDJPY: 161.632",
+        "valueText": "GDX-GLD 5D: +1.95% | USDJPY: 161.546",
         "score": 1.4,
         "maxScore": 4,
         "signal": "BULLISH",
@@ -2412,7 +2408,7 @@
       {
         "pillar": "positioning",
         "name": "GLD ETF Flow & EFP",
-        "valueText": "GLD: INFLOW | EFP: +18.52",
+        "valueText": "GLD: INFLOW | EFP: +12.58",
         "score": 2.5,
         "maxScore": 5,
         "signal": "BULLISH",
@@ -2430,8 +2426,8 @@
       {
         "pillar": "riskRegime",
         "name": "WTI Crude & Copper Pulse",
-        "valueText": "WTI 5D: +7.12% | Cu 5D: +4.41%",
-        "score": 1.3,
+        "valueText": "WTI 5D: +6.95% | Cu 5D: +4.46%",
+        "score": 1.2,
         "maxScore": 3,
         "signal": "BULLISH",
         "reasonTh": "น้ำมันดีด/ทองแดงชะลอ → แรงกดดันเงินเฟ้อหนุนทอง"
@@ -2448,9 +2444,9 @@
     ]
   },
   "nqBias": {
-    "totalScore": -17.7,
+    "totalScore": -15.2,
     "htfScore": 10.7,
-    "sessionScore": -29,
+    "sessionScore": -24.8,
     "alignedHtfSession": false,
     "bias": "BEARISH",
     "biasTh": "LEAN BEARISH (เอียงลง — รอ Sweep / เด้งขาย)",
@@ -2459,10 +2455,10 @@
     "discordColor": 16281969,
     "seekAndDestroyActive": false,
     "pillarTotals": {
-      "ratesMacro": -12.3,
-      "ict": 4,
+      "ratesMacro": -12.2,
+      "ict": 6.5,
       "triadSmt": -18,
-      "flowBreadth": 7.4,
+      "flowBreadth": 7.3,
       "riskRegime": 1.2
     },
     "pillarWeights": {
@@ -2473,12 +2469,12 @@
       "riskRegime": 10
     },
     "primaryDOL": {
-      "label": "Asian Low",
-      "price": 28032.5
-    },
-    "secondaryDOL": {
       "label": "PDL (Prev Day Low)",
       "price": 27972.5
+    },
+    "secondaryDOL": {
+      "label": "4H Bullish FVG (CE)",
+      "price": 27959.88
     },
     "invalidationLevel": {
       "label": "4H Bearish FVG (CE)",
@@ -2506,8 +2502,8 @@
       {
         "pillar": "ratesMacro",
         "name": "DXY & US2Y Policy Rate",
-        "valueText": "DXY: 106.254 (+0.09%) | US2Y: 4.81%",
-        "score": -3.5,
+        "valueText": "DXY: 106.244 (+0.08%) | US2Y: 4.81%",
+        "score": -3.4,
         "maxScore": 10,
         "signal": "BEARISH",
         "reasonTh": "ดอลลาร์/US2Y ตึงตัว → กดดันรายได้ต่างประเทศของ Big Tech"
@@ -2515,7 +2511,7 @@
       {
         "pillar": "ict",
         "name": "NQ HTF Daily Order Flow",
-        "valueText": "MILD_BULLISH (EMA20: 27089.09)",
+        "valueText": "MILD_BULLISH (EMA20: 27088.49)",
         "score": 4.5,
         "maxScore": 8,
         "signal": "BULLISH",
@@ -2524,16 +2520,16 @@
       {
         "pillar": "ict",
         "name": "NQ Power of 3 (Midnight & 9:30 Open)",
-        "valueText": "Midnight: - | 9:30: -",
-        "score": -1.5,
+        "valueText": "Midnight: 28066.25 | 9:30: -",
+        "score": 1,
         "maxScore": 6,
-        "signal": "BEARISH",
-        "reasonTh": "ยังไม่เปิดช่วง NY Midnight Open"
+        "signal": "BULLISH",
+        "reasonTh": "ราคาอยู่ใต้ NY Midnight Open (-24) — โซน Discount ของวัน"
       },
       {
         "pillar": "ict",
         "name": "NQ IPDA 20/40/60D Matrix",
-        "valueText": "20D: 91.1% | 60D: 46.3%",
+        "valueText": "20D: 90.9% | 60D: 46.2%",
         "score": -3.5,
         "maxScore": 6,
         "signal": "BEARISH",
@@ -2569,8 +2565,8 @@
       {
         "pillar": "flowBreadth",
         "name": "QQQ Institutional Flow & NQ/ES Leadership",
-        "valueText": "QQQ: INFLOW | NQ-ES 5D: +1.54%",
-        "score": 7.4,
+        "valueText": "QQQ: INFLOW | NQ-ES 5D: +1.53%",
+        "score": 7.3,
         "maxScore": 10,
         "signal": "BULLISH",
         "reasonTh": "เม็ดเงิน QQQ ไหลเข้าและ Tech นำตลาด (NQ แข็งกว่า ES)"
@@ -2621,7 +2617,7 @@
       },
       {
         "factor": "US Dollar (DXY)",
-        "value": "106.254 (1D: +0.09%)",
+        "value": "106.244 (1D: +0.08%)",
         "xauImpact": "NEUTRAL",
         "xauTextTh": "กลาง: DXY ไซด์เวย์",
         "nqImpact": "NEUTRAL",
@@ -2639,7 +2635,7 @@
       },
       {
         "factor": "น้ำมันดิบ (WTI) & เงินเฟ้อ",
-        "value": "WTI 5D: +7.12% | Cu 5D: +4.41%",
+        "value": "WTI 5D: +6.95% | Cu 5D: +4.46%",
         "xauImpact": "POSITIVE",
         "xauTextTh": "ผลดี: ความเสี่ยงเงินเฟ้อ/ภูมิรัฐศาสตร์หนุนทอง",
         "nqImpact": "NEGATIVE",
@@ -2668,465 +2664,472 @@
   },
   "narrative": {
     "source": "Dual-Asset ICT Quant Engine",
-    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-14.6) vs NASDAQ (-17.7)",
+    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-17) vs NASDAQ (-15.2)",
     "regimeSummaryTh": "แรงกดดันจากดอกเบี้ย/Yield กดดันทั้งทองคำและหุ้น Tech เน้นหาจังหวะ Sell โซน Premium หรือรอ Sweep Liquidity ด้านบน",
     "sessionFocusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
-    "executionPlanTh": "เน้นหน้า SELL (-14.6): รอเด้ง/Sweep โซน Premium ใกล้ 3649.88 หรือ 4H Bearish FVG (3631.28–3638.98) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (3593.23) | เสียทรงถ้าปิดเหนือ 3625.68",
-    "nqExecutionPlanTh": "เน้นหน้า SELL (-17.7): รอเด้ง/Sweep โซน Premium ใกล้ 28157.38 หรือ 4H Bearish FVG (28159–28257.25) แล้วหา MSS ลงเป้า DOL ที่ Asian Low (28032.5) | เสียทรงถ้าปิดเหนือ 28208.13",
-    "riskNoteTh": "วันจันทร์ไร้ข่าวแดงสหรัฐฯ — ตามตำรา ICT มักเป็นวันสะสมสภาพคล่อง (Accumulation) เพื่อรอขยายตัววันอังคาร–พฤหัส",
-    "invalidationTh": "XAU Invalidation: 3625.68 (Asian High) | NQ Invalidation: 28208.13 (4H Bearish FVG (CE))"
+    "executionPlanTh": "เน้นหน้า SELL (-17): รอเด้ง/Sweep เหนือ NY Midnight Open (3600.52) หรือ 4H Bearish FVG (3611.52–3616.22) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (3599.17) | เสียทรงถ้าปิดเหนือ 3613.87",
+    "nqExecutionPlanTh": "เน้นหน้า SELL (-15.2): รอเด้ง/Sweep เหนือ NY Midnight Open (28066.25) หรือ 4H Bearish FVG (28159–28257.25) แล้วหา MSS ลงเป้า DOL ที่ PDL (Prev Day Low) (27972.5) | เสียทรงถ้าปิดเหนือ 28208.13",
+    "riskNoteTh": "มีข่าวสหรัฐฯ ระดับกลาง/สูงวันนี้ — ระมัดระวังช่วง 19:30–22:00 น. ตามเวลาไทย",
+    "invalidationTh": "XAU Invalidation: 3613.87 (4H Bearish FVG (CE)) | NQ Invalidation: 28208.13 (4H Bearish FVG (CE))"
   },
   "sparkline15m": [
     {
+      "t": 1797854400000,
+      "o": 3648.02,
+      "h": 3648.22,
+      "l": 3643.02,
+      "c": 3646.92
+    },
+    {
       "t": 1797855300000,
-      "o": 3640.78,
-      "h": 3642.58,
-      "l": 3636.28,
-      "c": 3637.58
+      "o": 3646.72,
+      "h": 3648.52,
+      "l": 3642.22,
+      "c": 3643.52
     },
     {
       "t": 1797856200000,
-      "o": 3637.38,
-      "h": 3638.28,
-      "l": 3633.78,
-      "c": 3634.78
+      "o": 3643.62,
+      "h": 3644.22,
+      "l": 3639.72,
+      "c": 3640.72
     },
     {
       "t": 1797857100000,
-      "o": 3634.58,
-      "h": 3636.68,
-      "l": 3632.58,
-      "c": 3636.48
+      "o": 3640.52,
+      "h": 3642.62,
+      "l": 3638.52,
+      "c": 3642.42
     },
     {
       "t": 1797858000000,
-      "o": 3636.78,
-      "h": 3646.98,
-      "l": 3635.78,
-      "c": 3644.88
+      "o": 3642.72,
+      "h": 3652.92,
+      "l": 3641.72,
+      "c": 3650.82
     },
     {
       "t": 1797858900000,
-      "o": 3644.78,
-      "h": 3645.38,
-      "l": 3638.68,
-      "c": 3639.48
+      "o": 3651.02,
+      "h": 3651.32,
+      "l": 3644.62,
+      "c": 3645.42
     },
     {
       "t": 1797859800000,
-      "o": 3639.28,
-      "h": 3640.68,
-      "l": 3632.68,
-      "c": 3633.08
+      "o": 3645.22,
+      "h": 3646.62,
+      "l": 3638.62,
+      "c": 3639.02
     },
     {
       "t": 1797860700000,
-      "o": 3632.78,
-      "h": 3633.08,
-      "l": 3622.88,
-      "c": 3626.38
+      "o": 3638.62,
+      "h": 3639.02,
+      "l": 3628.82,
+      "c": 3632.32
     },
     {
       "t": 1797861600000,
-      "o": 3626.78,
-      "h": 3629.88,
-      "l": 3620.08,
-      "c": 3622.08
+      "o": 3632.82,
+      "h": 3635.82,
+      "l": 3626.02,
+      "c": 3628.02
     },
     {
       "t": 1797862500000,
-      "o": 3621.78,
-      "h": 3625.88,
-      "l": 3618.28,
-      "c": 3624.18
+      "o": 3627.72,
+      "h": 3631.82,
+      "l": 3624.22,
+      "c": 3630.12
     },
     {
       "t": 1797863400000,
-      "o": 3623.68,
-      "h": 3631.28,
-      "l": 3610.88,
-      "c": 3626.28
+      "o": 3629.52,
+      "h": 3637.22,
+      "l": 3616.82,
+      "c": 3632.22
     },
     {
       "t": 1797864300000,
-      "o": 3626.48,
-      "h": 3634.38,
-      "l": 3623.08,
-      "c": 3623.48
+      "o": 3632.92,
+      "h": 3640.32,
+      "l": 3629.02,
+      "c": 3629.42
     },
     {
       "t": 1797865200000,
-      "o": 3623.38,
-      "h": 3623.68,
-      "l": 3614.68,
-      "c": 3619.68
+      "o": 3629.32,
+      "h": 3629.62,
+      "l": 3620.62,
+      "c": 3625.62
     },
     {
       "t": 1797866100000,
-      "o": 3619.58,
-      "h": 3622.68,
-      "l": 3615.28,
-      "c": 3615.48
+      "o": 3625.52,
+      "h": 3628.62,
+      "l": 3621.22,
+      "c": 3622.22
     },
     {
       "t": 1797867000000,
-      "o": 3616.08,
-      "h": 3623.78,
-      "l": 3615.98,
-      "c": 3623.18
+      "o": 3622.02,
+      "h": 3629.72,
+      "l": 3621.92,
+      "c": 3629.12
     },
     {
       "t": 1797867900000,
-      "o": 3623.18,
-      "h": 3630.38,
-      "l": 3621.78,
-      "c": 3628.38
+      "o": 3629.12,
+      "h": 3636.32,
+      "l": 3627.72,
+      "c": 3634.22
     },
     {
       "t": 1797868800000,
-      "o": 3628.48,
-      "h": 3631.28,
-      "l": 3624.98,
-      "c": 3629.28
+      "o": 3634.72,
+      "h": 3637.22,
+      "l": 3630.92,
+      "c": 3635.22
     },
     {
       "t": 1797869700000,
-      "o": 3629.28,
-      "h": 3629.58,
-      "l": 3624.38,
-      "c": 3626.98
+      "o": 3635.22,
+      "h": 3635.52,
+      "l": 3630.32,
+      "c": 3632.92
     },
     {
       "t": 1797870600000,
-      "o": 3626.98,
-      "h": 3627.58,
-      "l": 3624.48,
-      "c": 3625.48
+      "o": 3632.92,
+      "h": 3633.52,
+      "l": 3630.42,
+      "c": 3631.42
     },
     {
       "t": 1797871500000,
-      "o": 3625.98,
-      "h": 3627.58,
-      "l": 3624.78,
-      "c": 3626.28
+      "o": 3631.82,
+      "h": 3633.52,
+      "l": 3630.72,
+      "c": 3632.02
     },
     {
       "t": 1797872400000,
-      "o": 3626.08,
-      "h": 3626.78,
-      "l": 3618.98,
-      "c": 3620.58
+      "o": 3632.22,
+      "h": 3632.72,
+      "l": 3624.92,
+      "c": 3626.52
     },
     {
       "t": 1797873300000,
-      "o": 3620.68,
-      "h": 3622.58,
-      "l": 3618.58,
-      "c": 3618.88
+      "o": 3627.12,
+      "h": 3628.52,
+      "l": 3624.52,
+      "c": 3624.82
     },
     {
       "t": 1797874200000,
-      "o": 3618.88,
-      "h": 3623.68,
-      "l": 3618.88,
-      "c": 3622.68
+      "o": 3624.82,
+      "h": 3629.62,
+      "l": 3624.82,
+      "c": 3628.52
     },
     {
       "t": 1797875100000,
-      "o": 3622.68,
-      "h": 3623.38,
-      "l": 3619.98,
-      "c": 3620.48
+      "o": 3628.62,
+      "h": 3629.32,
+      "l": 3625.92,
+      "c": 3626.42
     },
     {
       "t": 1797876000000,
-      "o": 3620.68,
-      "h": 3620.68,
-      "l": 3613.48,
-      "c": 3613.78
+      "o": 3626.62,
+      "h": 3626.62,
+      "l": 3619.42,
+      "c": 3619.72
     },
     {
       "t": 1797876900000,
-      "o": 3613.68,
-      "h": 3618.38,
-      "l": 3612.18,
-      "c": 3617.18
+      "o": 3619.62,
+      "h": 3624.32,
+      "l": 3618.12,
+      "c": 3623.22
     },
     {
       "t": 1797877800000,
-      "o": 3617.48,
-      "h": 3624.58,
-      "l": 3617.28,
-      "c": 3623.98
+      "o": 3623.32,
+      "h": 3630.52,
+      "l": 3623.22,
+      "c": 3629.92
     },
     {
       "t": 1797878700000,
-      "o": 3623.98,
-      "h": 3624.18,
-      "l": 3616.78,
-      "c": 3616.98
+      "o": 3630.12,
+      "h": 3630.12,
+      "l": 3622.72,
+      "c": 3622.92
     },
     {
       "t": 1797879600000,
-      "o": 3617.08,
-      "h": 3620.08,
-      "l": 3615.38,
-      "c": 3619.08
+      "o": 3622.92,
+      "h": 3626.02,
+      "l": 3621.32,
+      "c": 3625.12
     },
     {
       "t": 1797880500000,
-      "o": 3619.28,
-      "h": 3619.48,
-      "l": 3614.08,
-      "c": 3614.38
+      "o": 3625.22,
+      "h": 3625.42,
+      "l": 3620.02,
+      "c": 3620.32
     },
     {
       "t": 1797881400000,
-      "o": 3614.18,
-      "h": 3619.88,
-      "l": 3613.88,
-      "c": 3615.38
+      "o": 3620.12,
+      "h": 3625.82,
+      "l": 3619.82,
+      "c": 3621.32
     },
     {
       "t": 1797882300000,
-      "o": 3615.48,
-      "h": 3618.58,
-      "l": 3615.08,
-      "c": 3616.28
+      "o": 3621.42,
+      "h": 3624.52,
+      "l": 3621.02,
+      "c": 3622.22
     },
     {
       "t": 1797883200000,
-      "o": 3616.38,
-      "h": 3616.48,
-      "l": 3610.28,
-      "c": 3612.38
+      "o": 3622.32,
+      "h": 3622.42,
+      "l": 3616.22,
+      "c": 3618.32
     },
     {
       "t": 1797884100000,
-      "o": 3612.38,
-      "h": 3614.18,
-      "l": 3610.28,
-      "c": 3613.58
+      "o": 3618.32,
+      "h": 3620.12,
+      "l": 3616.22,
+      "c": 3619.52
     },
     {
       "t": 1797885000000,
-      "o": 3613.38,
-      "h": 3617.78,
-      "l": 3612.58,
-      "c": 3615.08
+      "o": 3619.02,
+      "h": 3623.72,
+      "l": 3618.52,
+      "c": 3621.02
     },
     {
       "t": 1797885900000,
-      "o": 3614.98,
-      "h": 3617.28,
-      "l": 3613.88,
-      "c": 3616.18
+      "o": 3620.92,
+      "h": 3623.22,
+      "l": 3619.82,
+      "c": 3622.12
     },
     {
       "t": 1797886800000,
-      "o": 3615.88,
-      "h": 3618.28,
-      "l": 3615.68,
-      "c": 3617.78
+      "o": 3621.82,
+      "h": 3624.22,
+      "l": 3621.62,
+      "c": 3623.72
     },
     {
       "t": 1797887700000,
-      "o": 3618.08,
-      "h": 3619.88,
-      "l": 3615.98,
-      "c": 3616.18
+      "o": 3623.92,
+      "h": 3625.82,
+      "l": 3621.92,
+      "c": 3622.12
     },
     {
       "t": 1797888600000,
-      "o": 3615.98,
-      "h": 3617.18,
-      "l": 3613.48,
-      "c": 3615.18
+      "o": 3621.92,
+      "h": 3623.12,
+      "l": 3619.42,
+      "c": 3621.12
     },
     {
       "t": 1797889500000,
-      "o": 3615.38,
-      "h": 3617.98,
-      "l": 3614.88,
-      "c": 3616.08
+      "o": 3621.42,
+      "h": 3623.92,
+      "l": 3620.82,
+      "c": 3622.02
     },
     {
       "t": 1797894000000,
-      "o": 3617.08,
-      "h": 3622.48,
-      "l": 3617.08,
-      "c": 3621.48
+      "o": 3623.02,
+      "h": 3628.42,
+      "l": 3623.02,
+      "c": 3627.42
     },
     {
       "t": 1797894900000,
-      "o": 3621.58,
-      "h": 3627.88,
-      "l": 3621.08,
-      "c": 3625.38
+      "o": 3627.52,
+      "h": 3633.82,
+      "l": 3627.02,
+      "c": 3631.22
     },
     {
       "t": 1797895800000,
-      "o": 3625.48,
-      "h": 3625.78,
-      "l": 3619.28,
-      "c": 3619.88
+      "o": 3631.72,
+      "h": 3631.72,
+      "l": 3625.22,
+      "c": 3625.92
     },
     {
       "t": 1797896700000,
-      "o": 3619.68,
-      "h": 3626.78,
-      "l": 3618.98,
-      "c": 3623.38
+      "o": 3625.62,
+      "h": 3632.72,
+      "l": 3624.92,
+      "c": 3629.32
     },
     {
       "t": 1797897600000,
-      "o": 3622.58,
-      "h": 3626.18,
-      "l": 3619.38,
-      "c": 3622.28
+      "o": 3628.52,
+      "h": 3632.12,
+      "l": 3625.32,
+      "c": 3628.22
     },
     {
       "t": 1797898500000,
-      "o": 3621.78,
-      "h": 3624.28,
-      "l": 3620.18,
-      "c": 3621.58
+      "o": 3627.52,
+      "h": 3630.22,
+      "l": 3626.12,
+      "c": 3627.52
     },
     {
       "t": 1797899400000,
-      "o": 3621.48,
-      "h": 3621.58,
-      "l": 3613.78,
-      "c": 3615.48
+      "o": 3627.42,
+      "h": 3627.52,
+      "l": 3619.72,
+      "c": 3621.42
     },
     {
       "t": 1797900300000,
-      "o": 3615.28,
-      "h": 3616.18,
-      "l": 3609.28,
-      "c": 3613.68
+      "o": 3621.22,
+      "h": 3622.12,
+      "l": 3615.22,
+      "c": 3619.92
     },
     {
       "t": 1797901200000,
-      "o": 3613.58,
-      "h": 3613.68,
-      "l": 3601.78,
-      "c": 3604.38
+      "o": 3619.12,
+      "h": 3619.62,
+      "l": 3607.72,
+      "c": 3610.32
     },
     {
       "t": 1797902100000,
-      "o": 3604.48,
-      "h": 3609.38,
-      "l": 3603.78,
-      "c": 3606.68
+      "o": 3610.42,
+      "h": 3615.32,
+      "l": 3609.72,
+      "c": 3612.62
     },
     {
       "t": 1797903000000,
-      "o": 3606.28,
-      "h": 3618.98,
-      "l": 3603.18,
-      "c": 3613.78
+      "o": 3612.22,
+      "h": 3624.92,
+      "l": 3609.12,
+      "c": 3619.72
     },
     {
       "t": 1797903900000,
-      "o": 3614.08,
-      "h": 3617.18,
-      "l": 3609.68,
-      "c": 3611.28
+      "o": 3620.12,
+      "h": 3623.12,
+      "l": 3615.62,
+      "c": 3617.22
     },
     {
       "t": 1797904800000,
-      "o": 3611.68,
-      "h": 3615.78,
-      "l": 3609.38,
-      "c": 3611.78
+      "o": 3617.62,
+      "h": 3621.72,
+      "l": 3615.32,
+      "c": 3617.72
     },
     {
       "t": 1797905700000,
-      "o": 3611.68,
-      "h": 3616.18,
-      "l": 3611.18,
-      "c": 3615.38
+      "o": 3618.12,
+      "h": 3622.12,
+      "l": 3617.12,
+      "c": 3621.32
     },
     {
       "t": 1797906600000,
-      "o": 3615.68,
-      "h": 3617.48,
-      "l": 3609.28,
-      "c": 3610.98
+      "o": 3621.82,
+      "h": 3623.42,
+      "l": 3615.22,
+      "c": 3616.82
     },
     {
       "t": 1797907500000,
-      "o": 3610.98,
-      "h": 3615.48,
-      "l": 3606.98,
-      "c": 3608.58
+      "o": 3616.92,
+      "h": 3621.42,
+      "l": 3612.92,
+      "c": 3614.72
     },
     {
       "t": 1797908400000,
-      "o": 3608.48,
-      "h": 3616.48,
-      "l": 3606.48,
-      "c": 3615.88
+      "o": 3614.32,
+      "h": 3622.42,
+      "l": 3612.42,
+      "c": 3621.82
     },
     {
       "t": 1797909300000,
-      "o": 3615.58,
-      "h": 3625.68,
-      "l": 3614.98,
-      "c": 3620.88
+      "o": 3621.52,
+      "h": 3631.62,
+      "l": 3620.92,
+      "c": 3626.82
     },
     {
       "t": 1797910200000,
-      "o": 3621.18,
-      "h": 3623.18,
-      "l": 3611.48,
-      "c": 3612.28
+      "o": 3627.32,
+      "h": 3629.12,
+      "l": 3617.42,
+      "c": 3618.22
     },
     {
       "t": 1797911100000,
-      "o": 3612.58,
-      "h": 3613.28,
-      "l": 3608.18,
-      "c": 3610.38
+      "o": 3618.52,
+      "h": 3619.22,
+      "l": 3614.12,
+      "c": 3616.32
     },
     {
-      "t": 1797912000000,
-      "o": 3610.18,
-      "h": 3610.78,
-      "l": 3598.18,
-      "c": 3601.98
+      "t": 1797915600000,
+      "o": 3600.52,
+      "h": 3607.32,
+      "l": 3598.62,
+      "c": 3606.72
     },
     {
-      "t": 1797912900000,
-      "o": 3601.98,
-      "h": 3602.68,
-      "l": 3596.88,
-      "c": 3597.08
+      "t": 1797916500000,
+      "o": 3607.12,
+      "h": 3611.42,
+      "l": 3606.82,
+      "c": 3607.62
     },
     {
-      "t": 1797913800000,
-      "o": 3597.88,
-      "h": 3599.38,
-      "l": 3591.78,
-      "c": 3597.08
+      "t": 1797917400000,
+      "o": 3607.22,
+      "h": 3611.52,
+      "l": 3601.42,
+      "c": 3607.12
     },
     {
-      "t": 1797914700000,
-      "o": 3597.08,
-      "h": 3597.68,
-      "l": 3596.48,
-      "c": 3597.68
-    },
-    {
-      "t": 1797914708000,
-      "o": 3597.28,
-      "h": 3597.28,
-      "l": 3597.28,
-      "c": 3597.28
+      "t": 1797918240000,
+      "o": 3604.32,
+      "h": 3604.32,
+      "l": 3604.32,
+      "c": 3604.32
     }
   ],
   "nqSparkline15m": [
+    {
+      "t": 1797854400000,
+      "o": 28309,
+      "h": 28314,
+      "l": 28214.75,
+      "c": 28224
+    },
     {
       "t": 1797855300000,
       "o": 28223.25,
@@ -3150,7 +3153,7 @@
     },
     {
       "t": 1797858000000,
-      "o": 28226.75,
+      "o": 28227.5,
       "h": 28272.25,
       "l": 28221,
       "c": 28246
@@ -3160,11 +3163,11 @@
       "o": 28244.5,
       "h": 28251,
       "l": 28212,
-      "c": 28212.25
+      "c": 28212.5
     },
     {
       "t": 1797859800000,
-      "o": 28213,
+      "o": 28213.5,
       "h": 28247.75,
       "l": 28209.75,
       "c": 28227.25
@@ -3199,35 +3202,35 @@
     },
     {
       "t": 1797864300000,
-      "o": 28130.75,
+      "o": 28130.5,
       "h": 28153.25,
       "l": 28008.25,
-      "c": 28028.5
+      "c": 28027.75
     },
     {
       "t": 1797865200000,
-      "o": 28028.25,
+      "o": 28028.5,
       "h": 28091,
       "l": 27972.5,
-      "c": 28089
+      "c": 28087.75
     },
     {
       "t": 1797866100000,
       "o": 28088,
       "h": 28109.5,
       "l": 28020.25,
-      "c": 28038
+      "c": 28039
     },
     {
       "t": 1797867000000,
-      "o": 28040,
+      "o": 28042.25,
       "h": 28110,
       "l": 28029.5,
-      "c": 28105.25
+      "c": 28104.25
     },
     {
       "t": 1797867900000,
-      "o": 28105.25,
+      "o": 28106.25,
       "h": 28157.25,
       "l": 28073.5,
       "c": 28114.25
@@ -3237,11 +3240,11 @@
       "o": 28114.25,
       "h": 28159,
       "l": 28070.5,
-      "c": 28084.25
+      "c": 28086.25
     },
     {
       "t": 1797869700000,
-      "o": 28086.5,
+      "o": 28086,
       "h": 28088.75,
       "l": 28022,
       "c": 28052.5
@@ -3255,52 +3258,52 @@
     },
     {
       "t": 1797871500000,
-      "o": 28017,
+      "o": 28017.25,
       "h": 28047.25,
       "l": 28009.25,
-      "c": 28038.5
+      "c": 28038.75
     },
     {
       "t": 1797872400000,
       "o": 28039.25,
       "h": 28068.75,
       "l": 28002.25,
-      "c": 28010.5
+      "c": 28011
     },
     {
       "t": 1797873300000,
       "o": 28011.25,
       "h": 28066.25,
       "l": 28004,
-      "c": 28057
+      "c": 28057.75
     },
     {
       "t": 1797874200000,
       "o": 28057.75,
       "h": 28143.5,
       "l": 28054.5,
-      "c": 28124.5
+      "c": 28124
     },
     {
       "t": 1797875100000,
-      "o": 28124.5,
+      "o": 28125,
       "h": 28147.5,
       "l": 28097.5,
       "c": 28102
     },
     {
       "t": 1797876000000,
-      "o": 28102.75,
+      "o": 28105.25,
       "h": 28120.5,
       "l": 28091.5,
       "c": 28108
     },
     {
       "t": 1797876900000,
-      "o": 28107.5,
+      "o": 28107.25,
       "h": 28128.75,
       "l": 28088.25,
-      "c": 28097.75
+      "c": 28097.25
     },
     {
       "t": 1797877800000,
@@ -3311,28 +3314,28 @@
     },
     {
       "t": 1797878700000,
-      "o": 28126.75,
+      "o": 28126.5,
       "h": 28132.75,
       "l": 28105.25,
-      "c": 28109.5
+      "c": 28109.75
     },
     {
       "t": 1797879600000,
-      "o": 28111.25,
+      "o": 28109.5,
       "h": 28114.25,
       "l": 28083.25,
       "c": 28095.75
     },
     {
       "t": 1797880500000,
-      "o": 28096,
+      "o": 28095.5,
       "h": 28118.5,
       "l": 28091.75,
-      "c": 28109.5
+      "c": 28109.75
     },
     {
       "t": 1797881400000,
-      "o": 28109.5,
+      "o": 28108.75,
       "h": 28124,
       "l": 28084,
       "c": 28089
@@ -3342,7 +3345,7 @@
       "o": 28089,
       "h": 28110,
       "l": 28088.75,
-      "c": 28105
+      "c": 28105.25
     },
     {
       "t": 1797883200000,
@@ -3353,31 +3356,31 @@
     },
     {
       "t": 1797884100000,
-      "o": 28150.5,
+      "o": 28151,
       "h": 28165.5,
       "l": 28129.5,
-      "c": 28135.25
+      "c": 28134.25
     },
     {
       "t": 1797885000000,
       "o": 28134.75,
       "h": 28144.25,
       "l": 28098.75,
-      "c": 28116
+      "c": 28116.25
     },
     {
       "t": 1797885900000,
-      "o": 28117.5,
+      "o": 28116.75,
       "h": 28207,
       "l": 28088.75,
-      "c": 28184.5
+      "c": 28184
     },
     {
       "t": 1797886800000,
-      "o": 28185.25,
+      "o": 28185,
       "h": 28198.75,
       "l": 28161,
-      "c": 28171.75
+      "c": 28172
     },
     {
       "t": 1797887700000,
@@ -3409,7 +3412,7 @@
     },
     {
       "t": 1797894900000,
-      "o": 28247.5,
+      "o": 28247,
       "h": 28278,
       "l": 28231,
       "c": 28242.25
@@ -3430,35 +3433,35 @@
     },
     {
       "t": 1797897600000,
-      "o": 28238,
+      "o": 28234,
       "h": 28238,
       "l": 28172.75,
-      "c": 28173.5
+      "c": 28173.75
     },
     {
       "t": 1797898500000,
       "o": 28173,
-      "h": 28175,
+      "h": 28179,
       "l": 28140.25,
-      "c": 28166
+      "c": 28166.5
     },
     {
       "t": 1797899400000,
-      "o": 28168.5,
+      "o": 28167,
       "h": 28172.75,
       "l": 28140,
       "c": 28140
     },
     {
       "t": 1797900300000,
-      "o": 28140.5,
+      "o": 28140.75,
       "h": 28161,
       "l": 28126.5,
       "c": 28152
     },
     {
       "t": 1797901200000,
-      "o": 28151.25,
+      "o": 28153.25,
       "h": 28156,
       "l": 28091.5,
       "c": 28100.25
@@ -3472,10 +3475,10 @@
     },
     {
       "t": 1797903000000,
-      "o": 28179,
+      "o": 28178.75,
       "h": 28200,
       "l": 28166,
-      "c": 28182.75
+      "c": 28182.5
     },
     {
       "t": 1797903900000,
@@ -3486,7 +3489,7 @@
     },
     {
       "t": 1797904800000,
-      "o": 28195,
+      "o": 28195.75,
       "h": 28209.25,
       "l": 28175.75,
       "c": 28185.25
@@ -3495,7 +3498,7 @@
       "t": 1797905700000,
       "o": 28184.5,
       "h": 28184.5,
-      "l": 28137.75,
+      "l": 28137,
       "c": 28141.75
     },
     {
@@ -3514,14 +3517,14 @@
     },
     {
       "t": 1797908400000,
-      "o": 28159.5,
+      "o": 28161,
       "h": 28169,
       "l": 28150.5,
-      "c": 28152.75
+      "c": 28153
     },
     {
       "t": 1797909300000,
-      "o": 28152.25,
+      "o": 28152.5,
       "h": 28162.25,
       "l": 28135.25,
       "c": 28143.75
@@ -3541,39 +3544,32 @@
       "c": 28101.75
     },
     {
-      "t": 1797912000000,
-      "o": 28102.25,
-      "h": 28105.75,
-      "l": 28051,
-      "c": 28057.5
+      "t": 1797915600000,
+      "o": 28066.25,
+      "h": 28081.25,
+      "l": 28063.25,
+      "c": 28077.75
     },
     {
-      "t": 1797912900000,
-      "o": 28057,
-      "h": 28073.75,
-      "l": 28032.5,
-      "c": 28047.5
+      "t": 1797916500000,
+      "o": 28076.75,
+      "h": 28083.25,
+      "l": 28037.5,
+      "c": 28045.25
     },
     {
-      "t": 1797913800000,
-      "o": 28048.75,
-      "h": 28066.5,
-      "l": 28040.75,
-      "c": 28049.75
+      "t": 1797917400000,
+      "o": 28043.5,
+      "h": 28045,
+      "l": 28018.5,
+      "c": 28023.5
     },
     {
-      "t": 1797914700000,
-      "o": 28049.5,
-      "h": 28056.5,
-      "l": 28045.5,
-      "c": 28054
-    },
-    {
-      "t": 1797914709000,
-      "o": 28048.5,
-      "h": 28048.5,
-      "l": 28048.5,
-      "c": 28048.5
+      "t": 1797918241000,
+      "o": 28042.25,
+      "h": 28042.25,
+      "l": 28042.25,
+      "c": 28042.25
     }
   ],
   "accuracyStats": {
