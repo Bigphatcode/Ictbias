@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:59:38.672Z",
+  "updatedAt": "2026-12-23T14:03:07.420Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -43,10 +43,11 @@
     "2026-12-22_NY_CLOSE",
     "2026-12-23_ASIAN_OPEN",
     "2026-12-23_LONDON_OPEN",
-    "2026-12-23_NY_PRE_OPEN"
+    "2026-12-23_NY_PRE_OPEN",
+    "2026-12-23_NY_POST_NEWS"
   ],
   "accuracyStats": {
-    "totalLogged": 45,
+    "totalLogged": 46,
     "gradedCount": 33,
     "wins": 23,
     "losses": 10,
@@ -88,6 +89,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-23_NY_POST_NEWS",
+      "generatedAt": "2026-12-23T14:03:07.420Z",
+      "timeTH": "2026-12-23 21:03",
+      "timeNY": "2026-12-23 09:03",
+      "checkpointId": "NY_POST_NEWS",
+      "checkpointLabel": "Post-US Data & Silver Bullet Window",
+      "spotPrice": 3575.94,
+      "totalScore": -21.2,
+      "htfScore": -37.9,
+      "sessionScore": -33.6,
+      "bias": "BEARISH",
+      "conviction": "MODERATE",
+      "nqPrice": 27760.25,
+      "nqScore": -15.6,
+      "nqBias": "BEARISH",
+      "regime": "HAWKISH_YIELD_SHOCK",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "PDL (Prev Day Low)",
+        "price": 3562.94
+      },
+      "invalidation": {
+        "label": "Asian High",
+        "price": 3605.84
+      },
+      "dxy": 106.411,
+      "us10y": 5.022,
+      "realYield10y": 2.87,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "ALIGNED",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-23_NY_PRE_OPEN",
       "generatedAt": "2026-12-23T12:59:38.672Z",
