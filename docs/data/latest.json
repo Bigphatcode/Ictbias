@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-24T22:47:18.522Z",
-  "updateType": "SESSION_CHECKPOINT",
-  "checkpointKey": "2026-12-24_NY_CLOSE",
+  "generatedAt": "2026-12-24T23:42:35.336Z",
+  "updateType": "LIVE_REFRESH",
+  "checkpointKey": "2026-12-25_NY_CLOSE",
   "checkpoint": {
     "id": "NY_CLOSE",
     "label": "NY Close & Daily Scorecard",
@@ -28,12 +28,12 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-24 17:47",
-    "nowLondon": "2026-12-24 22:47",
-    "nowTH": "2026-12-25 05:47",
+    "nowNY": "2026-12-24 18:42",
+    "nowLondon": "2026-12-24 23:42",
+    "nowTH": "2026-12-25 06:42",
     "dateKeyTH": "2026-12-25",
     "dateKeyNY": "2026-12-24",
-    "tradingDayKey": "2026-12-24",
+    "tradingDayKey": "2026-12-25",
     "marketOpen": true,
     "checkpoints": [
       {
@@ -50,8 +50,8 @@
           4
         ],
         "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
-        "checkpointKey": "2026-12-24_ASIAN_OPEN",
-        "sentToday": true,
+        "checkpointKey": "2026-12-25_ASIAN_OPEN",
+        "sentToday": false,
         "nyTimeStr": "19:00 NY",
         "thTimeStr": "07:00 น."
       },
@@ -69,8 +69,8 @@
           5
         ],
         "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
-        "checkpointKey": "2026-12-24_LONDON_OPEN",
-        "sentToday": true,
+        "checkpointKey": "2026-12-25_LONDON_OPEN",
+        "sentToday": false,
         "nyTimeStr": "02:00 NY",
         "thTimeStr": "14:00 น."
       },
@@ -88,8 +88,8 @@
           5
         ],
         "focusTh": "เช็กว่า London กวาด Asian H/L ไปแล้วหรือยัง + เตรียมรับข่าวแดง 8:30 NY & COMEX/NQ Open",
-        "checkpointKey": "2026-12-24_NY_PRE_OPEN",
-        "sentToday": true,
+        "checkpointKey": "2026-12-25_NY_PRE_OPEN",
+        "sentToday": false,
         "nyTimeStr": "07:00 NY",
         "thTimeStr": "19:00 น."
       },
@@ -107,8 +107,8 @@
           5
         ],
         "focusTh": "สรุปผลหลังข่าว 8:30 NY + ปฏิกิริยา Yield/DXY + เช็ก SMT ก่อน Equities Open 9:30 & Silver Bullet (10:00–11:00 NY)",
-        "checkpointKey": "2026-12-24_NY_POST_NEWS",
-        "sentToday": true,
+        "checkpointKey": "2026-12-25_NY_POST_NEWS",
+        "sentToday": false,
         "nyTimeStr": "09:15 NY",
         "thTimeStr": "21:15 น."
       },
@@ -126,8 +126,8 @@
           5
         ],
         "focusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของวัน",
-        "checkpointKey": "2026-12-24_LONDON_CLOSE",
-        "sentToday": true,
+        "checkpointKey": "2026-12-25_LONDON_CLOSE",
+        "sentToday": false,
         "nyTimeStr": "11:30 NY",
         "thTimeStr": "23:30 น."
       },
@@ -145,8 +145,8 @@
           5
         ],
         "focusTh": "ปิดแท่ง Daily, อัปเดต PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ทั้ง XAUUSD & NASDAQ",
-        "checkpointKey": "2026-12-24_NY_CLOSE",
-        "sentToday": true,
+        "checkpointKey": "2026-12-25_NY_CLOSE",
+        "sentToday": false,
         "nyTimeStr": "17:05 NY",
         "thTimeStr": "05:05 น."
       }
@@ -316,14 +316,14 @@
       "aboveEma50": true
     },
     "usdjpy": {
-      "price": 161.954,
+      "price": 161.919,
       "prevClose": 161.609,
-      "change1d": 0.345,
-      "change1dPct": 0.21,
-      "change5dPct": -0.12,
-      "change20dPct": 1.72,
-      "ema20": 161.0613,
-      "ema50": 159.9966,
+      "change1d": 0.31,
+      "change1dPct": 0.19,
+      "change5dPct": -0.14,
+      "change20dPct": 1.7,
+      "ema20": 161.058,
+      "ema50": 159.9952,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-24T22:47:18.522Z",
+    "fetchedAt": "2026-12-24T23:42:35.336Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": -55.79,
+        "hoursFromNow": -56.71,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": -33.29,
+        "hoursFromNow": -34.21,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1296,7 +1296,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": -33.29,
+        "hoursFromNow": -34.21,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1325,7 +1325,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": -33.29,
+        "hoursFromNow": -34.21,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1354,7 +1354,7 @@
         "timeTH": "2026-12-24 10:44",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -19.06,
+        "hoursFromNow": -19.98,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2381,7 +2381,7 @@
       {
         "pillar": "intermarket",
         "name": "Miners (GDX/GLD) & FX",
-        "valueText": "GDX-GLD 5D: +2.59% | USDJPY: 161.954",
+        "valueText": "GDX-GLD 5D: +2.59% | USDJPY: 161.919",
         "score": 0.6,
         "maxScore": 4,
         "signal": "NEUTRAL",
@@ -3605,5 +3605,5 @@
       }
     }
   },
-  "notifiedDiscord": true
+  "notifiedDiscord": false
 }
