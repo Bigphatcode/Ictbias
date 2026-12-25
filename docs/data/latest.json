@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-25T04:58:53.104Z",
+  "generatedAt": "2026-12-25T05:56:44.156Z",
   "updateType": "LIVE_REFRESH",
   "checkpointKey": "2026-12-25_ASIAN_OPEN",
   "checkpoint": {
@@ -19,20 +19,20 @@
     "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน"
   },
   "activeKillzone": {
-    "id": "ASIAN_KZ",
-    "name": "Asian Range Killzone (20:00–00:00 NY)",
-    "nameTh": "Asian Range Killzone",
-    "isKillzone": true
+    "id": "DEAD_ZONE",
+    "name": "Inter-Session / Dead Zone",
+    "nameTh": "ช่วงรอยต่อระหว่าง Session",
+    "isKillzone": false
   },
   "schedule": {
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-24 23:58",
-    "nowLondon": "2026-12-25 04:58",
-    "nowTH": "2026-12-25 11:58",
+    "nowNY": "2026-12-25 00:56",
+    "nowLondon": "2026-12-25 05:56",
+    "nowTH": "2026-12-25 12:56",
     "dateKeyTH": "2026-12-25",
-    "dateKeyNY": "2026-12-24",
+    "dateKeyNY": "2026-12-25",
     "tradingDayKey": "2026-12-25",
     "marketOpen": true,
     "checkpoints": [
@@ -183,8 +183,8 @@
       "change1dPct": 3.12,
       "change5dPct": -1.31,
       "change20dPct": 6.74,
-      "ema20": 43.434,
-      "ema50": 47.5564,
+      "ema20": 43.4027,
+      "ema50": 47.5435,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -219,7 +219,7 @@
       "change1dPct": 0.5,
       "change5dPct": 2.18,
       "change20dPct": 7.51,
-      "ema20": 27189.9347,
+      "ema20": 27189.9345,
       "ema50": 27738.7288,
       "aboveEma20": true,
       "aboveEma50": true
@@ -249,8 +249,8 @@
       "change1dPct": -0.29,
       "change5dPct": 0.01,
       "change20dPct": 2.31,
-      "ema20": 105.413,
-      "ema50": 104.0668,
+      "ema20": 105.4127,
+      "ema50": 104.0666,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -265,7 +265,7 @@
       "ema50": 5.0081,
       "aboveEma20": true,
       "aboveEma50": true,
-      "intradayChangeBps": 0
+      "intradayChangeBps": -0.4
     },
     "us30y": {
       "price": 5.432,
@@ -316,28 +316,28 @@
       "aboveEma50": true
     },
     "usdjpy": {
-      "price": 161.885,
+      "price": 161.938,
       "prevClose": 161.809,
-      "change1d": 0.076,
-      "change1dPct": 0.05,
-      "change5dPct": 0.24,
-      "change20dPct": 1.63,
-      "ema20": 161.128,
-      "ema50": 160.1042,
+      "change1d": 0.129,
+      "change1dPct": 0.08,
+      "change5dPct": 0.27,
+      "change20dPct": 1.67,
+      "ema20": 161.133,
+      "ema50": 160.1062,
       "aboveEma20": true,
       "aboveEma50": true
     },
     "usdcny": {
-      "price": 6.6828,
+      "price": 6.6855,
       "prevClose": 6.7052,
-      "change1d": -0.0224,
-      "change1dPct": -0.33,
-      "change5dPct": -0.33,
-      "change20dPct": 0.28,
-      "ema20": 6.6877,
-      "ema50": 6.6836,
+      "change1d": -0.0197,
+      "change1dPct": -0.29,
+      "change5dPct": -0.29,
+      "change20dPct": 0.32,
+      "ema20": 6.688,
+      "ema50": 6.6837,
       "aboveEma20": false,
-      "aboveEma50": false
+      "aboveEma50": true
     },
     "wti": {
       "price": 80.93,
@@ -358,8 +358,8 @@
       "change1dPct": 1.89,
       "change5dPct": 1.88,
       "change20dPct": 3.39,
-      "ema20": 5.4897,
-      "ema50": 5.8022,
+      "ema20": 5.4842,
+      "ema50": 5.7999,
       "aboveEma20": true,
       "aboveEma50": false
     },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-25T04:58:53.104Z",
+    "fetchedAt": "2026-12-25T05:56:44.156Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": -61.98,
+        "hoursFromNow": -62.95,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": -39.48,
+        "hoursFromNow": -40.45,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1296,7 +1296,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": -39.48,
+        "hoursFromNow": -40.45,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1325,7 +1325,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": -39.48,
+        "hoursFromNow": -40.45,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1354,7 +1354,7 @@
         "timeTH": "2026-12-24 10:44",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -25.25,
+        "hoursFromNow": -26.21,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2250,9 +2250,9 @@
     }
   },
   "bias": {
-    "totalScore": 1.4,
-    "htfScore": -27.2,
-    "sessionScore": 7.7,
+    "totalScore": 1.6,
+    "htfScore": -26.9,
+    "sessionScore": 8,
     "alignedHtfSession": false,
     "bias": "NEUTRAL",
     "biasTh": "NEUTRAL (ออกข้าง / รอการกวาดสภาพคล่อง)",
@@ -2262,7 +2262,7 @@
     "seekAndDestroyActive": false,
     "dashForCashWarning": false,
     "pillarTotals": {
-      "macro": -7.4,
+      "macro": -7.2,
       "ict": -4,
       "intermarket": 8.5,
       "positioning": 4.4,
@@ -2300,8 +2300,8 @@
       {
         "pillar": "macro",
         "name": "US 10Y Treasury Yield",
-        "valueText": "5.028% (Intraday: 0 bps)",
-        "score": -0.9,
+        "valueText": "5.028% (Intraday: -0.4 bps)",
+        "score": -0.7,
         "maxScore": 8,
         "signal": "NEUTRAL",
         "reasonTh": "บอนด์ยีลด์แกว่งในกรอบ"
@@ -2381,7 +2381,7 @@
       {
         "pillar": "intermarket",
         "name": "Miners (GDX/GLD) & FX",
-        "valueText": "GDX-GLD 5D: +2.59% | USDJPY: 161.885",
+        "valueText": "GDX-GLD 5D: +2.59% | USDJPY: 161.938",
         "score": 1,
         "maxScore": 4,
         "signal": "BULLISH",
@@ -2435,9 +2435,9 @@
     ]
   },
   "nqBias": {
-    "totalScore": 1.3,
-    "htfScore": 5.2,
-    "sessionScore": 4.8,
+    "totalScore": 1.5,
+    "htfScore": 5.5,
+    "sessionScore": 5.1,
     "alignedHtfSession": false,
     "bias": "NEUTRAL",
     "biasTh": "NEUTRAL (ออกข้าง / รอการกวาดสภาพคล่อง)",
@@ -2446,7 +2446,7 @@
     "discordColor": 16096779,
     "seekAndDestroyActive": false,
     "pillarTotals": {
-      "ratesMacro": -13.2,
+      "ratesMacro": -13,
       "ict": 7,
       "triadSmt": 0,
       "flowBreadth": 1.3,
@@ -2484,8 +2484,8 @@
       {
         "pillar": "ratesMacro",
         "name": "US 10Y Nominal Yield",
-        "valueText": "5.028% (Intraday: 0 bps)",
-        "score": -1.1,
+        "valueText": "5.028% (Intraday: -0.4 bps)",
+        "score": -0.9,
         "maxScore": 10,
         "signal": "NEUTRAL",
         "reasonTh": "ยีลด์ทรงตัว"
@@ -2599,7 +2599,7 @@
       },
       {
         "factor": "US 10Y Bond Yield",
-        "value": "5.028% (0 bps)",
+        "value": "5.028% (-0.4 bps)",
         "xauImpact": "NEUTRAL",
         "xauTextTh": "กลาง: แกว่งในกรอบ",
         "nqImpact": "NEUTRAL",
@@ -2655,11 +2655,11 @@
   },
   "narrative": {
     "source": "Dual-Asset ICT Quant Engine",
-    "headlineTh": "โหมดสมดุล / เลือกเทรดตาม Liquidity ของแต่ละตัว — XAUUSD (+1.4) vs NASDAQ (+1.3)",
+    "headlineTh": "โหมดสมดุล / เลือกเทรดตาม Liquidity ของแต่ละตัว — XAUUSD (+1.6) vs NASDAQ (+1.5)",
     "regimeSummaryTh": "ตัวเลข Macro ผสมผสานระหว่างปัจจัยดอกเบี้ยและความเสี่ยง แนะนำโฟกัสสินทรัพย์ที่มีโครงสร้าง ICT + SMT ชัดกว่า",
     "sessionFocusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
-    "executionPlanTh": "โหมด NEUTRAL (+1.4): หลีกเลี่ยงกลางกรอบ รอ XAUUSD กวาด Asian/London High-Low หรือ PDH (3631.9) / PDL (3571.3) พร้อมเช็ก SMT ค่อยเข้าเทรด",
-    "nqExecutionPlanTh": "โหมด NEUTRAL (+1.3): หลีกเลี่ยงกลางกรอบ รอ NASDAQ (NQ) กวาด Asian/London High-Low หรือ PDH (28205) / PDL (27585) พร้อมเช็ก SMT ค่อยเข้าเทรด",
+    "executionPlanTh": "โหมด NEUTRAL (+1.6): หลีกเลี่ยงกลางกรอบ รอ XAUUSD กวาด Asian/London High-Low หรือ PDH (3631.9) / PDL (3571.3) พร้อมเช็ก SMT ค่อยเข้าเทรด",
+    "nqExecutionPlanTh": "โหมด NEUTRAL (+1.5): หลีกเลี่ยงกลางกรอบ รอ NASDAQ (NQ) กวาด Asian/London High-Low หรือ PDH (28205) / PDL (27585) พร้อมเช็ก SMT ค่อยเข้าเทรด",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
     "invalidationTh": "XAU Invalidation: 3611.1 (Asian Low) | NQ Invalidation: 28194.13 (4H Bullish FVG (CE))"
   },
