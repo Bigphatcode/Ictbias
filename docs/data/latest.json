@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-25T08:30:38.194Z",
+  "generatedAt": "2026-12-25T09:23:15.892Z",
   "updateType": "LIVE_REFRESH",
   "checkpointKey": "2026-12-25_LONDON_OPEN",
   "checkpoint": {
@@ -28,9 +28,9 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-25 03:30",
-    "nowLondon": "2026-12-25 08:30",
-    "nowTH": "2026-12-25 15:30",
+    "nowNY": "2026-12-25 04:23",
+    "nowLondon": "2026-12-25 09:23",
+    "nowTH": "2026-12-25 16:23",
     "dateKeyTH": "2026-12-25",
     "dateKeyNY": "2026-12-25",
     "tradingDayKey": "2026-12-25",
@@ -328,14 +328,14 @@
       "aboveEma50": true
     },
     "usdcny": {
-      "price": 6.6832,
+      "price": 6.681,
       "prevClose": 6.7052,
-      "change1d": -0.022,
-      "change1dPct": -0.33,
-      "change5dPct": -0.33,
-      "change20dPct": 0.29,
-      "ema20": 6.6878,
-      "ema50": 6.6836,
+      "change1d": -0.0242,
+      "change1dPct": -0.36,
+      "change5dPct": -0.36,
+      "change20dPct": 0.26,
+      "ema20": 6.6875,
+      "ema50": 6.6835,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-25T08:30:38.194Z",
+    "fetchedAt": "2026-12-25T09:23:15.892Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": -65.51,
+        "hoursFromNow": -66.39,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": -43.01,
+        "hoursFromNow": -43.89,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1296,7 +1296,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": -43.01,
+        "hoursFromNow": -43.89,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1325,7 +1325,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": -43.01,
+        "hoursFromNow": -43.89,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1354,7 +1354,7 @@
         "timeTH": "2026-12-24 10:44",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -28.78,
+        "hoursFromNow": -29.65,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
