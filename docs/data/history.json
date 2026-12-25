@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T13:32:57.443Z",
+  "updatedAt": "2026-12-25T14:25:44.404Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -55,10 +55,11 @@
     "2026-12-24_NY_CLOSE",
     "2026-12-25_ASIAN_OPEN",
     "2026-12-25_LONDON_OPEN",
-    "2026-12-25_NY_PRE_OPEN"
+    "2026-12-25_NY_PRE_OPEN",
+    "2026-12-25_NY_POST_NEWS"
   ],
   "accuracyStats": {
-    "totalLogged": 57,
+    "totalLogged": 58,
     "gradedCount": 44,
     "wins": 31,
     "losses": 13,
@@ -100,6 +101,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-25_NY_POST_NEWS",
+      "generatedAt": "2026-12-25T14:25:44.404Z",
+      "timeTH": "2026-12-25 21:25",
+      "timeNY": "2026-12-25 09:25",
+      "checkpointId": "NY_POST_NEWS",
+      "checkpointLabel": "Post-US Data & Silver Bullet Window",
+      "spotPrice": 3636.4,
+      "totalScore": 1.3,
+      "htfScore": -27.2,
+      "sessionScore": 7.5,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "nqPrice": 28272.5,
+      "nqScore": 1.3,
+      "nqBias": "NEUTRAL",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "4H Bearish FVG (CE)",
+        "price": 3643.35
+      },
+      "invalidation": {
+        "label": "Asian Low",
+        "price": 3611.1
+      },
+      "dxy": 106.064,
+      "us10y": 5.028,
+      "realYield10y": 2.86,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "BULLISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-25_NY_PRE_OPEN",
       "generatedAt": "2026-12-25T12:15:56.012Z",
