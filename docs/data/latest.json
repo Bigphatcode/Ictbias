@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-25T12:15:56.012Z",
-  "updateType": "SESSION_CHECKPOINT",
+  "generatedAt": "2026-12-25T13:32:57.443Z",
+  "updateType": "LIVE_REFRESH",
   "checkpointKey": "2026-12-25_NY_PRE_OPEN",
   "checkpoint": {
     "id": "NY_PRE_OPEN",
@@ -28,9 +28,9 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-25 07:15",
-    "nowLondon": "2026-12-25 12:15",
-    "nowTH": "2026-12-25 19:15",
+    "nowNY": "2026-12-25 08:32",
+    "nowLondon": "2026-12-25 13:32",
+    "nowTH": "2026-12-25 20:32",
     "dateKeyTH": "2026-12-25",
     "dateKeyNY": "2026-12-25",
     "tradingDayKey": "2026-12-25",
@@ -328,9 +328,9 @@
       "aboveEma50": true
     },
     "usdcny": {
-      "price": 6.6702,
+      "price": 6.6703,
       "prevClose": 6.7052,
-      "change1d": -0.035,
+      "change1d": -0.0349,
       "change1dPct": -0.52,
       "change5dPct": -0.52,
       "change20dPct": 0.09,
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-25T12:15:56.012Z",
+    "fetchedAt": "2026-12-25T13:32:57.443Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": -69.27,
+        "hoursFromNow": -70.55,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": -46.77,
+        "hoursFromNow": -48.05,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1296,7 +1296,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": -46.77,
+        "hoursFromNow": -48.05,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1325,7 +1325,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": -46.77,
+        "hoursFromNow": -48.05,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1354,7 +1354,7 @@
         "timeTH": "2026-12-24 10:44",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -32.53,
+        "hoursFromNow": -33.82,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -3605,5 +3605,5 @@
       }
     }
   },
-  "notifiedDiscord": true
+  "notifiedDiscord": false
 }
