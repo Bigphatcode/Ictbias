@@ -1,14 +1,14 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-25T21:14:36.815Z",
-  "updateType": "LIVE_REFRESH",
-  "checkpointKey": "2026-12-25_LONDON_CLOSE",
+  "generatedAt": "2026-12-25T22:14:51.510Z",
+  "updateType": "SESSION_CHECKPOINT",
+  "checkpointKey": "2026-12-25_NY_CLOSE",
   "checkpoint": {
-    "id": "LONDON_CLOSE",
-    "label": "London Close Killzone",
-    "labelTh": "ช่วง London Close Killzone (PM Fix)",
-    "nyHour": 11,
-    "nyMinute": 30,
+    "id": "NY_CLOSE",
+    "label": "NY Close & Daily Scorecard",
+    "labelTh": "ปิดตลาด NY + สรุปความแม่นยำ Bias รายวัน",
+    "nyHour": 17,
+    "nyMinute": 5,
     "validDaysNY": [
       1,
       2,
@@ -16,7 +16,7 @@
       4,
       5
     ],
-    "focusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของวัน"
+    "focusTh": "ปิดแท่ง Daily, อัปเดต PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ทั้ง XAUUSD & NASDAQ"
   },
   "activeKillzone": {
     "id": "DEAD_ZONE",
@@ -28,9 +28,9 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-25 16:14",
-    "nowLondon": "2026-12-25 21:14",
-    "nowTH": "2026-12-26 04:14",
+    "nowNY": "2026-12-25 17:14",
+    "nowLondon": "2026-12-25 22:14",
+    "nowTH": "2026-12-26 05:14",
     "dateKeyTH": "2026-12-26",
     "dateKeyNY": "2026-12-25",
     "tradingDayKey": "2026-12-25",
@@ -146,7 +146,7 @@
         ],
         "focusTh": "ปิดแท่ง Daily, อัปเดต PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ทั้ง XAUUSD & NASDAQ",
         "checkpointKey": "2026-12-25_NY_CLOSE",
-        "sentToday": false,
+        "sentToday": true,
         "nyTimeStr": "17:05 NY",
         "thTimeStr": "05:05 น."
       }
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-25T21:14:36.815Z",
+    "fetchedAt": "2026-12-25T22:14:51.510Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": -78.24,
+        "hoursFromNow": -79.25,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": -55.74,
+        "hoursFromNow": -56.75,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1296,7 +1296,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": -55.74,
+        "hoursFromNow": -56.75,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1325,7 +1325,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": -55.74,
+        "hoursFromNow": -56.75,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1354,7 +1354,7 @@
         "timeTH": "2026-12-24 10:44",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -41.51,
+        "hoursFromNow": -42.51,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2657,7 +2657,7 @@
     "source": "Dual-Asset ICT Quant Engine",
     "headlineTh": "โหมดสมดุล / เลือกเทรดตาม Liquidity ของแต่ละตัว — XAUUSD (+1.3) vs NASDAQ (+1.3)",
     "regimeSummaryTh": "ตัวเลข Macro ผสมผสานระหว่างปัจจัยดอกเบี้ยและความเสี่ยง แนะนำโฟกัสสินทรัพย์ที่มีโครงสร้าง ICT + SMT ชัดกว่า",
-    "sessionFocusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของวัน",
+    "sessionFocusTh": "ปิดแท่ง Daily, อัปเดต PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ทั้ง XAUUSD & NASDAQ",
     "executionPlanTh": "โหมด NEUTRAL (+1.3): หลีกเลี่ยงกลางกรอบ รอ XAUUSD กวาด Asian/London High-Low หรือ PDH (3631.9) / PDL (3571.3) พร้อมเช็ก SMT ค่อยเข้าเทรด",
     "nqExecutionPlanTh": "โหมด NEUTRAL (+1.3): หลีกเลี่ยงกลางกรอบ รอ NASDAQ (NQ) กวาด Asian/London High-Low หรือ PDH (28205) / PDL (27585) พร้อมเช็ก SMT ค่อยเข้าเทรด",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -3564,7 +3564,7 @@
     }
   ],
   "accuracyStats": {
-    "totalLogged": 59,
+    "totalLogged": 60,
     "gradedCount": 47,
     "wins": 34,
     "losses": 13,
@@ -3605,5 +3605,5 @@
       }
     }
   },
-  "notifiedDiscord": false
+  "notifiedDiscord": true
 }
