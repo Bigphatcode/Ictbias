@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-25T17:18:11.011Z",
+  "generatedAt": "2026-12-25T18:12:45.935Z",
   "updateType": "LIVE_REFRESH",
   "checkpointKey": "2026-12-25_LONDON_CLOSE",
   "checkpoint": {
@@ -28,9 +28,9 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-25 12:18",
-    "nowLondon": "2026-12-25 17:18",
-    "nowTH": "2026-12-26 00:18",
+    "nowNY": "2026-12-25 13:12",
+    "nowLondon": "2026-12-25 18:12",
+    "nowTH": "2026-12-26 01:12",
     "dateKeyTH": "2026-12-26",
     "dateKeyNY": "2026-12-25",
     "tradingDayKey": "2026-12-25",
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-25T17:18:11.011Z",
+    "fetchedAt": "2026-12-25T18:12:45.935Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": -74.3,
+        "hoursFromNow": -75.21,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": -51.8,
+        "hoursFromNow": -52.71,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1296,7 +1296,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": -51.8,
+        "hoursFromNow": -52.71,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1325,7 +1325,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": -51.8,
+        "hoursFromNow": -52.71,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1354,7 +1354,7 @@
         "timeTH": "2026-12-24 10:44",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -37.57,
+        "hoursFromNow": -38.48,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -3565,14 +3565,19 @@
   ],
   "accuracyStats": {
     "totalLogged": 59,
-    "gradedCount": 45,
-    "wins": 32,
+    "gradedCount": 46,
+    "wins": 33,
     "losses": 13,
-    "winRatePct": 71.1,
-    "nqGradedCount": 44,
-    "nqWins": 30,
-    "nqWinRatePct": 68.2,
+    "winRatePct": 71.7,
+    "nqGradedCount": 45,
+    "nqWins": 31,
+    "nqWinRatePct": 68.9,
     "bySession": {
+      "NY_POST_NEWS": {
+        "wins": 6,
+        "total": 8,
+        "winRatePct": 75
+      },
       "NY_PRE_OPEN": {
         "wins": 7,
         "total": 8,
@@ -3597,11 +3602,6 @@
         "wins": 4,
         "total": 7,
         "winRatePct": 57.1
-      },
-      "NY_POST_NEWS": {
-        "wins": 5,
-        "total": 7,
-        "winRatePct": 71.4
       }
     }
   },
