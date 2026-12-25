@@ -1,36 +1,36 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-25T05:56:44.156Z",
-  "updateType": "LIVE_REFRESH",
-  "checkpointKey": "2026-12-25_ASIAN_OPEN",
+  "generatedAt": "2026-12-25T07:09:07.662Z",
+  "updateType": "SESSION_CHECKPOINT",
+  "checkpointKey": "2026-12-25_LONDON_OPEN",
   "checkpoint": {
-    "id": "ASIAN_OPEN",
-    "label": "Asian Open & Daily Prep",
-    "labelTh": "เปิด Asian + เตรียมแผนรายวัน",
-    "nyHour": 19,
+    "id": "LONDON_OPEN",
+    "label": "Asian Close → London Open Killzone",
+    "labelTh": "ปิด Asian → เปิด London Open Killzone",
+    "nyHour": 2,
     "nyMinute": 0,
     "validDaysNY": [
-      0,
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
-    "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน"
+    "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open"
   },
   "activeKillzone": {
-    "id": "DEAD_ZONE",
-    "name": "Inter-Session / Dead Zone",
-    "nameTh": "ช่วงรอยต่อระหว่าง Session",
-    "isKillzone": false
+    "id": "LONDON_KZ",
+    "name": "London Open Killzone (02:00–05:00 NY)",
+    "nameTh": "London Open Killzone",
+    "isKillzone": true
   },
   "schedule": {
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-25 00:56",
-    "nowLondon": "2026-12-25 05:56",
-    "nowTH": "2026-12-25 12:56",
+    "nowNY": "2026-12-25 02:09",
+    "nowLondon": "2026-12-25 07:09",
+    "nowTH": "2026-12-25 14:09",
     "dateKeyTH": "2026-12-25",
     "dateKeyNY": "2026-12-25",
     "tradingDayKey": "2026-12-25",
@@ -70,7 +70,7 @@
         ],
         "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
         "checkpointKey": "2026-12-25_LONDON_OPEN",
-        "sentToday": false,
+        "sentToday": true,
         "nyTimeStr": "02:00 NY",
         "thTimeStr": "14:00 น."
       },
@@ -316,28 +316,28 @@
       "aboveEma50": true
     },
     "usdjpy": {
-      "price": 161.938,
+      "price": 161.799,
       "prevClose": 161.809,
-      "change1d": 0.129,
-      "change1dPct": 0.08,
-      "change5dPct": 0.27,
-      "change20dPct": 1.67,
-      "ema20": 161.133,
-      "ema50": 160.1062,
+      "change1d": -0.01,
+      "change1dPct": -0.01,
+      "change5dPct": 0.19,
+      "change20dPct": 1.58,
+      "ema20": 161.1198,
+      "ema50": 160.1008,
       "aboveEma20": true,
       "aboveEma50": true
     },
     "usdcny": {
-      "price": 6.6855,
+      "price": 6.6834,
       "prevClose": 6.7052,
-      "change1d": -0.0197,
-      "change1dPct": -0.29,
-      "change5dPct": -0.29,
-      "change20dPct": 0.32,
-      "ema20": 6.688,
-      "ema50": 6.6837,
+      "change1d": -0.0218,
+      "change1dPct": -0.33,
+      "change5dPct": -0.33,
+      "change20dPct": 0.29,
+      "ema20": 6.6878,
+      "ema50": 6.6836,
       "aboveEma20": false,
-      "aboveEma50": true
+      "aboveEma50": false
     },
     "wti": {
       "price": 80.93,
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-25T05:56:44.156Z",
+    "fetchedAt": "2026-12-25T07:09:07.662Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-22 22:00",
         "forecast": "101.6",
         "previous": "103.3",
-        "hoursFromNow": -62.95,
+        "hoursFromNow": -64.15,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "0.2%",
         "previous": "0.3%",
-        "hoursFromNow": -40.45,
+        "hoursFromNow": -41.65,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1296,7 +1296,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "4.3%",
         "previous": "4.3%",
-        "hoursFromNow": -40.45,
+        "hoursFromNow": -41.65,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1325,7 +1325,7 @@
         "timeTH": "2026-12-23 20:30",
         "forecast": "1.9%",
         "previous": "1.9%",
-        "hoursFromNow": -40.45,
+        "hoursFromNow": -41.65,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1354,7 +1354,7 @@
         "timeTH": "2026-12-24 10:44",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -26.21,
+        "hoursFromNow": -27.42,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2381,7 +2381,7 @@
       {
         "pillar": "intermarket",
         "name": "Miners (GDX/GLD) & FX",
-        "valueText": "GDX-GLD 5D: +2.59% | USDJPY: 161.938",
+        "valueText": "GDX-GLD 5D: +2.59% | USDJPY: 161.799",
         "score": 1,
         "maxScore": 4,
         "signal": "BULLISH",
@@ -2657,7 +2657,7 @@
     "source": "Dual-Asset ICT Quant Engine",
     "headlineTh": "โหมดสมดุล / เลือกเทรดตาม Liquidity ของแต่ละตัว — XAUUSD (+1.6) vs NASDAQ (+1.5)",
     "regimeSummaryTh": "ตัวเลข Macro ผสมผสานระหว่างปัจจัยดอกเบี้ยและความเสี่ยง แนะนำโฟกัสสินทรัพย์ที่มีโครงสร้าง ICT + SMT ชัดกว่า",
-    "sessionFocusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
+    "sessionFocusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
     "executionPlanTh": "โหมด NEUTRAL (+1.6): หลีกเลี่ยงกลางกรอบ รอ XAUUSD กวาด Asian/London High-Low หรือ PDH (3631.9) / PDL (3571.3) พร้อมเช็ก SMT ค่อยเข้าเทรด",
     "nqExecutionPlanTh": "โหมด NEUTRAL (+1.5): หลีกเลี่ยงกลางกรอบ รอ NASDAQ (NQ) กวาด Asian/London High-Low หรือ PDH (28205) / PDL (27585) พร้อมเช็ก SMT ค่อยเข้าเทรด",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -3564,7 +3564,7 @@
     }
   ],
   "accuracyStats": {
-    "totalLogged": 55,
+    "totalLogged": 56,
     "gradedCount": 43,
     "wins": 30,
     "losses": 13,
@@ -3605,5 +3605,5 @@
       }
     }
   },
-  "notifiedDiscord": false
+  "notifiedDiscord": true
 }
