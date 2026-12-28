@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:57:52.430Z",
+  "updatedAt": "2026-12-28T11:52:34.133Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -60,17 +60,18 @@
     "2026-12-25_LONDON_CLOSE",
     "2026-12-25_NY_CLOSE",
     "2026-12-28_ASIAN_OPEN",
-    "2026-12-28_LONDON_OPEN"
+    "2026-12-28_LONDON_OPEN",
+    "2026-12-28_NY_PRE_OPEN"
   ],
   "accuracyStats": {
-    "totalLogged": 62,
+    "totalLogged": 63,
     "gradedCount": 49,
     "wins": 36,
     "losses": 13,
     "winRatePct": 73.5,
-    "nqGradedCount": 48,
-    "nqWins": 34,
-    "nqWinRatePct": 70.8,
+    "nqGradedCount": 49,
+    "nqWins": 35,
+    "nqWinRatePct": 71.4,
     "bySession": {
       "ASIAN_OPEN": {
         "wins": 6,
@@ -106,6 +107,47 @@
   },
   "records": [
     {
+      "key": "2026-12-28_NY_PRE_OPEN",
+      "generatedAt": "2026-12-28T11:52:34.133Z",
+      "timeTH": "2026-12-28 18:52",
+      "timeNY": "2026-12-28 06:52",
+      "checkpointId": "NY_PRE_OPEN",
+      "checkpointLabel": "London Recap → NY AM Killzone Open",
+      "spotPrice": 3598.17,
+      "totalScore": -15.4,
+      "htfScore": -31.1,
+      "sessionScore": -24.3,
+      "bias": "BEARISH",
+      "conviction": "MODERATE",
+      "nqPrice": 27989,
+      "nqScore": -13.9,
+      "nqBias": "BEARISH",
+      "regime": "HAWKISH_YIELD_SHOCK",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3588.36
+      },
+      "invalidation": {
+        "label": "London High",
+        "price": 3607.06
+      },
+      "dxy": 106.399,
+      "us10y": 5.028,
+      "realYield10y": 2.86,
+      "smtSilver": "BEARISH_SMT",
+      "smtDxy": "BULLISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
+    {
       "key": "2026-12-28_LONDON_OPEN",
       "generatedAt": "2026-12-28T07:30:28.592Z",
       "timeTH": "2026-12-28 14:30",
@@ -138,13 +180,13 @@
       "smtDxy": "BULLISH_SMT",
       "smtNqEs": "ALIGNED",
       "notifiedDiscord": true,
-      "outcome": "PENDING",
-      "exitSpotPrice": null,
-      "deltaPts": null,
-      "nqOutcome": "PENDING",
-      "exitNqPrice": null,
-      "nqDeltaPts": null,
-      "gradedAt": null
+      "outcome": "FLAT",
+      "exitSpotPrice": 3598.17,
+      "deltaPts": -1.38,
+      "nqOutcome": "WIN",
+      "exitNqPrice": 27989,
+      "nqDeltaPts": 56.5,
+      "gradedAt": "2026-12-28T11:52:34.133Z"
     },
     {
       "key": "2026-12-28_ASIAN_OPEN",
