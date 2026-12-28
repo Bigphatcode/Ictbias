@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T13:01:47.029Z",
+  "updatedAt": "2026-12-28T14:12:33.695Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -61,10 +61,11 @@
     "2026-12-25_NY_CLOSE",
     "2026-12-28_ASIAN_OPEN",
     "2026-12-28_LONDON_OPEN",
-    "2026-12-28_NY_PRE_OPEN"
+    "2026-12-28_NY_PRE_OPEN",
+    "2026-12-28_NY_POST_NEWS"
   ],
   "accuracyStats": {
-    "totalLogged": 63,
+    "totalLogged": 64,
     "gradedCount": 49,
     "wins": 36,
     "losses": 13,
@@ -106,6 +107,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-28_NY_POST_NEWS",
+      "generatedAt": "2026-12-28T14:12:33.695Z",
+      "timeTH": "2026-12-28 21:12",
+      "timeNY": "2026-12-28 09:12",
+      "checkpointId": "NY_POST_NEWS",
+      "checkpointLabel": "Post-US Data & Silver Bullet Window",
+      "spotPrice": 3599.06,
+      "totalScore": -6,
+      "htfScore": -30.5,
+      "sessionScore": -8.7,
+      "bias": "NEUTRAL",
+      "conviction": "LOW",
+      "nqPrice": 28085.75,
+      "nqScore": -17.2,
+      "nqBias": "BEARISH",
+      "regime": "MIXED_ROTATION",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3593.36
+      },
+      "invalidation": {
+        "label": "London High",
+        "price": 3612.06
+      },
+      "dxy": 106.421,
+      "us10y": 5.021,
+      "realYield10y": 2.86,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "BULLISH_SMT",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-28_NY_PRE_OPEN",
       "generatedAt": "2026-12-28T11:52:34.133Z",
