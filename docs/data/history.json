@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:24:41.335Z",
+  "updatedAt": "2026-12-28T16:28:42.159Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -62,10 +62,11 @@
     "2026-12-28_ASIAN_OPEN",
     "2026-12-28_LONDON_OPEN",
     "2026-12-28_NY_PRE_OPEN",
-    "2026-12-28_NY_POST_NEWS"
+    "2026-12-28_NY_POST_NEWS",
+    "2026-12-28_LONDON_CLOSE"
   ],
   "accuracyStats": {
-    "totalLogged": 64,
+    "totalLogged": 65,
     "gradedCount": 50,
     "wins": 37,
     "losses": 13,
@@ -107,6 +108,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-28_LONDON_CLOSE",
+      "generatedAt": "2026-12-28T16:28:42.159Z",
+      "timeTH": "2026-12-28 23:28",
+      "timeNY": "2026-12-28 11:28",
+      "checkpointId": "LONDON_CLOSE",
+      "checkpointLabel": "London Close Killzone",
+      "spotPrice": 3588.22,
+      "totalScore": -17.7,
+      "htfScore": -37.4,
+      "sessionScore": -19,
+      "bias": "BEARISH",
+      "conviction": "MODERATE",
+      "nqPrice": 28017.5,
+      "nqScore": -24.5,
+      "nqBias": "BEARISH",
+      "regime": "HAWKISH_YIELD_SHOCK",
+      "seekAndDestroy": false,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3582.91
+      },
+      "invalidation": {
+        "label": "London High",
+        "price": 3601.61
+      },
+      "dxy": 106.396,
+      "us10y": 5.024,
+      "realYield10y": 2.86,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "ALIGNED",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-28_NY_POST_NEWS",
       "generatedAt": "2026-12-28T14:12:33.695Z",
