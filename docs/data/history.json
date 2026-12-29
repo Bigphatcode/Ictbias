@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T21:45:10.539Z",
+  "updatedAt": "2026-12-29T22:40:53.217Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -69,10 +69,11 @@
     "2026-12-29_LONDON_OPEN",
     "2026-12-29_NY_PRE_OPEN",
     "2026-12-29_NY_POST_NEWS",
-    "2026-12-29_LONDON_CLOSE"
+    "2026-12-29_LONDON_CLOSE",
+    "2026-12-29_NY_CLOSE"
   ],
   "accuracyStats": {
-    "totalLogged": 71,
+    "totalLogged": 72,
     "gradedCount": 56,
     "wins": 42,
     "losses": 14,
@@ -114,6 +115,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-29_NY_CLOSE",
+      "generatedAt": "2026-12-29T22:40:53.217Z",
+      "timeTH": "2026-12-30 05:40",
+      "timeNY": "2026-12-29 17:40",
+      "checkpointId": "NY_CLOSE",
+      "checkpointLabel": "NY Close & Daily Scorecard",
+      "spotPrice": 3543.07,
+      "totalScore": -17.6,
+      "htfScore": -31.4,
+      "sessionScore": -29.5,
+      "bias": "BEARISH",
+      "conviction": "LOW — SEEK & DESTROY",
+      "nqPrice": 28009.5,
+      "nqScore": 10.1,
+      "nqBias": "BULLISH",
+      "regime": "RISK_ON_GOLDILOCKS",
+      "seekAndDestroy": true,
+      "primaryDOL": {
+        "label": "IPDA 20D Low",
+        "price": 3537.07
+      },
+      "invalidation": {
+        "label": "4H Bearish FVG (CE)",
+        "price": 3552.07
+      },
+      "dxy": 106.774,
+      "us10y": 5.064,
+      "realYield10y": 2.87,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "ALIGNED",
+      "smtNqEs": "BULLISH_SMT",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-29_LONDON_CLOSE",
       "generatedAt": "2026-12-29T16:54:31.336Z",
