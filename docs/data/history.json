@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:54:00.915Z",
+  "updatedAt": "2026-12-30T20:48:22.516Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -153,13 +153,13 @@
       "smtDxy": "ALIGNED",
       "smtNqEs": "ALIGNED",
       "notifiedDiscord": true,
-      "outcome": "PENDING",
-      "exitSpotPrice": null,
-      "deltaPts": null,
-      "nqOutcome": "PENDING",
-      "exitNqPrice": null,
-      "nqDeltaPts": null,
-      "gradedAt": null
+      "outcome": "FLAT",
+      "exitSpotPrice": 3524.82,
+      "deltaPts": -0.35,
+      "nqOutcome": "SKIP_NEUTRAL",
+      "exitNqPrice": 27698.25,
+      "nqDeltaPts": -233.5,
+      "gradedAt": "2026-12-30T20:48:22.516Z"
     },
     {
       "key": "2026-12-30_NY_POST_NEWS",
