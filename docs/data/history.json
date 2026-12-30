@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:21:21.801Z",
+  "updatedAt": "2026-12-30T12:18:18.717Z",
   "sentCheckpointKeys": [
     "2026-12-14_NY_PRE_OPEN",
     "2026-12-14_NY_POST_NEWS",
@@ -72,10 +72,11 @@
     "2026-12-29_LONDON_CLOSE",
     "2026-12-29_NY_CLOSE",
     "2026-12-30_ASIAN_OPEN",
-    "2026-12-30_LONDON_OPEN"
+    "2026-12-30_LONDON_OPEN",
+    "2026-12-30_NY_PRE_OPEN"
   ],
   "accuracyStats": {
-    "totalLogged": 74,
+    "totalLogged": 75,
     "gradedCount": 59,
     "wins": 43,
     "losses": 16,
@@ -117,6 +118,47 @@
     }
   },
   "records": [
+    {
+      "key": "2026-12-30_NY_PRE_OPEN",
+      "generatedAt": "2026-12-30T12:18:18.717Z",
+      "timeTH": "2026-12-30 19:18",
+      "timeNY": "2026-12-30 07:18",
+      "checkpointId": "NY_PRE_OPEN",
+      "checkpointLabel": "London Recap → NY AM Killzone Open",
+      "spotPrice": 3534.96,
+      "totalScore": -21.9,
+      "htfScore": -31,
+      "sessionScore": -33.9,
+      "bias": "BEARISH",
+      "conviction": "LOW — SEEK & DESTROY",
+      "nqPrice": 28157.25,
+      "nqScore": 14,
+      "nqBias": "BULLISH",
+      "regime": "RISK_ON_GOLDILOCKS",
+      "seekAndDestroy": true,
+      "primaryDOL": {
+        "label": "London Low",
+        "price": 3529.45
+      },
+      "invalidation": {
+        "label": "4H Bearish FVG (CE)",
+        "price": 3539.4
+      },
+      "dxy": 106.913,
+      "us10y": 5.064,
+      "realYield10y": 2.87,
+      "smtSilver": "ALIGNED",
+      "smtDxy": "ALIGNED",
+      "smtNqEs": "ALIGNED",
+      "notifiedDiscord": true,
+      "outcome": "PENDING",
+      "exitSpotPrice": null,
+      "deltaPts": null,
+      "nqOutcome": "PENDING",
+      "exitNqPrice": null,
+      "nqDeltaPts": null,
+      "gradedAt": null
+    },
     {
       "key": "2026-12-30_LONDON_OPEN",
       "generatedAt": "2026-12-30T07:09:26.458Z",
