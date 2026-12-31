@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-31T22:43:07.536Z",
-  "updateType": "SESSION_CHECKPOINT",
-  "checkpointKey": "2026-12-31_NY_CLOSE",
+  "generatedAt": "2026-12-31T23:40:14.872Z",
+  "updateType": "LIVE_REFRESH",
+  "checkpointKey": "2027-01-01_NY_CLOSE",
   "checkpoint": {
     "id": "NY_CLOSE",
     "label": "NY Close & Daily Scorecard",
@@ -28,12 +28,12 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-31 17:43",
-    "nowLondon": "2026-12-31 22:43",
-    "nowTH": "2027-01-01 05:43",
+    "nowNY": "2026-12-31 18:40",
+    "nowLondon": "2026-12-31 23:40",
+    "nowTH": "2027-01-01 06:40",
     "dateKeyTH": "2027-01-01",
     "dateKeyNY": "2026-12-31",
-    "tradingDayKey": "2026-12-31",
+    "tradingDayKey": "2027-01-01",
     "marketOpen": true,
     "checkpoints": [
       {
@@ -50,8 +50,8 @@
           4
         ],
         "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
-        "checkpointKey": "2026-12-31_ASIAN_OPEN",
-        "sentToday": true,
+        "checkpointKey": "2027-01-01_ASIAN_OPEN",
+        "sentToday": false,
         "nyTimeStr": "19:00 NY",
         "thTimeStr": "07:00 น."
       },
@@ -69,8 +69,8 @@
           5
         ],
         "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
-        "checkpointKey": "2026-12-31_LONDON_OPEN",
-        "sentToday": true,
+        "checkpointKey": "2027-01-01_LONDON_OPEN",
+        "sentToday": false,
         "nyTimeStr": "02:00 NY",
         "thTimeStr": "14:00 น."
       },
@@ -88,8 +88,8 @@
           5
         ],
         "focusTh": "เช็กว่า London กวาด Asian H/L ไปแล้วหรือยัง + เตรียมรับข่าวแดง 8:30 NY & COMEX/NQ Open",
-        "checkpointKey": "2026-12-31_NY_PRE_OPEN",
-        "sentToday": true,
+        "checkpointKey": "2027-01-01_NY_PRE_OPEN",
+        "sentToday": false,
         "nyTimeStr": "07:00 NY",
         "thTimeStr": "19:00 น."
       },
@@ -107,8 +107,8 @@
           5
         ],
         "focusTh": "สรุปผลหลังข่าว 8:30 NY + ปฏิกิริยา Yield/DXY + เช็ก SMT ก่อน Equities Open 9:30 & Silver Bullet (10:00–11:00 NY)",
-        "checkpointKey": "2026-12-31_NY_POST_NEWS",
-        "sentToday": true,
+        "checkpointKey": "2027-01-01_NY_POST_NEWS",
+        "sentToday": false,
         "nyTimeStr": "09:15 NY",
         "thTimeStr": "21:15 น."
       },
@@ -126,8 +126,8 @@
           5
         ],
         "focusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของวัน",
-        "checkpointKey": "2026-12-31_LONDON_CLOSE",
-        "sentToday": true,
+        "checkpointKey": "2027-01-01_LONDON_CLOSE",
+        "sentToday": false,
         "nyTimeStr": "11:30 NY",
         "thTimeStr": "23:30 น."
       },
@@ -145,8 +145,8 @@
           5
         ],
         "focusTh": "ปิดแท่ง Daily, อัปเดต PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ทั้ง XAUUSD & NASDAQ",
-        "checkpointKey": "2026-12-31_NY_CLOSE",
-        "sentToday": true,
+        "checkpointKey": "2027-01-01_NY_CLOSE",
+        "sentToday": false,
         "nyTimeStr": "17:05 NY",
         "thTimeStr": "05:05 น."
       }
@@ -243,14 +243,14 @@
       }
     },
     "dxy": {
-      "price": 107.449,
+      "price": 107.447,
       "prevClose": 107,
-      "change1d": 0.449,
+      "change1d": 0.447,
       "change1dPct": 0.42,
       "change5dPct": 1.01,
       "change20dPct": 2.49,
-      "ema20": 105.922,
-      "ema50": 104.489,
+      "ema20": 105.9218,
+      "ema50": 104.4889,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -328,14 +328,14 @@
       "aboveEma50": true
     },
     "usdcny": {
-      "price": 6.6543,
+      "price": 6.6654,
       "prevClose": 6.7052,
-      "change1d": -0.0509,
-      "change1dPct": -0.76,
-      "change5dPct": -0.76,
-      "change20dPct": -0.14,
-      "ema20": 6.689,
-      "ema50": 6.6842,
+      "change1d": -0.0398,
+      "change1dPct": -0.59,
+      "change5dPct": -0.59,
+      "change20dPct": 0.03,
+      "ema20": 6.69,
+      "ema50": 6.6846,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2026-12-31T22:43:07.536Z",
+    "fetchedAt": "2026-12-31T23:40:14.872Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -80.22,
+        "hoursFromNow": -81.17,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -27.72,
+        "hoursFromNow": -28.67,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2067,9 +2067,9 @@
     }
   },
   "bias": {
-    "totalScore": -29.9,
+    "totalScore": -29.8,
     "htfScore": -44,
-    "sessionScore": -46.7,
+    "sessionScore": -46.6,
     "alignedHtfSession": true,
     "bias": "STRONG_BEARISH",
     "biasTh": "STRONG BEARISH (เน้นหน้า Sell โซน Premium)",
@@ -2081,7 +2081,7 @@
     "pillarTotals": {
       "macro": -14.7,
       "ict": -13.5,
-      "intermarket": -1.8,
+      "intermarket": -1.7,
       "positioning": -0.4,
       "riskRegime": 0.5
     },
@@ -2126,7 +2126,7 @@
       {
         "pillar": "macro",
         "name": "US Dollar Index (DXY)",
-        "valueText": "107.449 (1D: +0.42%, 5D: +1.01%)",
+        "valueText": "107.447 (1D: +0.42%, 5D: +1.01%)",
         "score": -5.6,
         "maxScore": 8,
         "signal": "BEARISH",
@@ -2199,7 +2199,7 @@
         "pillar": "intermarket",
         "name": "Miners (GDX/GLD) & FX",
         "valueText": "GDX-GLD 5D: -1.41% | USDJPY: 162.75",
-        "score": -1.3,
+        "score": -1.2,
         "maxScore": 4,
         "signal": "BEARISH",
         "reasonTh": "เหมืองทองอ่อนกว่าทอง / USDJPY พุ่ง"
@@ -2307,7 +2307,7 @@
       {
         "pillar": "ratesMacro",
         "name": "DXY & US2Y Policy Rate",
-        "valueText": "DXY: 107.449 (+0.42%) | US2Y: 4.83%",
+        "valueText": "DXY: 107.447 (+0.42%) | US2Y: 4.83%",
         "score": -1.8,
         "maxScore": 10,
         "signal": "BEARISH",
@@ -2422,7 +2422,7 @@
       },
       {
         "factor": "US Dollar (DXY)",
-        "value": "107.449 (1D: +0.42%)",
+        "value": "107.447 (1D: +0.42%)",
         "xauImpact": "NEGATIVE",
         "xauTextTh": "ผลเสียมาก: ดอลลาร์แข็งกด XAU",
         "nqImpact": "NEGATIVE",
@@ -2469,10 +2469,10 @@
   },
   "narrative": {
     "source": "Dual-Asset ICT Quant Engine",
-    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-29.9) vs NASDAQ (-22.9)",
+    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-29.8) vs NASDAQ (-22.9)",
     "regimeSummaryTh": "แรงกดดันจากดอกเบี้ย/Yield กดดันทั้งทองคำและหุ้น Tech เน้นหาจังหวะ Sell โซน Premium หรือรอ Sweep Liquidity ด้านบน",
     "sessionFocusTh": "ปิดแท่ง Daily, อัปเดต PDH/PDL ใหม่ และตรวจผลความแม่นยำของ Bias ทั้ง XAUUSD & NASDAQ",
-    "executionPlanTh": "เน้นหน้า SELL (-29.9): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
+    "executionPlanTh": "เน้นหน้า SELL (-29.8): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
     "nqExecutionPlanTh": "เน้นหน้า SELL (-22.9): รอเด้ง/Sweep โซน Premium ใกล้ 27913.5 หรือ 4H Bearish FVG (27484–27655.5) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (26733.5) | เสียทรงถ้าปิดเหนือ 27569.75",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
     "invalidationTh": "XAU Invalidation: 3620.46 (4H Bearish FVG (CE)) | NQ Invalidation: 27569.75 (4H Bearish FVG (CE))"
@@ -2521,5 +2521,5 @@
       }
     }
   },
-  "notifiedDiscord": true
+  "notifiedDiscord": false
 }
