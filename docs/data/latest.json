@@ -1,14 +1,14 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2027-01-01T13:38:01.802Z",
-  "updateType": "LIVE_REFRESH",
-  "checkpointKey": "2027-01-01_NY_PRE_OPEN",
+  "generatedAt": "2027-01-01T14:53:50.755Z",
+  "updateType": "SESSION_CHECKPOINT",
+  "checkpointKey": "2027-01-01_NY_POST_NEWS",
   "checkpoint": {
-    "id": "NY_PRE_OPEN",
-    "label": "London Recap → NY AM Killzone Open",
-    "labelTh": "สรุป London → เปิด NY AM (ก่อนข่าว 8:30)",
-    "nyHour": 7,
-    "nyMinute": 0,
+    "id": "NY_POST_NEWS",
+    "label": "Post-US Data & Silver Bullet Window",
+    "labelTh": "หลังข่าวแดง 8:30 → เตรียมรับ NY 9:30 & Silver Bullet",
+    "nyHour": 9,
+    "nyMinute": 15,
     "validDaysNY": [
       1,
       2,
@@ -16,7 +16,7 @@
       4,
       5
     ],
-    "focusTh": "เช็กว่า London กวาด Asian H/L ไปแล้วหรือยัง + เตรียมรับข่าวแดง 8:30 NY & COMEX/NQ Open"
+    "focusTh": "สรุปผลหลังข่าว 8:30 NY + ปฏิกิริยา Yield/DXY + เช็ก SMT ก่อน Equities Open 9:30 & Silver Bullet (10:00–11:00 NY)"
   },
   "activeKillzone": {
     "id": "NY_AM_KZ",
@@ -28,9 +28,9 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2027-01-01 08:38",
-    "nowLondon": "2027-01-01 13:38",
-    "nowTH": "2027-01-01 20:38",
+    "nowNY": "2027-01-01 09:53",
+    "nowLondon": "2027-01-01 14:53",
+    "nowTH": "2027-01-01 21:53",
     "dateKeyTH": "2027-01-01",
     "dateKeyNY": "2027-01-01",
     "tradingDayKey": "2027-01-01",
@@ -108,7 +108,7 @@
         ],
         "focusTh": "สรุปผลหลังข่าว 8:30 NY + ปฏิกิริยา Yield/DXY + เช็ก SMT ก่อน Equities Open 9:30 & Silver Bullet (10:00–11:00 NY)",
         "checkpointKey": "2027-01-01_NY_POST_NEWS",
-        "sentToday": false,
+        "sentToday": true,
         "nyTimeStr": "09:15 NY",
         "thTimeStr": "21:15 น."
       },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2027-01-01T13:38:01.802Z",
+    "fetchedAt": "2027-01-01T14:53:50.755Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -95.13,
+        "hoursFromNow": -96.4,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -42.63,
+        "hoursFromNow": -43.9,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2478,7 +2478,7 @@
     "source": "Dual-Asset ICT Quant Engine",
     "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-19.9) vs NASDAQ (-20.4)",
     "regimeSummaryTh": "แรงกดดันจากดอกเบี้ย/Yield กดดันทั้งทองคำและหุ้น Tech เน้นหาจังหวะ Sell โซน Premium หรือรอ Sweep Liquidity ด้านบน",
-    "sessionFocusTh": "เช็กว่า London กวาด Asian H/L ไปแล้วหรือยัง + เตรียมรับข่าวแดง 8:30 NY & COMEX/NQ Open",
+    "sessionFocusTh": "สรุปผลหลังข่าว 8:30 NY + ปฏิกิริยา Yield/DXY + เช็ก SMT ก่อน Equities Open 9:30 & Silver Bullet (10:00–11:00 NY)",
     "executionPlanTh": "เน้นหน้า SELL (-19.9): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
     "nqExecutionPlanTh": "เน้นหน้า SELL (-20.4): รอเด้ง/Sweep โซน Premium ใกล้ 27913.5 หรือ 4H Bearish FVG (27484–27655.5) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (26733.5) | เสียทรงถ้าปิดเหนือ 27569.75",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -2487,7 +2487,7 @@
   "sparkline15m": [],
   "nqSparkline15m": [],
   "accuracyStats": {
-    "totalLogged": 87,
+    "totalLogged": 88,
     "gradedCount": 66,
     "wins": 46,
     "losses": 20,
@@ -2528,5 +2528,5 @@
       }
     }
   },
-  "notifiedDiscord": false
+  "notifiedDiscord": true
 }
