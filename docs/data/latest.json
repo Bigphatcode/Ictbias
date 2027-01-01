@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2027-01-01T14:53:50.755Z",
-  "updateType": "SESSION_CHECKPOINT",
+  "generatedAt": "2027-01-01T15:51:55.022Z",
+  "updateType": "LIVE_REFRESH",
   "checkpointKey": "2027-01-01_NY_POST_NEWS",
   "checkpoint": {
     "id": "NY_POST_NEWS",
@@ -19,18 +19,18 @@
     "focusTh": "สรุปผลหลังข่าว 8:30 NY + ปฏิกิริยา Yield/DXY + เช็ก SMT ก่อน Equities Open 9:30 & Silver Bullet (10:00–11:00 NY)"
   },
   "activeKillzone": {
-    "id": "NY_AM_KZ",
-    "name": "New York AM Killzone (07:00–10:00 NY)",
-    "nameTh": "New York AM Killzone",
+    "id": "LONDON_CLOSE_KZ",
+    "name": "London Close / Silver Bullet (10:00–12:00 NY)",
+    "nameTh": "London Close + Silver Bullet",
     "isKillzone": true
   },
   "schedule": {
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2027-01-01 09:53",
-    "nowLondon": "2027-01-01 14:53",
-    "nowTH": "2027-01-01 21:53",
+    "nowNY": "2027-01-01 10:51",
+    "nowLondon": "2027-01-01 15:51",
+    "nowTH": "2027-01-01 22:51",
     "dateKeyTH": "2027-01-01",
     "dateKeyNY": "2027-01-01",
     "tradingDayKey": "2027-01-01",
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2027-01-01T14:53:50.755Z",
+    "fetchedAt": "2027-01-01T15:51:55.022Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -96.4,
+        "hoursFromNow": -97.37,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -43.9,
+        "hoursFromNow": -44.87,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2528,5 +2528,5 @@
       }
     }
   },
-  "notifiedDiscord": true
+  "notifiedDiscord": false
 }
