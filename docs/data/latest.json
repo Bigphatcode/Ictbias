@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2027-01-01T03:29:41.333Z",
+  "generatedAt": "2027-01-01T04:36:37.138Z",
   "updateType": "LIVE_REFRESH",
   "checkpointKey": "2027-01-01_ASIAN_OPEN",
   "checkpoint": {
@@ -28,9 +28,9 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-31 22:29",
-    "nowLondon": "2027-01-01 03:29",
-    "nowTH": "2027-01-01 10:29",
+    "nowNY": "2026-12-31 23:36",
+    "nowLondon": "2027-01-01 04:36",
+    "nowTH": "2027-01-01 11:36",
     "dateKeyTH": "2027-01-01",
     "dateKeyNY": "2026-12-31",
     "tradingDayKey": "2027-01-01",
@@ -328,14 +328,14 @@
       "aboveEma50": true
     },
     "usdcny": {
-      "price": 6.6543,
+      "price": 6.665,
       "prevClose": 6.7052,
-      "change1d": -0.0509,
-      "change1dPct": -0.76,
-      "change5dPct": -0.76,
-      "change20dPct": -0.09,
-      "ema20": 6.6901,
-      "ema50": 6.6851,
+      "change1d": -0.0402,
+      "change1dPct": -0.6,
+      "change5dPct": -0.6,
+      "change20dPct": 0.07,
+      "ema20": 6.6911,
+      "ema50": 6.6855,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2027-01-01T03:29:41.333Z",
+    "fetchedAt": "2027-01-01T04:36:37.138Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -84.99,
+        "hoursFromNow": -86.11,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -32.49,
+        "hoursFromNow": -33.61,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2067,9 +2067,9 @@
     }
   },
   "bias": {
-    "totalScore": -30.2,
+    "totalScore": -30.1,
     "htfScore": -44,
-    "sessionScore": -47.2,
+    "sessionScore": -47.1,
     "alignedHtfSession": true,
     "bias": "STRONG_BEARISH",
     "biasTh": "STRONG BEARISH (เน้นหน้า Sell โซน Premium)",
@@ -2081,7 +2081,7 @@
     "pillarTotals": {
       "macro": -14.7,
       "ict": -13.5,
-      "intermarket": -2.1,
+      "intermarket": -2,
       "positioning": -0.4,
       "riskRegime": 0.5
     },
@@ -2199,7 +2199,7 @@
         "pillar": "intermarket",
         "name": "Miners (GDX/GLD) & FX",
         "valueText": "GDX-GLD 5D: -1.41% | USDJPY: 162.864",
-        "score": -1.6,
+        "score": -1.5,
         "maxScore": 4,
         "signal": "BEARISH",
         "reasonTh": "เหมืองทองอ่อนกว่าทอง / USDJPY พุ่ง"
@@ -2469,10 +2469,10 @@
   },
   "narrative": {
     "source": "Dual-Asset ICT Quant Engine",
-    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-30.2) vs NASDAQ (-22.9)",
+    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-30.1) vs NASDAQ (-22.9)",
     "regimeSummaryTh": "แรงกดดันจากดอกเบี้ย/Yield กดดันทั้งทองคำและหุ้น Tech เน้นหาจังหวะ Sell โซน Premium หรือรอ Sweep Liquidity ด้านบน",
     "sessionFocusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
-    "executionPlanTh": "เน้นหน้า SELL (-30.2): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
+    "executionPlanTh": "เน้นหน้า SELL (-30.1): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
     "nqExecutionPlanTh": "เน้นหน้า SELL (-22.9): รอเด้ง/Sweep โซน Premium ใกล้ 27913.5 หรือ 4H Bearish FVG (27484–27655.5) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (26733.5) | เสียทรงถ้าปิดเหนือ 27569.75",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
     "invalidationTh": "XAU Invalidation: 3620.46 (4H Bearish FVG (CE)) | NQ Invalidation: 27569.75 (4H Bearish FVG (CE))"
