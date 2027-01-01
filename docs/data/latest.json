@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2027-01-01T20:43:50.540Z",
+  "generatedAt": "2027-01-01T21:39:57.184Z",
   "updateType": "LIVE_REFRESH",
   "checkpointKey": "2027-01-01_LONDON_CLOSE",
   "checkpoint": {
@@ -19,18 +19,18 @@
     "focusTh": "เช็กการปิดทำกำไรฝั่งยุโรป (London Fix/Close) มักเกิด Retracement หรือ Reversal ของวัน"
   },
   "activeKillzone": {
-    "id": "NY_PM",
-    "name": "New York PM Session (13:30–16:00 NY)",
-    "nameTh": "NY PM Session",
+    "id": "DEAD_ZONE",
+    "name": "Inter-Session / Dead Zone",
+    "nameTh": "ช่วงรอยต่อระหว่าง Session",
     "isKillzone": false
   },
   "schedule": {
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2027-01-01 15:43",
-    "nowLondon": "2027-01-01 20:43",
-    "nowTH": "2027-01-02 03:43",
+    "nowNY": "2027-01-01 16:39",
+    "nowLondon": "2027-01-01 21:39",
+    "nowTH": "2027-01-02 04:39",
     "dateKeyTH": "2027-01-02",
     "dateKeyNY": "2027-01-01",
     "tradingDayKey": "2027-01-01",
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2027-01-01T20:43:50.540Z",
+    "fetchedAt": "2027-01-01T21:39:57.184Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -102.23,
+        "hoursFromNow": -103.17,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -49.73,
+        "hoursFromNow": -50.67,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
