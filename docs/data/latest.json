@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2027-01-01T04:36:37.138Z",
+  "generatedAt": "2027-01-01T05:39:13.537Z",
   "updateType": "LIVE_REFRESH",
   "checkpointKey": "2027-01-01_ASIAN_OPEN",
   "checkpoint": {
@@ -19,20 +19,20 @@
     "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน"
   },
   "activeKillzone": {
-    "id": "ASIAN_KZ",
-    "name": "Asian Range Killzone (20:00–00:00 NY)",
-    "nameTh": "Asian Range Killzone",
-    "isKillzone": true
+    "id": "DEAD_ZONE",
+    "name": "Inter-Session / Dead Zone",
+    "nameTh": "ช่วงรอยต่อระหว่าง Session",
+    "isKillzone": false
   },
   "schedule": {
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2026-12-31 23:36",
-    "nowLondon": "2027-01-01 04:36",
-    "nowTH": "2027-01-01 11:36",
+    "nowNY": "2027-01-01 00:39",
+    "nowLondon": "2027-01-01 05:39",
+    "nowTH": "2027-01-01 12:39",
     "dateKeyTH": "2027-01-01",
-    "dateKeyNY": "2026-12-31",
+    "dateKeyNY": "2027-01-01",
     "tradingDayKey": "2027-01-01",
     "marketOpen": true,
     "checkpoints": [
@@ -171,8 +171,8 @@
       "change1dPct": 1.56,
       "change5dPct": -0.82,
       "change20dPct": -2.46,
-      "ema20": 3660.1461,
-      "ema50": 3796.355,
+      "ema20": 3660.8891,
+      "ema50": 3796.9231,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -183,8 +183,8 @@
       "change1dPct": 5.63,
       "change5dPct": 2.6,
       "change20dPct": -3.84,
-      "ema20": 42.7382,
-      "ema50": 46.3439,
+      "ema20": 42.7299,
+      "ema50": 46.3885,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -195,8 +195,8 @@
       "change1dPct": -1.25,
       "change5dPct": -2.39,
       "change20dPct": 0.2,
-      "ema20": 27462.4183,
-      "ema50": 27767.4092,
+      "ema20": 27464.5362,
+      "ema50": 27765.7183,
       "aboveEma20": true,
       "aboveEma50": false
     },
@@ -207,8 +207,8 @@
       "change1dPct": -1.16,
       "change5dPct": -1.82,
       "change20dPct": -1.47,
-      "ema20": 7323.4045,
-      "ema50": 7394.2985,
+      "ema20": 7324.3233,
+      "ema50": 7395.3279,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -219,8 +219,8 @@
       "change1dPct": -1.06,
       "change5dPct": -2.16,
       "change20dPct": -0.38,
-      "ema20": 27324.3676,
-      "ema50": 27714.372,
+      "ema20": 27324.3674,
+      "ema50": 27714.3719,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -249,8 +249,8 @@
       "change1dPct": 0.42,
       "change5dPct": 1.01,
       "change20dPct": 2.49,
-      "ema20": 105.9218,
-      "ema50": 104.4889,
+      "ema20": 105.9211,
+      "ema50": 104.4898,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -316,14 +316,14 @@
       "aboveEma50": false
     },
     "usdjpy": {
-      "price": 162.864,
+      "price": 162.55,
       "prevClose": 162.427,
-      "change1d": 0.437,
-      "change1dPct": 0.27,
-      "change5dPct": 0.65,
-      "change20dPct": 1.42,
-      "ema20": 161.6335,
-      "ema50": 160.4041,
+      "change1d": 0.123,
+      "change1dPct": 0.08,
+      "change5dPct": 0.46,
+      "change20dPct": 1.23,
+      "ema20": 161.6036,
+      "ema50": 160.3917,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -346,8 +346,8 @@
       "change1dPct": 5.61,
       "change5dPct": -0.8,
       "change20dPct": -7.3,
-      "ema20": 81.0611,
-      "ema50": 84.5559,
+      "ema20": 81.0871,
+      "ema50": 84.7543,
       "aboveEma20": false,
       "aboveEma50": false
     },
@@ -358,8 +358,8 @@
       "change1dPct": 10.92,
       "change5dPct": 11.37,
       "change20dPct": 7.82,
-      "ema20": 5.5166,
-      "ema50": 5.7562,
+      "ema20": 5.5122,
+      "ema50": 5.7485,
       "aboveEma20": true,
       "aboveEma50": true
     },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2027-01-01T04:36:37.138Z",
+    "fetchedAt": "2027-01-01T05:39:13.537Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -86.11,
+        "hoursFromNow": -87.15,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -33.61,
+        "hoursFromNow": -34.65,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1623,11 +1623,11 @@
     "spotCalibrated": true,
     "efpOffsetUsed": 13.19,
     "spotPrice": 3575.71,
-    "atr14": 326.64,
+    "atr14": 80.43,
     "htfOrderFlow": "BEARISH",
     "htfOrderFlowTh": "XAUUSD Daily Order Flow ขาลงชัด (อยู่ใต้ EMA20 < EMA50)",
-    "ema20": 3646.96,
-    "ema50": 3783.17,
+    "ema20": 3647.7,
+    "ema50": 3783.73,
     "bullDaysLast5": 2,
     "keyLevels": {
       "midnightOpen": null,
@@ -1656,52 +1656,52 @@
       "d20": {
         "days": 20,
         "high": 3868.01,
-        "low": -13.19,
-        "eq": 1927.41,
-        "positionPct": 92.5,
-        "zone": "DEEP_PREMIUM",
-        "zoneTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)",
+        "low": 3506.21,
+        "eq": 3687.11,
+        "positionPct": 19.2,
+        "zone": "DEEP_DISCOUNT",
+        "zoneTh": "Deep Discount (โซนถูกจัด — ใกล้ Sell-Side Liquidity)",
         "bullOteZone": [
-          801.86,
-          1469.43
+          3582.19,
+          3644.42
         ],
         "bearOteZone": [
-          2385.39,
-          3052.96
+          3729.8,
+          3792.03
         ]
       },
       "d40": {
         "days": 40,
         "high": 4144.51,
-        "low": -13.19,
-        "eq": 2065.66,
-        "positionPct": 86.3,
-        "zone": "DEEP_PREMIUM",
-        "zoneTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)",
+        "low": 3412.01,
+        "eq": 3778.26,
+        "positionPct": 22.3,
+        "zone": "DISCOUNT",
+        "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
         "bullOteZone": [
-          859.93,
-          1575.05
+          3565.84,
+          3691.83
         ],
         "bearOteZone": [
-          2556.27,
-          3271.39
+          3864.7,
+          3990.69
         ]
       },
       "d60": {
         "days": 60,
         "high": 4229.11,
-        "low": -13.19,
-        "eq": 2107.96,
-        "positionPct": 84.6,
-        "zone": "DEEP_PREMIUM",
-        "zoneTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)",
+        "low": 3412.01,
+        "eq": 3820.56,
+        "positionPct": 20,
+        "zone": "DEEP_DISCOUNT",
+        "zoneTh": "Deep Discount (โซนถูกจัด — ใกล้ Sell-Side Liquidity)",
         "bullOteZone": [
-          877.69,
-          1607.37
+          3583.6,
+          3724.14
         ],
         "bearOteZone": [
-          2608.55,
-          3338.23
+          3916.98,
+          4057.52
         ]
       }
     },
@@ -1712,32 +1712,32 @@
           {
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
-            "top": 3537.01,
-            "ce": 1761.91,
-            "bottom": -13.19,
-            "size": 3550.2,
-            "mitigatedCE": false,
-            "time": 1798606800000
-          },
-          {
-            "tf": "1D",
-            "type": "SIBI (Bearish FVG)",
-            "top": 3580.91,
-            "ce": 3575.36,
-            "bottom": 3569.81,
-            "size": 11.1,
-            "mitigatedCE": false,
-            "time": 1798520400000
-          },
-          {
-            "tf": "1D",
-            "type": "SIBI (Bearish FVG)",
             "top": 3826.01,
             "ce": 3786.16,
             "bottom": 3746.31,
             "size": 79.7,
             "mitigatedCE": true,
             "time": 1794978000000
+          },
+          {
+            "tf": "1D",
+            "type": "SIBI (Bearish FVG)",
+            "top": 3976.41,
+            "ce": 3945.21,
+            "bottom": 3914.01,
+            "size": 62.4,
+            "mitigatedCE": false,
+            "time": 1794459600000
+          },
+          {
+            "tf": "1D",
+            "type": "SIBI (Bearish FVG)",
+            "top": 4007.61,
+            "ce": 4000.16,
+            "bottom": 3992.71,
+            "size": 14.9,
+            "mitigatedCE": false,
+            "time": 1794373200000
           }
         ]
       },
@@ -1838,7 +1838,7 @@
         },
         {
           "label": "IPDA 20D Low",
-          "price": -13.19
+          "price": 3506.21
         }
       ]
     }
@@ -1848,12 +1848,12 @@
     "spotCalibrated": true,
     "efpOffsetUsed": 0,
     "spotPrice": 27471,
-    "atr14": 2594.15,
+    "atr14": 651.13,
     "htfOrderFlow": "MILD_BULLISH",
     "htfOrderFlowTh": "NASDAQ (NQ) Daily ฟื้นตัวเหนือ EMA20",
-    "ema20": 27462.42,
-    "ema50": 27767.41,
-    "bullDaysLast5": 2,
+    "ema20": 27464.54,
+    "ema50": 27765.72,
+    "bullDaysLast5": 1,
     "keyLevels": {
       "midnightOpen": null,
       "ny830Open": null,
@@ -1881,52 +1881,52 @@
       "d20": {
         "days": 20,
         "high": 28389.5,
-        "low": 0,
-        "eq": 14194.75,
-        "positionPct": 96.8,
-        "zone": "DEEP_PREMIUM",
-        "zoneTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)",
+        "low": 25550,
+        "eq": 26969.75,
+        "positionPct": 67.7,
+        "zone": "PREMIUM",
+        "zoneTh": "Premium Zone (ครึ่งบนของกรอบ)",
         "bullOteZone": [
-          5961.79,
-          10844.79
+          26146.3,
+          26634.69
         ],
         "bearOteZone": [
-          17544.71,
-          22427.71
+          27304.81,
+          27793.21
         ]
       },
       "d40": {
         "days": 40,
         "high": 28969,
-        "low": 0,
-        "eq": 14484.5,
-        "positionPct": 94.8,
-        "zone": "DEEP_PREMIUM",
-        "zoneTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)",
+        "low": 24976.5,
+        "eq": 26972.75,
+        "positionPct": 62.5,
+        "zone": "PREMIUM",
+        "zoneTh": "Premium Zone (ครึ่งบนของกรอบ)",
         "bullOteZone": [
-          6083.49,
-          11066.16
+          25814.93,
+          26501.64
         ],
         "bearOteZone": [
-          17902.84,
-          22885.51
+          27443.87,
+          28130.58
         ]
       },
       "d60": {
         "days": 60,
         "high": 31521,
-        "low": 0,
-        "eq": 15760.5,
-        "positionPct": 87.2,
-        "zone": "DEEP_PREMIUM",
-        "zoneTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)",
+        "low": 24976.5,
+        "eq": 28248.75,
+        "positionPct": 38.1,
+        "zone": "DISCOUNT",
+        "zoneTh": "Discount Zone (ครึ่งล่างของกรอบ)",
         "bullOteZone": [
-          6619.41,
-          12041.02
+          26350.85,
+          27476.5
         ],
         "bearOteZone": [
-          19479.98,
-          24901.59
+          29021,
+          30146.66
         ]
       }
     },
@@ -1960,7 +1960,7 @@
             "ce": 26733.5,
             "bottom": 26374.25,
             "size": 718.5,
-            "mitigatedCE": true,
+            "mitigatedCE": false,
             "time": 1797483600000
           }
         ],
@@ -1969,9 +1969,9 @@
             "tf": "1D",
             "type": "SIBI (Bearish FVG)",
             "top": 27962.75,
-            "ce": 13981.38,
-            "bottom": 0,
-            "size": 27962.75,
+            "ce": 27923.38,
+            "bottom": 27884,
+            "size": 78.75,
             "mitigatedCE": false,
             "time": 1798606800000
           },
@@ -2042,6 +2042,10 @@
           "price": 27569.75
         },
         {
+          "label": "1D Bearish FVG (CE)",
+          "price": 27923.38
+        },
+        {
           "label": "4H Bearish FVG (CE)",
           "price": 28002.25
         },
@@ -2052,38 +2056,38 @@
         {
           "label": "PWH (Prev Week High)",
           "price": 28389.5
-        },
-        {
-          "label": "IPDA 20D High",
-          "price": 28389.5
         }
       ],
       "ssl": [
         {
           "label": "1D Bullish FVG (CE)",
           "price": 26733.5
+        },
+        {
+          "label": "IPDA 20D Low",
+          "price": 25550
         }
       ]
     }
   },
   "bias": {
-    "totalScore": -30.1,
-    "htfScore": -44,
-    "sessionScore": -47.1,
+    "totalScore": -19.9,
+    "htfScore": -43.5,
+    "sessionScore": -30.9,
     "alignedHtfSession": true,
-    "bias": "STRONG_BEARISH",
-    "biasTh": "STRONG BEARISH (เน้นหน้า Sell โซน Premium)",
-    "conviction": "HIGH",
-    "colorHex": "#EF4444",
-    "discordColor": 15680580,
+    "bias": "BEARISH",
+    "biasTh": "LEAN BEARISH (เอียงลง — รอ Sweep / เด้งขาย)",
+    "conviction": "MODERATE",
+    "colorHex": "#F87171",
+    "discordColor": 16281969,
     "seekAndDestroyActive": false,
     "dashForCashWarning": false,
     "pillarTotals": {
       "macro": -14.7,
-      "ict": -13.5,
-      "intermarket": -2,
+      "ict": -4,
+      "intermarket": -1.8,
       "positioning": -0.4,
-      "riskRegime": 0.5
+      "riskRegime": 1
     },
     "pillarWeights": {
       "macro": 30,
@@ -2144,7 +2148,7 @@
       {
         "pillar": "ict",
         "name": "HTF Daily Order Flow",
-        "valueText": "BEARISH (EMA20: 3646.96)",
+        "valueText": "BEARISH (EMA20: 3647.7)",
         "score": -7,
         "maxScore": 8,
         "signal": "BEARISH",
@@ -2162,11 +2166,11 @@
       {
         "pillar": "ict",
         "name": "IPDA 20/40/60D Matrix",
-        "valueText": "20D: 92.5% | 60D: 84.6%",
-        "score": -3.5,
+        "valueText": "20D: 19.2% | 60D: 20%",
+        "score": 6,
         "maxScore": 6,
-        "signal": "BEARISH",
-        "reasonTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)"
+        "signal": "BULLISH",
+        "reasonTh": "Deep Discount (โซนถูกจัด — ใกล้ Sell-Side Liquidity)"
       },
       {
         "pillar": "ict",
@@ -2198,8 +2202,8 @@
       {
         "pillar": "intermarket",
         "name": "Miners (GDX/GLD) & FX",
-        "valueText": "GDX-GLD 5D: -1.41% | USDJPY: 162.864",
-        "score": -1.5,
+        "valueText": "GDX-GLD 5D: -1.41% | USDJPY: 162.55",
+        "score": -1.3,
         "maxScore": 4,
         "signal": "BEARISH",
         "reasonTh": "เหมืองทองอ่อนกว่าทอง / USDJPY พุ่ง"
@@ -2243,18 +2247,18 @@
       {
         "pillar": "riskRegime",
         "name": "20-Year Gold Seasonality",
-        "valueText": "Month 12: +1.5",
-        "score": 1.5,
+        "valueText": "Month 1: +2",
+        "score": 2,
         "maxScore": 2,
         "signal": "BULLISH",
-        "reasonTh": "สถิติฤดูกาล: Strong Bullish (Year-End / Pre-Jan Rally)"
+        "reasonTh": "สถิติฤดูกาล: Strong Bullish (Jan Effect & Pre-CNY)"
       }
     ]
   },
   "nqBias": {
-    "totalScore": -22.9,
-    "htfScore": -15.1,
-    "sessionScore": -19.3,
+    "totalScore": -20.4,
+    "htfScore": -18.8,
+    "sessionScore": -15.1,
     "alignedHtfSession": true,
     "bias": "BEARISH",
     "biasTh": "LEAN BEARISH (เอียงลง — รอ Sweep / เด้งขาย)",
@@ -2264,7 +2268,7 @@
     "seekAndDestroyActive": false,
     "pillarTotals": {
       "ratesMacro": -14.7,
-      "ict": -4.5,
+      "ict": -2,
       "triadSmt": 0,
       "flowBreadth": -4.9,
       "riskRegime": 1.2
@@ -2280,7 +2284,10 @@
       "label": "1D Bullish FVG (CE)",
       "price": 26733.5
     },
-    "secondaryDOL": null,
+    "secondaryDOL": {
+      "label": "IPDA 20D Low",
+      "price": 25550
+    },
     "invalidationLevel": {
       "label": "4H Bearish FVG (CE)",
       "price": 27569.75
@@ -2316,8 +2323,8 @@
       {
         "pillar": "ict",
         "name": "NQ HTF Daily Order Flow",
-        "valueText": "MILD_BULLISH (EMA20: 27462.42)",
-        "score": 3.5,
+        "valueText": "MILD_BULLISH (EMA20: 27464.54)",
+        "score": 2.5,
         "maxScore": 8,
         "signal": "BULLISH",
         "reasonTh": "NASDAQ (NQ) Daily ฟื้นตัวเหนือ EMA20"
@@ -2334,11 +2341,11 @@
       {
         "pillar": "ict",
         "name": "NQ IPDA 20/40/60D Matrix",
-        "valueText": "20D: 96.8% | 60D: 87.2%",
-        "score": -3.5,
+        "valueText": "20D: 67.7% | 60D: 38.1%",
+        "score": 0,
         "maxScore": 6,
-        "signal": "BEARISH",
-        "reasonTh": "Deep Premium (โซนแพงจัด — ใกล้ Buy-Side Liquidity)"
+        "signal": "NEUTRAL",
+        "reasonTh": "Premium Zone (ครึ่งบนของกรอบ)"
       },
       {
         "pillar": "ict",
@@ -2388,11 +2395,11 @@
       {
         "pillar": "riskRegime",
         "name": "Nasdaq Monthly Seasonality",
-        "valueText": "Month 12: +1.2",
+        "valueText": "Month 1: +1.2",
         "score": 1.2,
         "maxScore": 2,
         "signal": "BULLISH",
-        "reasonTh": "สถิติฤดูกาล NASDAQ: Bullish (Santa Claus Rally)"
+        "reasonTh": "สถิติฤดูกาล NASDAQ: Bullish (January New-Year Inflows)"
       }
     ]
   },
@@ -2400,7 +2407,7 @@
     "regimeId": "HAWKISH_YIELD_SHOCK",
     "regimeTitleTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ)",
     "regimeDescTh": "แรงกดดันจากดอกเบี้ย/Yield กดดันทั้งทองคำและหุ้น Tech เน้นหาจังหวะ Sell โซน Premium หรือรอ Sweep Liquidity ด้านบน",
-    "cleanerAsset": "XAUUSD",
+    "cleanerAsset": "BOTH",
     "rows": [
       {
         "factor": "10Y Real Yield (TIPS)",
@@ -2469,11 +2476,11 @@
   },
   "narrative": {
     "source": "Dual-Asset ICT Quant Engine",
-    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-30.1) vs NASDAQ (-22.9)",
+    "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-19.9) vs NASDAQ (-20.4)",
     "regimeSummaryTh": "แรงกดดันจากดอกเบี้ย/Yield กดดันทั้งทองคำและหุ้น Tech เน้นหาจังหวะ Sell โซน Premium หรือรอ Sweep Liquidity ด้านบน",
     "sessionFocusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
-    "executionPlanTh": "เน้นหน้า SELL (-30.1): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
-    "nqExecutionPlanTh": "เน้นหน้า SELL (-22.9): รอเด้ง/Sweep โซน Premium ใกล้ 27913.5 หรือ 4H Bearish FVG (27484–27655.5) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (26733.5) | เสียทรงถ้าปิดเหนือ 27569.75",
+    "executionPlanTh": "เน้นหน้า SELL (-19.9): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
+    "nqExecutionPlanTh": "เน้นหน้า SELL (-20.4): รอเด้ง/Sweep โซน Premium ใกล้ 27913.5 หรือ 4H Bearish FVG (27484–27655.5) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (26733.5) | เสียทรงถ้าปิดเหนือ 27569.75",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
     "invalidationTh": "XAU Invalidation: 3620.46 (4H Bearish FVG (CE)) | NQ Invalidation: 27569.75 (4H Bearish FVG (CE))"
   },
