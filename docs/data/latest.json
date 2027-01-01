@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2027-01-01T12:20:56.392Z",
-  "updateType": "SESSION_CHECKPOINT",
+  "generatedAt": "2027-01-01T13:38:01.802Z",
+  "updateType": "LIVE_REFRESH",
   "checkpointKey": "2027-01-01_NY_PRE_OPEN",
   "checkpoint": {
     "id": "NY_PRE_OPEN",
@@ -28,9 +28,9 @@
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2027-01-01 07:20",
-    "nowLondon": "2027-01-01 12:20",
-    "nowTH": "2027-01-01 19:20",
+    "nowNY": "2027-01-01 08:38",
+    "nowLondon": "2027-01-01 13:38",
+    "nowTH": "2027-01-01 20:38",
     "dateKeyTH": "2027-01-01",
     "dateKeyNY": "2027-01-01",
     "tradingDayKey": "2027-01-01",
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2027-01-01T12:20:56.392Z",
+    "fetchedAt": "2027-01-01T13:38:01.802Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -93.85,
+        "hoursFromNow": -95.13,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -41.35,
+        "hoursFromNow": -42.63,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2528,5 +2528,5 @@
       }
     }
   },
-  "notifiedDiscord": true
+  "notifiedDiscord": false
 }
