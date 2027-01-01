@@ -1,36 +1,36 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2027-01-01T05:39:13.537Z",
-  "updateType": "LIVE_REFRESH",
-  "checkpointKey": "2027-01-01_ASIAN_OPEN",
+  "generatedAt": "2027-01-01T07:14:35.680Z",
+  "updateType": "SESSION_CHECKPOINT",
+  "checkpointKey": "2027-01-01_LONDON_OPEN",
   "checkpoint": {
-    "id": "ASIAN_OPEN",
-    "label": "Asian Open & Daily Prep",
-    "labelTh": "เปิด Asian + เตรียมแผนรายวัน",
-    "nyHour": 19,
+    "id": "LONDON_OPEN",
+    "label": "Asian Close → London Open Killzone",
+    "labelTh": "ปิด Asian → เปิด London Open Killzone",
+    "nyHour": 2,
     "nyMinute": 0,
     "validDaysNY": [
-      0,
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
-    "focusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน"
+    "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open"
   },
   "activeKillzone": {
-    "id": "DEAD_ZONE",
-    "name": "Inter-Session / Dead Zone",
-    "nameTh": "ช่วงรอยต่อระหว่าง Session",
-    "isKillzone": false
+    "id": "LONDON_KZ",
+    "name": "London Open Killzone (02:00–05:00 NY)",
+    "nameTh": "London Open Killzone",
+    "isKillzone": true
   },
   "schedule": {
     "isUSDST": false,
     "nyOffsetLabel": "EST (UTC-5 / หน้าหนาว)",
     "hoursAheadTH": 12,
-    "nowNY": "2027-01-01 00:39",
-    "nowLondon": "2027-01-01 05:39",
-    "nowTH": "2027-01-01 12:39",
+    "nowNY": "2027-01-01 02:14",
+    "nowLondon": "2027-01-01 07:14",
+    "nowTH": "2027-01-01 14:14",
     "dateKeyTH": "2027-01-01",
     "dateKeyNY": "2027-01-01",
     "tradingDayKey": "2027-01-01",
@@ -70,7 +70,7 @@
         ],
         "focusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
         "checkpointKey": "2027-01-01_LONDON_OPEN",
-        "sentToday": false,
+        "sentToday": true,
         "nyTimeStr": "02:00 NY",
         "thTimeStr": "14:00 น."
       },
@@ -1216,7 +1216,7 @@
     ]
   },
   "calendar": {
-    "fetchedAt": "2027-01-01T05:39:13.537Z",
+    "fetchedAt": "2027-01-01T07:14:35.680Z",
     "eventRiskLevel": "LOW",
     "seekAndDestroyWarning": false,
     "eventRiskReasonTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -1238,7 +1238,7 @@
         "timeTH": "2026-12-28 21:30",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -87.15,
+        "hoursFromNow": -88.74,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -1267,7 +1267,7 @@
         "timeTH": "2026-12-31 02:00",
         "forecast": "-",
         "previous": "-",
-        "hoursFromNow": -34.65,
+        "hoursFromNow": -36.24,
         "isPast": true,
         "isTodayNY": false,
         "impactGuide": {
@@ -2478,7 +2478,7 @@
     "source": "Dual-Asset ICT Quant Engine",
     "headlineTh": "🔴 โหมด HAWKISH / YIELD SHOCK (ผลเสียทั้ง XAUUSD และ NASDAQ) — XAUUSD (-19.9) vs NASDAQ (-20.4)",
     "regimeSummaryTh": "แรงกดดันจากดอกเบี้ย/Yield กดดันทั้งทองคำและหุ้น Tech เน้นหาจังหวะ Sell โซน Premium หรือรอ Sweep Liquidity ด้านบน",
-    "sessionFocusTh": "สรุปปิด NY เมื่อคืน + กำหนด HTF Bias, IPDA Range และปฏิทินข่าวแดงทั้งวัน",
+    "sessionFocusTh": "เช็กกรอบ Asian High/Low เพื่อจับ Judas Swing ช่วง London Open",
     "executionPlanTh": "เน้นหน้า SELL (-19.9): รอเด้ง/Sweep โซน Premium ใกล้ 3540.66 หรือ 4H Bearish FVG (3567.01–3584.41) แล้วหา MSS ลงเป้า DOL ที่ 4H Bullish FVG (CE) (3542.26) | เสียทรงถ้าปิดเหนือ 3620.46",
     "nqExecutionPlanTh": "เน้นหน้า SELL (-20.4): รอเด้ง/Sweep โซน Premium ใกล้ 27913.5 หรือ 4H Bearish FVG (27484–27655.5) แล้วหา MSS ลงเป้า DOL ที่ 1D Bullish FVG (CE) (26733.5) | เสียทรงถ้าปิดเหนือ 27569.75",
     "riskNoteTh": "ไม่มีข่าวแดง Tier-1 ใกล้ตัว — สามารถเทรดตามโครงสร้าง ICT Killzone ปกติได้",
@@ -2487,7 +2487,7 @@
   "sparkline15m": [],
   "nqSparkline15m": [],
   "accuracyStats": {
-    "totalLogged": 85,
+    "totalLogged": 86,
     "gradedCount": 66,
     "wins": 46,
     "losses": 20,
@@ -2528,5 +2528,5 @@
       }
     }
   },
-  "notifiedDiscord": false
+  "notifiedDiscord": true
 }
